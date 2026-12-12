@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><title>ZML-2026 · Рынки снабжения и категорийные карточки G1–G5</title>
+<style>@page{size:A4 portrait;margin:11mm;} @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --ink:#faf7f2; --ink2:#f2ede4; --ink3:#e8e0d0; --line:#d4c8b4;
+  --muted:#8a7a62; --dim:#5c4e38; --text:#2a2018; --bright:#1a1208;
+  --bronze:#8b6914; --green:#4a6741; --amber:#c27a10; --red:#8b2020; --purple:#5c3d7a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--ink); color:var(--text); font-family:'Manrope','Segoe UI',sans-serif;
+  font-size:10.5pt; line-height:1.45; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.page-wrap{max-width:100%; margin:0 auto;}
+.doc-head{
+  border-bottom:2px solid var(--bronze); padding-bottom:10px; margin-bottom:14px;
+  display:flex; justify-content:space-between; align-items:flex-end; gap:12px;
+}
+.doc-kicker{font-family:'JetBrains Mono',monospace; font-size:8pt; color:var(--bronze); letter-spacing:.14em; text-transform:uppercase; margin-bottom:4px;}
+.doc-title{font-family:'Cormorant Garamond',Georgia,serif; font-size:21pt; font-weight:700; color:var(--bright); line-height:1.1;}
+.doc-sub{font-size:9pt; color:var(--dim); margin-top:4px;}
+.doc-meta{text-align:right; font-family:'JetBrains Mono',monospace; font-size:8pt; color:var(--dim); white-space:nowrap;}
+h2{font-family:'Cormorant Garamond',Georgia,serif; font-size:14.5pt; font-weight:700; color:var(--bright); border-left:3px solid var(--bronze); padding-left:8px; margin:14px 0 8px;}
+h3{font-size:10.5pt; font-weight:700; color:var(--bright); margin:10px 0 5px;}
+p{margin-bottom:7px; color:var(--text);}
+.kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0 14px;}
+.kpi-box{background:var(--ink2); border:1px solid var(--line); border-radius:6px; padding:8px 10px;}
+.kpi-v{font-family:'Cormorant Garamond',Georgia,serif; font-size:16pt; font-weight:700; color:var(--bronze); line-height:1.05;}
+.kpi-l{font-size:8pt; color:var(--dim); margin-top:2px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px;}
+.card{background:var(--ink2); border:1px solid var(--line); border-radius:6px; padding:10px 12px; break-inside:avoid; margin-bottom:8px;}
+.card-title{font-weight:700; font-size:10pt; color:var(--bright); margin-bottom:3px;}
+.card-sub{font-family:'JetBrains Mono',monospace; font-size:7.8pt; color:var(--bronze); margin-bottom:5px;}
+.badge{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:7.2pt; padding:1px 5px; border-radius:3px; border:1px solid var(--line); background:var(--ink3); color:var(--dim); margin-right:3px;}
+.badge-dg{background:rgba(139,32,32,.1); color:var(--red); border-color:rgba(139,32,32,.3);}
+.badge-ok{background:rgba(74,103,65,.12); color:var(--green); border-color:rgba(74,103,65,.3);}
+.badge-lev{background:rgba(139,105,20,.14); color:var(--bronze); border-color:rgba(139,105,20,.35);}
+.badge-hyp{background:rgba(194,122,16,.12); color:var(--amber); border-color:rgba(194,122,16,.3);}
+table{width:100%; border-collapse:collapse; margin:6px 0 12px; font-size:8.2pt;}
+th{background:var(--ink3); color:var(--bright); font-family:'JetBrains Mono',monospace; font-size:7.4pt; text-transform:uppercase; letter-spacing:.04em; text-align:left; padding:5px 6px; border:1px solid var(--line);}
+td{padding:5px 6px; border:1px solid var(--line); vertical-align:top;}
+tr{break-inside:avoid;}
+tbody tr:nth-child(even){background:rgba(242,237,228,.45);}
+.note-box{background:rgba(139,105,20,.08); border-left:3px solid var(--bronze); padding:7px 10px; font-size:8.5pt; margin:8px 0; break-inside:avoid;}
+.doc-foot{margin-top:14px; padding-top:8px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:7.5pt; color:var(--muted); display:flex; justify-content:space-between;}
+.page-break{page-break-before:always;}</style></head><body><div class='page-wrap'>
+  <div class='doc-head'>
+    <div>
+      <div class='doc-kicker'>Import Intelligence Platform · ZML-2026 · Раздел 01</div>
+      <div class='doc-title'>Рынки снабжения, кластеры и категорийные карточки G1–G5</div>
+      <div class='doc-sub'>ГК &#171;ЗемлякоФФ&#187; (ООО &#171;Землякофф ФитоФармация&#187;) · Матрица международных закупок химического сырья и компонентов (Китай / Индия)</div>
+    </div>
+    <div class='doc-meta'>Версия 2.8.5<br>Дата: 12.12.2026<br>Автор: Dmitry Skobtsov</div>
+  </div>
+  <div class='kpi-row'>
+    <div class='kpi-box'><div class='kpi-v'>250–300</div><div class='kpi-l'>Контейнеров/год (база, ~80 SKU) [Факт]</div></div>
+    <div class='kpi-box'><div class='kpi-v'>8 000 т/г</div><div class='kpi-l'>Мощность Невинномысска (07.2027) [Факт]</div></div>
+    <div class='kpi-box'><div class='kpi-v'>44 SKU</div><div class='kpi-l'>Декомпозировано в матрице G1–G5</div></div>
+    <div class='kpi-box'><div class='kpi-v'>7 кластеров</div><div class='kpi-l'>Китай (5) и Индия (2) + РФ (G5)</div></div>
+  </div>
+  <div class='note-box'><strong>Прозрачность данных:</strong> [Факт] — каталог и скрининг ANCOR; [Открытые данные] — CAS, классы IMO/UN, порты и кластеры синтеза; [Гипотеза] — сценарные распределения до внутреннего аудита закупок. Закупочные цены в отчёте намеренно не вымышляются.</div>
+  <h2>1. Сравнительный макропрофиль юрисдикций: Китай vs Индия</h2>
+  <div class='grid-2'>
+    <div class='card'>
+      <div class='card-sub'>КИТАЙ (CN) · ~82% ТЕКУЩЕЙ БАЗЫ [Гипотеза]</div>
+      <div class='card-title'>Мировой центр синтеза TC-субстанций</div>
+      <p style='font-size:8.6pt'><strong>Сильные стороны:</strong> полный спектр гербицидов G1–G2, стробилуринов/SDHI G3 и протравителей G4; строгий госреестр <strong>ICAMA TC</strong>; отлаженные расчёты в CNY и быстрая ж/д доставка через ДВ/ЕАЭС.</p>
+      <p style='font-size:8.6pt'><strong>Риски:</strong> зимние/экологические остановки промпарков в Цзянсу и Шаньдуне, концентрация монопольных интермедиатов (жёлтый фосфор, фосген, пиридин).</p>
+    </div>
+    <div class='card'>
+      <div class='card-sub'>ИНДИЯ (IN) · КЛЮЧЕВОЙ КОНТУР ДИВЕРСИФИКАЦИИ</div>
+      <div class='card-title'>Кластеры Гуджарат (PCPIR) и Махараштра</div>
+      <p style='font-size:8.6pt'><strong>Сильные стороны:</strong> глобальное лидерство в пиретроидах (лямбда-цигалотрин, альфа-циперметрин), триазолах (тебуконазол, пропиконазол, дифеноконазол), 2,4-Д, метрибузине и агро-ПАВ G5 (Unitop, Sterling).</p>
+      <p style='font-size:8.6pt'><strong>Риски:</strong> сезон муссонов (июнь–сентябрь), загрузка порта Нава-Шева, банковский комплаенс по маршрутам INR/AED.</p>
+    </div>
+  </div>
+  <h2>2. Географическая карта кластеров и логистические коридоры</h2>
+  <table>
+    <thead><tr><th>Кластер</th><th>Порт отгрузки</th><th>Доля SKU</th><th>Коридор на РФ (Невинномысск)</th><th>Коридор на ЕС / РБ (PL/RS/BY)</th><th>Операционный риск</th></tr></thead>
+    <tbody><tr><td><strong>Цзянсу (Наньтун / Янчжоу / Нанкин / Чанчжоу)</strong><br><span class='badge'>CN</span></td><td>Шанхай / Наньтун / Ляньюньган</td><td><strong>34%</strong></td><td>Шанхай → Новороссийск (море 32–40 дн.) → авто Невинномысск (1 дн.); или ДВ → ж/д</td><td>Шанхай → Гданьск / Копер (35–42 дн.) → Польша / Сербия</td><td>Высокая концентрация R&amp;D-заводов; периодические инспекции промпарков</td></tr>
+<tr><td><strong>Шаньдун (Вэйфан / Цзинань / Биньчжоу)</strong><br><span class='badge'>CN</span></td><td>Циндао</td><td><strong>25%</strong></td><td>Циндао → Новороссийск (34–42 дн.) → Невинномысск; ж/д через Забайкальск в РБ/РФ</td><td>Циндао → Гданьск / Риека (36–44 дн.)</td><td>Крупнейший экспортный кластер ICAMA; зимнее отопление/экологический контроль в Q4–Q1</td></tr>
+<tr><td><strong>Чжэцзян (Ханчжоу / Шаосин-Шанъюй / Нинбо)</strong><br><span class='badge'>CN</span></td><td>Нинбо / Шанхай</td><td><strong>14%</strong></td><td>Нинбо → Новороссийск (32–39 дн.) → Невинномысск</td><td>Нинбо → Гданьск / Гамбург</td><td>Фокус на глифосат, триазины и контрактный синтез; высокая загрузка порта Нинбо в пики</td></tr>
+<tr><td><strong>Аньхой (Сюаньчэн / Хэфэй / Уху)</strong><br><span class='badge'>CN</span></td><td>Уху (речной) → Шанхай / Нинбо</td><td><strong>9%</strong></td><td>Шанхай → Новороссийск / ДВ → ж/д</td><td>Шанхай → Гданьск / Копер</td><td>Специализация на фосгенировании (карбендазим, тиофанат-метил) и глифосате</td></tr>
+<tr><td><strong>Сычуань (Мяньян / Лэшань)</strong><br><span class='badge'>CN</span></td><td>Янцзы (Чунцин) → Шанхай / ж/д Чэнду–ЕАЭС</td><td><strong>4%</strong></td><td>Ж/д экспресс Чэнду → РФ/РБ (20–26 дн.) или баржа → Шанхай</td><td>Ж/д Чэнду → Малашевиче (Польша, при наличии допусков)</td><td>Длинное плечо до морского порта; зависимость от гидроэнергетики летом</td></tr>
+<tr><td><strong>Гуджарат (Анклешвар / Дахедж / Вапи / Паноли)</strong><br><span class='badge'>IN</span></td><td>Мундра / Хазира / Нава-Шева</td><td><strong>11%</strong></td><td>Мундра / Нава-Шева → Новороссийск (18–26 дн. море) → Невинномысск; или МТК Север–Юг (Астрахань)</td><td>Мундра → Гданьск / Копер (22–28 дн.)</td><td>Главный узел диверсификации Индии; муссонные задержки (июнь–сентябрь) и комплаенс INR/AED</td></tr>
+<tr><td><strong>Махараштра (Мумбаи / Нави-Мумбаи / Тане / Дахедж-связка)</strong><br><span class='badge'>IN</span></td><td>Нава-Шева (JNPT)</td><td><strong>3%</strong></td><td>Нава-Шева → Новороссийск (18–25 дн.) → Невинномысск</td><td>Нава-Шева → Роттердам / Гданьск / Копер</td><td>Центр ПАВ, эмульгаторов (G5) и штаб-квартир экспортёров; перегруженность JNPT</td></tr></tbody>
+  </table>
+  <div class='page-break'></div>
+  <h2>3. Категорийные карточки сырья (G1–G5)</h2>
+      <div class='card'>
+      <div class='card-sub'>КАТЕГОРИЙНАЯ КАРТОЧКА · G1 · Крупнотоннажные · [Факт + Открытые данные]</div>
+      <div class='card-title'>G1: Неселективные гербициды (2 позиций)</div>
+      <p style='font-size:8.5pt;color:var(--dim);margin-bottom:6px'><strong>Целевая география поиска:</strong> Китай (основа синтеза)</p>
+      <table>
+        <thead><tr><th style='width:12%'>SKU / CAS</th><th style='width:22%'>Д.В. и спецификация</th><th style='width:14%'>Класс IMO / UN</th><th style='width:16%'>Препараты «ЗемлякоФФ»</th><th style='width:18%'>Страна / Бэкап / Порты</th><th style='width:18%'>Условия / MOQ / LT</th></tr></thead>
+        <tbody><tr>
+          <td><strong>ZML-G1-01</strong><br><span class='badge'>CAS 1071-83-6</span></td>
+          <td><strong>Глифосат (кислота / калиевая соль TC)</strong><br><span style='color:var(--dim);font-size:7.6pt'>Glyphosate (Acid / K-salt Technical) · 95% TC (кислота) / 62% IPA или K-соль</span><br></td>
+          <td><span class='badge badge-ok'>Non-DG</span><br>Non-DG (отд. соли: IMO 9)<br>— / UN 3082</td>
+          <td>Аристократ Супер</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Локальная переработка / Индия (огранич.)</span><br><span style='color:var(--bronze)'>Шанхай, Нинбо</span></td>
+          <td>FOB Shanghai / CIF Novorossiysk<br>MOQ: 1&#215;20&#39;DC (18–20 т)<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G1-02</strong><br><span class='badge'>CAS 85-00-7</span></td>
+          <td><strong>Дикват дибромид</strong><br><span style='color:var(--dim);font-size:7.6pt'>Diquat dibromide · 40% TK (водный концентрат) / 95% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 6.1 (Токсич.)<br>UN 2781 / UN 3016</td>
+          <td>Дикватерр Мега</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Ограниченный бэкап (РФ/CN 2-й завод)</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF Novorossiysk (DG)<br>MOQ: 1&#215;20&#39;DC DG (IBC-кубы / бочки)<br>LT: 30–45 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+    <div class='card'>
+      <div class='card-sub'>КАТЕГОРИЙНАЯ КАРТОЧКА · G2 · Зерновые / кукуруза / свёкла / соя · [Факт + Открытые данные]</div>
+      <div class='card-title'>G2: Селективные гербициды (14 позиций)</div>
+      <p style='font-size:8.5pt;color:var(--dim);margin-bottom:6px'><strong>Целевая география поиска:</strong> Китай (основа) + Индия (2,4-Д, метрибузин)</p>
+      <table>
+        <thead><tr><th style='width:12%'>SKU / CAS</th><th style='width:22%'>Д.В. и спецификация</th><th style='width:14%'>Класс IMO / UN</th><th style='width:16%'>Препараты «ЗемлякоФФ»</th><th style='width:18%'>Страна / Бэкап / Порты</th><th style='width:18%'>Условия / MOQ / LT</th></tr></thead>
+        <tbody><tr>
+          <td><strong>ZML-G2-01</strong><br><span class='badge'>CAS 1928-43-4</span></td>
+          <td><strong>2,4-Д (сложный 2-этилгексиловый эфир)</strong><br><span style='color:var(--dim);font-size:7.6pt'>2,4-D 2-ethylhexyl ester · 95–96% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9 (Опасн. для окр. среды)<br>UN 3082</td>
+          <td>Модерн, Эксперт Квадро ОФ</td>
+          <td><strong>Китай / Индия</strong><br><span style='color:var(--dim)'>Бэкап: Индия ↔ Китай (полная пара)</span><br><span style='color:var(--bronze)'>Циндао / Мундра, Нава-Шева</span></td>
+          <td>FOB / CIF Novorossiysk<br>MOQ: 1&#215;20&#39;DC (бочки 200 кг / флекситанк)<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-02</strong><br><span class='badge'>CAS 145701-23-1</span></td>
+          <td><strong>Флорасулам</strong><br><span style='color:var(--dim);font-size:7.6pt'>Florasulam · 95–97% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Модерн, Статус Голд</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й завод в Китае (Шаньдун ↔ Цзянсу)</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>CIF / DAP (возможна авиа-партия)<br>MOQ: 100–500 кг (фибробарабаны 25 кг)<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-03</strong><br><span class='badge'>CAS 101200-48-0</span></td>
+          <td><strong>Трибенурон-метил</strong><br><span style='color:var(--dim);font-size:7.6pt'>Tribenuron-methyl · 95% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Статус Голд / Статус Крос</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й завод в Китае / Индия (лимит.)</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 500–1000 кг<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-04</strong><br><span class='badge'>CAS 111991-09-4</span></td>
+          <td><strong>Никосульфурон</strong><br><span style='color:var(--dim);font-size:7.6pt'>Nicosulfuron · 95% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Эксперт Квадро ОФ, Импульс Макс</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й завод в Китае</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 1 000 кг<br>LT: 25–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-05</strong><br><span class='badge'>CAS 104206-82-8</span></td>
+          <td><strong>Мезотрион</strong><br><span style='color:var(--dim);font-size:7.6pt'>Mesotrione · 95–98% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Эксперт Квадро ОФ, Импульс Макс</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (отдельные производители)</span><br><span style='color:var(--bronze)'>Шанхай, Нинбо, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 1 000 кг<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-06</strong><br><span class='badge'>CAS 243973-20-8</span></td>
+          <td><strong>Пиноксаден</strong><br><span style='color:var(--dim);font-size:7.6pt'>Pinoxaden · 95–97% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Авантикс Турбо</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й синтезатор в Китае</span><br><span style='color:var(--bronze)'>Шанхай, Нинбо</span></td>
+          <td>CIF / Авиа-сборка<br>MOQ: 250–500 кг<br>LT: 35–50 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-07</strong><br><span class='badge'>CAS 114311-32-9</span></td>
+          <td><strong>Имазамокс</strong><br><span style='color:var(--dim);font-size:7.6pt'>Imazamox · 95–97% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Глобал (соя / подсолнечник)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (точечно) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 500–1 000 кг<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-08</strong><br><span class='badge'>CAS 21087-64-9</span></td>
+          <td><strong>Метрибузин</strong><br><span style='color:var(--dim);font-size:7.6pt'>Metribuzin · 95–97% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Селективные гербициды (соя / картофель)</td>
+          <td><strong>Индия / Китай</strong><br><span style='color:var(--dim)'>Бэкап: Китай ↔ Индия (прямой тендер)</span><br><span style='color:var(--bronze)'>Мундра, Нава-Шева / Циндао</span></td>
+          <td>FOB / CIF Novorossiysk<br>MOQ: 1–5 т (биг-бэги / мешки 25 кг)<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-09</strong><br><span class='badge'>CAS 103361-09-7</span></td>
+          <td><strong>Флумиоксазин</strong><br><span style='color:var(--dim);font-size:7.6pt'>Flumioxazin · 95–98% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Почвенные гербициды (соя)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й завод в Китае</span><br><span style='color:var(--bronze)'>Шанхай, Нинбо</span></td>
+          <td>FOB / CIF<br>MOQ: 500 кг<br>LT: 35–45 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-10</strong><br><span class='badge'>CAS 13684-63-4</span></td>
+          <td><strong>Фенмедифам</strong><br><span style='color:var(--dim);font-size:7.6pt'>Phenmedipham · 95–97% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Свекловичная группа (КЭ / КС)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Европа / 2-й завод в Китае</span><br><span style='color:var(--bronze)'>Циндао, Шанхай</span></td>
+          <td>FOB / CIF<br>MOQ: 1–2 т<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-11</strong><br><span class='badge'>CAS 13684-56-5</span></td>
+          <td><strong>Десмедифам</strong><br><span style='color:var(--dim);font-size:7.6pt'>Desmedipham · 95–97% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Свекловичная группа (КЭ / КС)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й завод в Китае</span><br><span style='color:var(--bronze)'>Циндао, Шанхай</span></td>
+          <td>FOB / CIF<br>MOQ: 1–2 т<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-12</strong><br><span class='badge'>CAS 26225-79-6</span></td>
+          <td><strong>Этофумезат</strong><br><span style='color:var(--dim);font-size:7.6pt'>Ethofumesate · 96–98% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Свекловичная группа (КЭ / КС)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (нишевые) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Шанхай, Нинбо</span></td>
+          <td>FOB / CIF<br>MOQ: 2–5 т<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-13</strong><br><span class='badge'>CAS 99129-21-2</span></td>
+          <td><strong>Клетодим</strong><br><span style='color:var(--dim);font-size:7.6pt'>Clethodim · 90–94% TC (маслянистая жидкость / р-р)</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9 (или IMO 3 с сольвентом)<br>UN 3082 / UN 1993</td>
+          <td>Противозлаковые гербициды (соя / рапс / свёкла)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (точечно) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Циндао, Шанхай</span></td>
+          <td>CIF Novorossiysk (Reefer 20&#39;RF)<br>MOQ: 2–5 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G2-14</strong><br><span class='badge'>CAS 99607-70-2</span></td>
+          <td><strong>Клоквинтосет-мексил (антидот)</strong><br><span style='color:var(--dim);font-size:7.6pt'>Cloquintocet-mexyl (Safener) · 95–98% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Авантикс Турбо (в паре с пиноксаденом)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (отдельные) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Шанхай, Нинбо</span></td>
+          <td>CIF / Авиа<br>MOQ: 100–300 кг<br>LT: 30–45 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+    <div class='card'>
+      <div class='card-sub'>КАТЕГОРИЙНАЯ КАРТОЧКА · G3 · Прямая конкуренция CN ↔ IN · [Факт + Открытые данные]</div>
+      <div class='card-title'>G3: Фунгициды (11 позиций)</div>
+      <p style='font-size:8.5pt;color:var(--dim);margin-bottom:6px'><strong>Целевая география поиска:</strong> Китай (стробилурины, SDHI) ↔ Индия (триазолы)</p>
+      <table>
+        <thead><tr><th style='width:12%'>SKU / CAS</th><th style='width:22%'>Д.В. и спецификация</th><th style='width:14%'>Класс IMO / UN</th><th style='width:16%'>Препараты «ЗемлякоФФ»</th><th style='width:18%'>Страна / Бэкап / Порты</th><th style='width:18%'>Условия / MOQ / LT</th></tr></thead>
+        <tbody><tr>
+          <td><strong>ZML-G3-01</strong><br><span class='badge'>CAS 107534-96-3</span></td>
+          <td><strong>Тебуконазол</strong><br><span style='color:var(--dim);font-size:7.6pt'>Tebuconazole · 97–98% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Нортон Про, Дедвейт, Новус Трио</td>
+          <td><strong>Китай / Индия</strong><br><span style='color:var(--dim)'>Бэкап: Индия ↔ Китай (прямой тендер)</span><br><span style='color:var(--bronze)'>Шанхай, Циндао / Мундра, Нава-Шева</span></td>
+          <td>FOB / CIF Novorossiysk<br>MOQ: 1–5 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G3-02</strong><br><span class='badge'>CAS 178928-70-6</span></td>
+          <td><strong>Протиоконазол</strong><br><span style='color:var(--dim);font-size:7.6pt'>Prothioconazole · 97–98% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Нортон Про, Терапевт Про</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (новые мощности) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Циндао, Шанхай</span></td>
+          <td>FOB / CIF Novorossiysk<br>MOQ: 500–1 000 кг<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G3-03</strong><br><span class='badge'>CAS 175013-18-0</span></td>
+          <td><strong>Пираклостробин</strong><br><span style='color:var(--dim);font-size:7.6pt'>Pyraclostrobin · 97–98% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 6.1 / 9<br>UN 2588 / UN 3077</td>
+          <td>Оскар, Терапевт Про</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (растущие заводы) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 1–2 т<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G3-04</strong><br><span class='badge'>CAS 907204-31-3</span></td>
+          <td><strong>Флуксапироксад</strong><br><span style='color:var(--dim);font-size:7.6pt'>Fluxapyroxad · 97–98% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Премиальные SDHI-фунгициды (Терапевт/линейка)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й завод в Китае (Цзянсу ↔ Шаньдун)</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>CIF / Авиа<br>MOQ: 250–500 кг<br>LT: 35–50 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G3-05</strong><br><span class='badge'>CAS 119446-68-3</span></td>
+          <td><strong>Дифеноконазол</strong><br><span style='color:var(--dim);font-size:7.6pt'>Difenoconazole · 95–97% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Фильтерр, Новус Трио</td>
+          <td><strong>Китай / Индия</strong><br><span style='color:var(--dim)'>Бэкап: Индия ↔ Китай (прямой тендер)</span><br><span style='color:var(--bronze)'>Шанхай, Циндао / Мундра, Нава-Шева</span></td>
+          <td>FOB / CIF Novorossiysk<br>MOQ: 1–2 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G3-06</strong><br><span class='badge'>CAS 94361-06-5</span></td>
+          <td><strong>Ципроконазол</strong><br><span style='color:var(--dim);font-size:7.6pt'>Cyproconazole · 95% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 6.1<br>UN 2588</td>
+          <td>Дедвейт, Новус Трио</td>
+          <td><strong>Индия / Китай</strong><br><span style='color:var(--dim)'>Бэкап: Китай ↔ Индия</span><br><span style='color:var(--bronze)'>Мундра / Шанхай</span></td>
+          <td>FOB / CIF<br>MOQ: 1 т<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G3-07</strong><br><span class='badge'>CAS 60207-90-1</span></td>
+          <td><strong>Пропиконазол</strong><br><span style='color:var(--dim);font-size:7.6pt'>Propiconazole · 95% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3082</td>
+          <td>Новус Трио, зерновые фунгициды</td>
+          <td><strong>Индия / Китай</strong><br><span style='color:var(--dim)'>Бэкап: Китай ↔ Индия (прямой тендер)</span><br><span style='color:var(--bronze)'>Мундра, Нава-Шева / Шанхай</span></td>
+          <td>FOB / CIF Novorossiysk<br>MOQ: 2–5 т (бочки 200 кг)<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G3-08</strong><br><span class='badge'>CAS 188425-85-6</span></td>
+          <td><strong>Боскалид</strong><br><span style='color:var(--dim);font-size:7.6pt'>Boscalid · 97–98% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Эквинокс</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й завод в Китае / Индия (огранич.)</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 500–1 000 кг<br>LT: 30–45 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G3-09</strong><br><span class='badge'>CAS 10605-21-7</span></td>
+          <td><strong>Карбендазим</strong><br><span style='color:var(--dim);font-size:7.6pt'>Carbendazim · 98% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Дедвейт, протравители/фунгициды</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (Gharda / прочие) ↔ Китай</span><br><span style='color:var(--bronze)'>Шанхай / Нава-Шева</span></td>
+          <td>FOB / CIF<br>MOQ: 5–10 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G3-10</strong><br><span class='badge'>CAS 76674-21-0</span></td>
+          <td><strong>Флутриафол</strong><br><span style='color:var(--dim);font-size:7.6pt'>Flutriafol · 95% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Фильтерр, зерновые/свекловичные фунгициды</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (огранич.) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 1 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G3-11</strong><br><span class='badge'>CAS 3347-22-6</span></td>
+          <td><strong>Дитианон</strong><br><span style='color:var(--dim);font-size:7.6pt'>Dithianon · 95% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 6.1<br>UN 2588</td>
+          <td>Садовые фунгициды (яблоня)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (точечно) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Шанхай, Нинбо</span></td>
+          <td>FOB / CIF<br>MOQ: 1 т<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+    <div class='card'>
+      <div class='card-sub'>КАТЕГОРИЙНАЯ КАРТОЧКА · G4 · Повышенный класс опасности · [Факт + Открытые данные]</div>
+      <div class='card-title'>G4: Протравители семян и инсектициды (11 позиций)</div>
+      <p style='font-size:8.5pt;color:var(--dim);margin-bottom:6px'><strong>Целевая география поиска:</strong> Китай (неоникотиноиды) ↔ Индия (пиретроиды)</p>
+      <table>
+        <thead><tr><th style='width:12%'>SKU / CAS</th><th style='width:22%'>Д.В. и спецификация</th><th style='width:14%'>Класс IMO / UN</th><th style='width:16%'>Препараты «ЗемлякоФФ»</th><th style='width:18%'>Страна / Бэкап / Порты</th><th style='width:18%'>Условия / MOQ / LT</th></tr></thead>
+        <tbody><tr>
+          <td><strong>ZML-G4-01</strong><br><span class='badge'>CAS 153719-23-4</span></td>
+          <td><strong>Тиаметоксам</strong><br><span style='color:var(--dim);font-size:7.6pt'>Thiamethoxam · 97–98% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Квестор / Квестор Форте, Магнат Тотал</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия ↔ Китай (прямой тендер)</span><br><span style='color:var(--bronze)'>Циндао, Шанхай / Мундра, Нава-Шева</span></td>
+          <td>FOB / CIF Novorossiysk<br>MOQ: 1–5 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G4-02</strong><br><span class='badge'>CAS 135410-20-7</span></td>
+          <td><strong>Ацетамиприд</strong><br><span style='color:var(--dim);font-size:7.6pt'>Acetamiprid · 97–98% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 6.1<br>UN 2588</td>
+          <td>Альтерр, инсектицидная линейка</td>
+          <td><strong>Китай / Индия</strong><br><span style='color:var(--dim)'>Бэкап: Индия ↔ Китай</span><br><span style='color:var(--bronze)'>Шанхай, Циндао / Мундра</span></td>
+          <td>FOB / CIF<br>MOQ: 1–2 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G4-03</strong><br><span class='badge'>CAS 120068-37-3</span></td>
+          <td><strong>Фипронил</strong><br><span style='color:var(--dim);font-size:7.6pt'>Fipronil · 95–97% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 6.1 (Повышенный риск)<br>UN 2588</td>
+          <td>Квестор Форте, почвенные/семенные инсектициды</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (Gharda / Bharat Rasayan) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Шанхай, Циндао / Мундра</span></td>
+          <td>FOB / CIF Novorossiysk (DG)<br>MOQ: 500–1 000 кг<br>LT: 35–45 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G4-04</strong><br><span class='badge'>CAS 91465-08-6</span></td>
+          <td><strong>Лямбда-цигалотрин</strong><br><span style='color:var(--dim);font-size:7.6pt'>Lambda-cyhalothrin · 95–97% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 6.1 (PG II)<br>UN 2588 / UN 3349</td>
+          <td>Агент Супер, Альтерр</td>
+          <td><strong>Индия / Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия ↔ Китай (ключевой паритет)</span><br><span style='color:var(--bronze)'>Мундра, Нава-Шева / Шанхай</span></td>
+          <td>FOB / CIF Novorossiysk (DG)<br>MOQ: 1–2 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G4-05</strong><br><span class='badge'>CAS 67375-30-8</span></td>
+          <td><strong>Альфа-циперметрин</strong><br><span style='color:var(--dim);font-size:7.6pt'>Alpha-cypermethrin · 95–97% TC</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 6.1 (PG III)<br>UN 2588</td>
+          <td>Пиретроидные инсектициды</td>
+          <td><strong>Индия / Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия ↔ Китай</span><br><span style='color:var(--bronze)'>Нава-Шева, Мундра / Шанхай</span></td>
+          <td>FOB / CIF<br>MOQ: 1–2 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G4-06</strong><br><span class='badge'>CAS 103055-07-8</span></td>
+          <td><strong>Люфенурон</strong><br><span style='color:var(--dim);font-size:7.6pt'>Lufenuron · 97% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Органза Голд (сады / чешуекрылые)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (Heranba / прочие) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Шанхай, Циндао / Мундра</span></td>
+          <td>FOB / CIF<br>MOQ: 500 кг<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G4-07</strong><br><span class='badge'>CAS 131983-72-7</span></td>
+          <td><strong>Тритиконазол</strong><br><span style='color:var(--dim);font-size:7.6pt'>Triticonazole · 95% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Протравители семян зерновых</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й завод в Китае</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 500–1 000 кг<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G4-08</strong><br><span class='badge'>CAS 131341-86-1</span></td>
+          <td><strong>Флудиоксонил</strong><br><span style='color:var(--dim);font-size:7.6pt'>Fludioxonil · 97–98% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Магнат Тотал / Магнат Флекс</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й завод в Китае (Цзянсу ↔ Шаньдун)</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 500–1 000 кг<br>LT: 35–45 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G4-09</strong><br><span class='badge'>CAS 67747-09-5</span></td>
+          <td><strong>Прохлораз</strong><br><span style='color:var(--dim);font-size:7.6pt'>Prochloraz · 97% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Протравители и зерновые фунгициды</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: 2-й завод в Китае / Индия (огранич.)</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 1–2 т<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G4-10</strong><br><span class='badge'>CAS 23564-05-8</span></td>
+          <td><strong>Тиофанат-метил</strong><br><span style='color:var(--dim);font-size:7.6pt'>Thiophanate-methyl · 97% TC</span><br></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9<br>UN 3077</td>
+          <td>Протравители и садовые фунгициды</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (точечно) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Шанхай</span></td>
+          <td>FOB / CIF<br>MOQ: 2–5 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G4-11</strong><br><span class='badge'>CAS 70630-17-0</span></td>
+          <td><strong>Мефеноксам (Металаксил-М)</strong><br><span style='color:var(--dim);font-size:7.6pt'>Mefenoxam (Metalaxyl-M) · 95–97% TC (жидкость)</span><br></td>
+          <td><span class='badge badge-ok'>Non-DG</span><br>Non-DG / IMO 9 (по паспорту SDS)<br>— / UN 3082</td>
+          <td>Магнат Флекс, протравители (соя / кукуруза / подсолнечник)</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия (рацемат/М) / Китай 2-й завод</span><br><span style='color:var(--bronze)'>Шанхай, Циндао</span></td>
+          <td>FOB / CIF<br>MOQ: 500–1 000 кг (бочки)<br>LT: 30–40 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+    <div class='card'>
+      <div class='card-sub'>КАТЕГОРИЙНАЯ КАРТОЧКА · G5 · Основа под 8 000 т/год · [Факт + Гипотеза]</div>
+      <div class='card-title'>G5: Ко-формулянты, ПАВы, адъюванты, растворители (6 позиций)</div>
+      <p style='font-size:8.5pt;color:var(--dim);margin-bottom:6px'><strong>Целевая география поиска:</strong> Китай + Индия + оценка локальных поставщиков РФ/ЕАЭС</p>
+      <table>
+        <thead><tr><th style='width:12%'>SKU / CAS</th><th style='width:22%'>Д.В. и спецификация</th><th style='width:14%'>Класс IMO / UN</th><th style='width:16%'>Препараты «ЗемлякоФФ»</th><th style='width:18%'>Страна / Бэкап / Порты</th><th style='width:18%'>Условия / MOQ / LT</th></tr></thead>
+        <tbody><tr>
+          <td><strong>ZML-G5-01</strong><br><span class='badge'>CAS 9005-65-6</span></td>
+          <td><strong>Полисорбаты (Tween 20 / 80, эмульгаторы)</strong><br><span style='color:var(--dim);font-size:7.6pt'>Polysorbates (Tween Series) · Техн. / агрохимический сорт (HLB 15–16.7)</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-ok'>Non-DG</span><br>Non-DG<br>—</td>
+          <td>Корнет, Бэкграунд, основа для КЭ/КС</td>
+          <td><strong>Китай / Индия</strong><br><span style='color:var(--dim)'>Бэкап: РФ / Индия ↔ Китай</span><br><span style='color:var(--bronze)'>Шанхай / Нава-Шева</span></td>
+          <td>FOB / CIF / FCA (РФ)<br>MOQ: 5–15 т (бочки / IBC)<br>LT: 20–30 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G5-02</strong><br><span class='badge'>CAS 68439-50-9</span></td>
+          <td><strong>Этоксилированные жирные спирты (LAE / C12-C14)</strong><br><span style='color:var(--dim);font-size:7.6pt'>Ethoxylated Fatty Alcohols · 99% активн. (EO 3–12)</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>Non-DG / IMO 9 (ряд марок)<br>— / UN 3082</td>
+          <td>Адъюванты (Бэкграунд) и смачиватели КС/МД</td>
+          <td><strong>Китай / Индия</strong><br><span style='color:var(--dim)'>Бэкап: Индия ↔ Китай + РФ (Сибур/смежники оценка)</span><br><span style='color:var(--bronze)'>Шанхай / Нава-Шева, Мундра</span></td>
+          <td>FOB / CIF<br>MOQ: 10–18 т<br>LT: 20–30 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G5-03</strong><br><span class='badge'>CAS 26264-06-2</span></td>
+          <td><strong>Специализированные пары эмульгаторов для КЭ / СЭ</strong><br><span style='color:var(--dim);font-size:7.6pt'>EC / SE Emulsifier Pairs (Calcium DDBSA + Non-ionics) · Сбалансированные пары анионный + неионогенный ПАВ</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 3 / IMO 9<br>UN 1993 / UN 3082</td>
+          <td>Модерн, Статус Голд, Авантикс, Агент Супер</td>
+          <td><strong>Китай / Индия</strong><br><span style='color:var(--dim)'>Бэкап: Индия (Sterling / Unitop) ↔ Китай (SinvoChem)</span><br><span style='color:var(--bronze)'>Шанхай / Нава-Шева</span></td>
+          <td>FOB / CIF Novorossiysk<br>MOQ: 5–16 т (IBC / бочки)<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G5-04</strong><br><span class='badge'>CAS — (полимерная смесь)</span></td>
+          <td><strong>Полимерные диспергаторы для КС и МД</strong><br><span style='color:var(--dim);font-size:7.6pt'>Polymeric Dispersants for SC / OD · Гребенчатые / акрилатные сополимеры (35–100% актив.)</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-ok'>Non-DG</span><br>Non-DG<br>—</td>
+          <td>Нортон Про, Оскар, Магнат, Эксперт Квадро ОФ</td>
+          <td><strong>Китай / Индия</strong><br><span style='color:var(--dim)'>Бэкап: Индия ↔ Китай</span><br><span style='color:var(--bronze)'>Шанхай / Нава-Шева</span></td>
+          <td>FOB / CIF<br>MOQ: 2–10 т<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G5-05</strong><br><span class='badge'>CAS 64742-94-5</span></td>
+          <td><strong>Ароматические растворители (сольвент 150 / 200 ND)</strong><br><span style='color:var(--dim);font-size:7.6pt'>Heavy Aromatic Solvents (Solvesso 150 / 200) · Фракция C10–C12, низконафталиновая (ND)</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-dg'>DG</span><br>IMO 9 / IMO 3 (по t вспышки)<br>UN 3082 / UN 1268</td>
+          <td>Основа жидких КЭ-форм (8 000 т/год)</td>
+          <td><strong>РФ (локальная оценка) / Китай</strong><br><span style='color:var(--dim)'>Бэкап: РФ (НПЗ Юга/Поволжья) ↔ Китай / Индия</span><br><span style='color:var(--bronze)'>Авто/ж/д цистерны РФ; или Циндао / Мундра</span></td>
+          <td>FCA (РФ) / CIF (импорт при нехватке ND-сорта)<br>MOQ: 20 т (танк-контейнер / автоцистерна)<br>LT: 7–14 дн. (РФ) / 35 дн. (импорт)<br><span class='badge'>Факт + Гипотеза</span></td>
+        </tr>
+<tr>
+          <td><strong>ZML-G5-06</strong><br><span class='badge'>CAS 63148-62-9</span></td>
+          <td><strong>Силиконовые пеногасители и органосиликоновые адъюванты</strong><br><span style='color:var(--dim);font-size:7.6pt'>Silicone Antifoams &amp; Trisiloxane Adjuvants · 10–30% эмульсия (пеногаситель) / 100% трисилоксан</span><br><span class='badge badge-lev'>ТЕНДЕР CN↔IN</span></td>
+          <td><span class='badge badge-ok'>Non-DG</span><br>Non-DG<br>—</td>
+          <td>Корнет, Бэкграунд + антипенные добавки в КС/ВР</td>
+          <td><strong>Китай</strong><br><span style='color:var(--dim)'>Бэкап: Индия ↔ Китай</span><br><span style='color:var(--bronze)'>Нинбо, Шанхай / Нава-Шева</span></td>
+          <td>FOB / CIF<br>MOQ: 1–5 т (IBC / бочки)<br>LT: 25–35 дн.<br><span class='badge'>Факт + Открытые данные</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+  <div class='doc-foot'><span>© 2026 Dmitry Skobtsov · Import Intelligence Platform · ZML-2026</span><span>markets_final · ГК «ЗемлякоФФ»</span></div>
+</div></body></html>

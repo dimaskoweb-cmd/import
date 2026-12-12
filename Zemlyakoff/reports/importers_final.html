@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><title>ZML-2026 · Реестр производителей Китай / Индия и Vendor Dossier</title>
+<style>@page{size:A4 portrait;margin:11mm;} @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --ink:#faf7f2; --ink2:#f2ede4; --ink3:#e8e0d0; --line:#d4c8b4;
+  --muted:#8a7a62; --dim:#5c4e38; --text:#2a2018; --bright:#1a1208;
+  --bronze:#8b6914; --green:#4a6741; --amber:#c27a10; --red:#8b2020; --purple:#5c3d7a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--ink); color:var(--text); font-family:'Manrope','Segoe UI',sans-serif;
+  font-size:10.5pt; line-height:1.45; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.page-wrap{max-width:100%; margin:0 auto;}
+.doc-head{
+  border-bottom:2px solid var(--bronze); padding-bottom:10px; margin-bottom:14px;
+  display:flex; justify-content:space-between; align-items:flex-end; gap:12px;
+}
+.doc-kicker{font-family:'JetBrains Mono',monospace; font-size:8pt; color:var(--bronze); letter-spacing:.14em; text-transform:uppercase; margin-bottom:4px;}
+.doc-title{font-family:'Cormorant Garamond',Georgia,serif; font-size:21pt; font-weight:700; color:var(--bright); line-height:1.1;}
+.doc-sub{font-size:9pt; color:var(--dim); margin-top:4px;}
+.doc-meta{text-align:right; font-family:'JetBrains Mono',monospace; font-size:8pt; color:var(--dim); white-space:nowrap;}
+h2{font-family:'Cormorant Garamond',Georgia,serif; font-size:14.5pt; font-weight:700; color:var(--bright); border-left:3px solid var(--bronze); padding-left:8px; margin:14px 0 8px;}
+h3{font-size:10.5pt; font-weight:700; color:var(--bright); margin:10px 0 5px;}
+p{margin-bottom:7px; color:var(--text);}
+.kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0 14px;}
+.kpi-box{background:var(--ink2); border:1px solid var(--line); border-radius:6px; padding:8px 10px;}
+.kpi-v{font-family:'Cormorant Garamond',Georgia,serif; font-size:16pt; font-weight:700; color:var(--bronze); line-height:1.05;}
+.kpi-l{font-size:8pt; color:var(--dim); margin-top:2px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px;}
+.card{background:var(--ink2); border:1px solid var(--line); border-radius:6px; padding:10px 12px; break-inside:avoid; margin-bottom:8px;}
+.card-title{font-weight:700; font-size:10pt; color:var(--bright); margin-bottom:3px;}
+.card-sub{font-family:'JetBrains Mono',monospace; font-size:7.8pt; color:var(--bronze); margin-bottom:5px;}
+.badge{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:7.2pt; padding:1px 5px; border-radius:3px; border:1px solid var(--line); background:var(--ink3); color:var(--dim); margin-right:3px;}
+.badge-dg{background:rgba(139,32,32,.1); color:var(--red); border-color:rgba(139,32,32,.3);}
+.badge-ok{background:rgba(74,103,65,.12); color:var(--green); border-color:rgba(74,103,65,.3);}
+.badge-lev{background:rgba(139,105,20,.14); color:var(--bronze); border-color:rgba(139,105,20,.35);}
+.badge-hyp{background:rgba(194,122,16,.12); color:var(--amber); border-color:rgba(194,122,16,.3);}
+table{width:100%; border-collapse:collapse; margin:6px 0 12px; font-size:8.2pt;}
+th{background:var(--ink3); color:var(--bright); font-family:'JetBrains Mono',monospace; font-size:7.4pt; text-transform:uppercase; letter-spacing:.04em; text-align:left; padding:5px 6px; border:1px solid var(--line);}
+td{padding:5px 6px; border:1px solid var(--line); vertical-align:top;}
+tr{break-inside:avoid;}
+tbody tr:nth-child(even){background:rgba(242,237,228,.45);}
+.note-box{background:rgba(139,105,20,.08); border-left:3px solid var(--bronze); padding:7px 10px; font-size:8.5pt; margin:8px 0; break-inside:avoid;}
+.doc-foot{margin-top:14px; padding-top:8px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:7.5pt; color:var(--muted); display:flex; justify-content:space-between;}
+.page-break{page-break-before:always;}</style></head><body><div class='page-wrap'>
+  <div class='doc-head'>
+    <div>
+      <div class='doc-kicker'>Import Intelligence Platform · ZML-2026 · Раздел 02</div>
+      <div class='doc-title'>Реестр прямых производителей (CN / IN) и Vendor Dossier</div>
+      <div class='doc-sub'>ГК &#171;ЗемлякоФФ&#187; (ООО &#171;Землякофф ФитоФармация&#187;) · 30 верифицированных заводов + 18 точек переговорного рычага</div>
+    </div>
+    <div class='doc-meta'>Версия 2.8.5<br>Дата: 12.12.2026<br>Автор: Dmitry Skobtsov</div>
+  </div>
+  <div class='note-box'><strong>Методика K-Score (0–10):</strong> интегральный индекс пригодности завода под модель «ЗемлякоФФ»: прямой синтез TC (30%) + статус ICAMA/CIBRC и экспорт в ЕС/США/Австралию (25%) + допуск DG и близость к порту (20%) + совместимость по валюте/срокам (15%) + ценность в паре CN↔IN (10%).</div>
+  <h2>1. Полный реестр производителей (18 Китай · 12 Индия)</h2>
+  <table>
+    <thead><tr><th style='width:22%'>Производитель</th><th style='width:16%'>Кластер и порт</th><th style='width:24%'>Группы и ключевые д.в.</th><th style='width:18%'>Регуляторика и DG</th><th style='width:6%'>K-Sc.</th><th style='width:14%'>Базис / Валюта / LT</th></tr></thead>
+    <tbody><tr>
+      <td><strong>Jiangsu Yangnong Chemical Co., Ltd. (Sinochem)</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Цзянсу (Янчжоу / Рудун)<br><span style='color:var(--bronze)'>Шанхай / Наньтун</span></td>
+      <td><strong>G1, G2, G4</strong><br><span style='font-size:7.6pt'>Глифосат, никосульфурон, лямбда-цигалотрин, альфа-циперметрин, клетодим</span></td>
+      <td>ICAMA TC &#183; Поставки в ЕС, США, Австралию &#183; COA/MSDS<br><span class='badge'>IMO 6.1 / 9 &#183; Полный цикл DG</span></td>
+      <td><strong>9.2</strong></td>
+      <td>FOB Shanghai / CIF · CNY / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Shandong Weifang Rainbow Chemical Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Шаньдун (Вэйфан)<br><span style='color:var(--bronze)'>Циндао</span></td>
+      <td><strong>G1, G2, G3, G4</strong><br><span style='font-size:7.6pt'>Тебуконазол, дифеноконазол, протиоконазол, имазамокс, метрибузин, 2,4-Д, фипронил, клетодим</span></td>
+      <td>Топ-1 КНР по портфелю регистраций ICAMA TC &#183; Глобальный экспорт (ЕС/ЛАТ/СНГ)<br><span class='badge'>IMO 6.1 / 9 &#183; Экспортная лицензия</span></td>
+      <td><strong>9.1</strong></td>
+      <td>FOB Qingdao / CIF Novorossiysk · CNY / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Zhejiang Wynca Chemical Industry Group Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Чжэцзян (Ханчжоу / Цзяньдэ)<br><span style='color:var(--bronze)'>Нинбо / Шанхай</span></td>
+      <td><strong>G1, G5</strong><br><span style='font-size:7.6pt'>Глифосат (кислота / калиевая соль), органосиликоновые адъюванты и пеногасители</span></td>
+      <td>ICAMA TC &#183; Публичная компания (SSE) &#183; Поставки в США/ЕС/РФ<br><span class='badge'>Non-DG / IMO 9</span></td>
+      <td><strong>9.0</strong></td>
+      <td>FOB Ningbo/Shanghai / CIF · CNY / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Jiangsu SinvoChem Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Спецпроизводитель ПАВ и ко-формулянтов</span></td>
+      <td>Цзянсу (Янчжоу / Нанкин)<br><span style='color:var(--bronze)'>Шанхай</span></td>
+      <td><strong>G5</strong><br><span style='font-size:7.6pt'>Полимерные диспергаторы (SC/OD), эмульгаторы (EC/SE), полисорбаты, этоксилаты, силиконы</span></td>
+      <td>ISO 9001/14001 &#183; Профильный R&amp;D-центр рецептур СЗР<br><span class='badge'>Non-DG / IMO 3 / 9</span></td>
+      <td><strong>8.9</strong></td>
+      <td>FOB Shanghai / CIF Novorossiysk · CNY / USD · 20–30 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Hailir Pesticides and Chemicals Group Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Шаньдун (Циндао / Вэйфан)<br><span style='color:var(--bronze)'>Циндао</span></td>
+      <td><strong>G3, G4</strong><br><span style='font-size:7.6pt'>Протиоконазол, пираклостробин, боскалид, тиаметоксам, ацетамиприд</span></td>
+      <td>ICAMA TC &#183; Публичная компания (SSE: 603639) &#183; COA/MSDS<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.9</strong></td>
+      <td>FOB Qingdao / CIF · CNY / USD · 25–40 дн.</td>
+    </tr>
+<tr>
+      <td><strong>UPL Limited (Ankleshwar / Vapi)</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Гуджарат (Анклешвар / Вапи)<br><span style='color:var(--bronze)'>Нава-Шева / Мундра / Хазира</span></td>
+      <td><strong>G3, G4</strong><br><span style='font-size:7.6pt'>Пропиконазол, ципроконазол, тиаметоксам, ацетамиприд</span></td>
+      <td>CIBRC &#183; Глобальный топ-5 &#183; Экспорт ЕС/США/ЛАТ &#183; COA/MSDS<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.8</strong></td>
+      <td>FOB Nhava Sheva/Mundra / CIF · INR / USD / AED · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Unitop Chemicals Pvt. Ltd. (Rossari Biotech)</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Спецпроизводитель ПАВ и ко-формулянтов</span></td>
+      <td>Махараштра (Мумбаи) / Гуджарат (Дахедж)<br><span style='color:var(--bronze)'>Нава-Шева / Мундра</span></td>
+      <td><strong>G5</strong><br><span style='font-size:7.6pt'>Эмульгаторы EC/EW/ME, диспергаторы (DISPERTOX), этоксилаты, адъюванты, пеногасители</span></td>
+      <td>ISO 9001/14001 &#183; Группа Rossari Biotech (NSE: ROSSARI)<br><span class='badge'>Non-DG / IMO 3 / 9</span></td>
+      <td><strong>8.8</strong></td>
+      <td>FOB Nhava Sheva / CIF Novorossiysk · INR / USD / AED · 20–30 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Nutrichem Co., Ltd. (Shangyu / Beijing)</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Чжэцзян (Шанъюй) / Цзянсу<br><span style='color:var(--bronze)'>Нинбо / Шанхай</span></td>
+      <td><strong>G2, G3, G4</strong><br><span style='font-size:7.6pt'>Флумиоксазин, этофумезат, протиоконазол, пиноксаден, флудиоксонил, боскалид</span></td>
+      <td>ICAMA TC &#183; Поставки в ЕС, США, Австралию &#183; OECD GLP<br><span class='badge'>IMO 9 / GLP-лаборатории</span></td>
+      <td><strong>8.8</strong></td>
+      <td>FOB Ningbo/Shanghai / CIF · CNY / USD / EUR · 30–45 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Anhui Guangxin Agrochemical Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Аньхой (Сюаньчэн)<br><span style='color:var(--bronze)'>Шанхай / Уху</span></td>
+      <td><strong>G1, G2, G3, G4</strong><br><span style='font-size:7.6pt'>Карбендазим, тиофанат-метил, глифосат, фенмедифам, десмедифам, прохлораз</span></td>
+      <td>ICAMA TC &#183; Публичная компания (SSE: 603599) &#183; Глобальный экспорт<br><span class='badge'>IMO 9</span></td>
+      <td><strong>8.8</strong></td>
+      <td>FOB Shanghai / CIF · CNY / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Meghmani Organics Ltd. / Meghmani Industries Ltd.</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Гуджарат (Дахедж / Паноли / Ахмедабад)<br><span style='color:var(--bronze)'>Мундра / Нава-Шева</span></td>
+      <td><strong>G2, G4</strong><br><span style='font-size:7.6pt'>2,4-Д (эфир/кислота/соли), метрибузин, тиаметоксам, пиретроиды</span></td>
+      <td>CIBRC &#183; Публичная компания (NSE/BSE) &#183; Экспорт ЕС/США/СНГ<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.7</strong></td>
+      <td>FOB Mundra / CIF Novorossiysk · INR / USD / AED · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Nantong Jiangshan Agrochemical &amp; Chemicals Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Цзянсу (Наньтун)<br><span style='color:var(--bronze)'>Наньтун / Шанхай</span></td>
+      <td><strong>G1</strong><br><span style='font-size:7.6pt'>Глифосат TC и соли</span></td>
+      <td>ICAMA TC &#183; Публичная компания (SSE: 600389)<br><span class='badge'>Non-DG / IMO 9</span></td>
+      <td><strong>8.7</strong></td>
+      <td>FOB Shanghai/Nantong · CNY / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Bharat Rasayan Ltd.</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Гуджарат (Дахедж / Анклешвар)<br><span style='color:var(--bronze)'>Мундра / Нава-Шева</span></td>
+      <td><strong>G3, G4</strong><br><span style='font-size:7.6pt'>Лямбда-цигалотрин, альфа-циперметрин, пропиконазол, тебуконазол</span></td>
+      <td>CIBRC &#183; Публичная компания (NSE) &#183; Экспорт в &gt;75 стран<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.6</strong></td>
+      <td>FOB Mundra/Nhava Sheva / CIF · INR / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Jiangsu Lianhe Chemical Technology Co., Ltd. (Lianhetech)</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Цзянсу (Тайчжоу / Шанхай)<br><span style='color:var(--bronze)'>Шанхай</span></td>
+      <td><strong>G2, G3, G4</strong><br><span style='font-size:7.6pt'>Флуксапироксад, пиноксаден, трибенурон-метил, боскалид, мефеноксам</span></td>
+      <td>ICAMA TC &#183; Публичная компания (SZSE: 002250) &#183; Экспорт ЕС/США<br><span class='badge'>IMO 9 / High-barrier synthesis</span></td>
+      <td><strong>8.6</strong></td>
+      <td>FOB Shanghai / CIF · CNY / USD · 35–45 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Jiangsu Sword Agrochemicals Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Цзянсу (Яньчэн)<br><span style='color:var(--bronze)'>Шанхай / Ляньюньган</span></td>
+      <td><strong>G3, G4</strong><br><span style='font-size:7.6pt'>Тебуконазол, дифеноконазол, ципроконазол, пропиконазол, флутриафол, тритиконазол</span></td>
+      <td>ICAMA TC &#183; Высокая специализация по триазолам<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.5</strong></td>
+      <td>FOB Shanghai / CIF · CNY / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Heranba Industries Ltd.</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Гуджарат (Вапи / Саригам)<br><span style='color:var(--bronze)'>Нава-Шева / Хазира</span></td>
+      <td><strong>G4</strong><br><span style='font-size:7.6pt'>Лямбда-цигалотрин, альфа-циперметрин, ацетамиприд, люфенурон</span></td>
+      <td>CIBRC &#183; Публичная компания (NSE/BSE) &#183; Топ-экспортёр пиретроидов<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.5</strong></td>
+      <td>FOB Nhava Sheva / CIF Novorossiysk · INR / USD / AED · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Rallis India Limited (A Tata Enterprise)</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Гуджарат (Анклешвар / Дахедж)<br><span style='color:var(--bronze)'>Нава-Шева / Мундра</span></td>
+      <td><strong>G3, G4</strong><br><span style='font-size:7.6pt'>Лямбда-цигалотрин, пендиметалин, специализированные фунгициды</span></td>
+      <td>CIBRC &#183; Группа Tata &#183; Экспорт в ЕС, США, Японию<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.5</strong></td>
+      <td>FOB Nhava Sheva / CIF · INR / USD · 30–40 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Dhanuka Agritech Limited (Dahej PCPIR)</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Гуджарат (Дахедж PCPIR)<br><span style='color:var(--bronze)'>Мундра / Хазира</span></td>
+      <td><strong>G3, G4</strong><br><span style='font-size:7.6pt'>Дифеноконазол, лямбда-цигалотрин, пиретроиды и триазолы</span></td>
+      <td>CIBRC &#183; Публичная компания &#183; Современный синтез (38 акров, Дахедж)<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.4</strong></td>
+      <td>FOB Mundra / CIF · INR / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Sterling Auxiliaries Pvt. Ltd.</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Спецпроизводитель ПАВ и ко-формулянтов</span></td>
+      <td>Гуджарат (Дахедж) / Махараштра<br><span style='color:var(--bronze)'>Мундра / Нава-Шева</span></td>
+      <td><strong>G5</strong><br><span style='font-size:7.6pt'>Модульные и бинарные эмульгаторы (STERMUL) для КЭ, встроенные адъюванты, полисорбаты</span></td>
+      <td>ISO 9001 &#183; Специализация на агро-эмульгаторах<br><span class='badge'>Non-DG / IMO 3 / 9</span></td>
+      <td><strong>8.4</strong></td>
+      <td>FOB Nhava Sheva/Mundra / CIF · INR / USD · 25–30 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Jiangsu Changqing Agrochemical Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Цзянсу (Янчжоу / Наньтун)<br><span style='color:var(--bronze)'>Шанхай</span></td>
+      <td><strong>G2, G3, G4</strong><br><span style='font-size:7.6pt'>Мезотрион, флорасулам, трибенурон-метил, имазамокс, фипронил, ципроконазол</span></td>
+      <td>ICAMA TC &#183; Публичная компания (SZSE: 002391)<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.4</strong></td>
+      <td>FOB Shanghai / CIF · CNY / USD · 25–40 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Ratnakar India Ltd.</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Гуджарат (Дахедж / Ахмедабад)<br><span style='color:var(--bronze)'>Мундра / Нава-Шева</span></td>
+      <td><strong>G2, G3</strong><br><span style='font-size:7.6pt'>Тебуконазол, пропиконазол, метрибузин</span></td>
+      <td>CIBRC &#183; Экспорт в ЕС, СНГ, Латинскую Америку<br><span class='badge'>IMO 9</span></td>
+      <td><strong>8.3</strong></td>
+      <td>FOB Mundra / CIF Novorossiysk · INR / USD / AED · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Nanjing Red Sun Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Цзянсу (Нанкин / Аньхой)<br><span style='color:var(--bronze)'>Шанхай / Нанкин</span></td>
+      <td><strong>G1, G4</strong><br><span style='font-size:7.6pt'>Дикват дибромид, тиаметоксам, ацетамиприд (пиридиновая цепь)</span></td>
+      <td>ICAMA TC &#183; Публичная компания (SZSE: 000525)<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.3</strong></td>
+      <td>FOB Shanghai / CIF · CNY / USD · 30–40 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Adama Huifeng (Jiangsu) Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Цзянсу (Яньчэн)<br><span style='color:var(--bronze)'>Шанхай / Ляньюньган</span></td>
+      <td><strong>G2, G3, G4</strong><br><span style='font-size:7.6pt'>Флудиоксонил, прохлораз, флумиоксазин, флутриафол</span></td>
+      <td>ICAMA TC &#183; Стандарты группы ADAMA<br><span class='badge'>IMO 9 / 6.1</span></td>
+      <td><strong>8.3</strong></td>
+      <td>FOB Shanghai / CIF · CNY / USD · 30–45 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Lier Chemical Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Сычуань (Мяньян / Гуанъань)<br><span style='color:var(--bronze)'>Шанхай (баржа) / Ж/д Чэнду</span></td>
+      <td><strong>G1, G2</strong><br><span style='font-size:7.6pt'>Дикват, бипиридиловые и пиридиновые гербициды/интермедиаты</span></td>
+      <td>ICAMA TC &#183; Публичная компания (SZSE: 002258)<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.2</strong></td>
+      <td>FOB Shanghai / CPT Alashankou · CNY / USD · 30–45 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Tagros Chemicals India Pvt. Ltd.</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-2</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Гуджарат (Дахедж) / Тамилнад<br><span style='color:var(--bronze)'>Мундра / Ченнаи</span></td>
+      <td><strong>G3, G4</strong><br><span style='font-size:7.6pt'>Дифеноконазол, ципроконазол, альфа-циперметрин</span></td>
+      <td>CIBRC &#183; Крупный глобальный экспортёр TC<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.2</strong></td>
+      <td>FOB Mundra / CIF · INR / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Gujarat Insecticides Limited (Gharda Group)</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Гуджарат (Анклешвар)<br><span style='color:var(--bronze)'>Нава-Шева / Хазира</span></td>
+      <td><strong>G3, G4</strong><br><span style='font-size:7.6pt'>Карбендазим, фипронил, циперметрин/пиретроиды</span></td>
+      <td>CIBRC &#183; Группа Gharda &#183; Собственные технологии синтеза<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.2</strong></td>
+      <td>FOB Nhava Sheva / CIF · INR / USD · 30–40 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Shandong Binnong Technology Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-1</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Шаньдун (Биньчжоу)<br><span style='color:var(--bronze)'>Циндао</span></td>
+      <td><strong>G2, G4</strong><br><span style='font-size:7.6pt'>2,4-Д (эфир/соли), клетодим, имазамокс, фенмедифам, тиофанат-метил</span></td>
+      <td>ICAMA TC &#183; Широкий экспортный портфель регистраций<br><span class='badge'>IMO 9</span></td>
+      <td><strong>8.2</strong></td>
+      <td>FOB Qingdao / CIF · CNY / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Jiangsu Rotam Chemistry Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-2</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Цзянсу (Куньшань / Сучжоу)<br><span style='color:var(--bronze)'>Шанхай</span></td>
+      <td><strong>G3</strong><br><span style='font-size:7.6pt'>Пираклостробин, стробилурины, смесевые технологические компоненты</span></td>
+      <td>ICAMA TC &#183; Глобальное досье (ЕС/ЛАТ/США)<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>8.1</strong></td>
+      <td>FOB Shanghai / CIF · CNY / USD / EUR · 30–40 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Shandong Sino-Agri United Biotechnology Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-2</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Шаньдун (Тайань / Вэйфан)<br><span style='color:var(--bronze)'>Циндао</span></td>
+      <td><strong>G2, G4</strong><br><span style='font-size:7.6pt'>Никосульфурон, мефеноксам (металаксил-М), неоникотиноиды</span></td>
+      <td>ICAMA TC &#183; Публичная компания (SZSE: 002909)<br><span class='badge'>Non-DG / IMO 9</span></td>
+      <td><strong>8.0</strong></td>
+      <td>FOB Qingdao / CIF · CNY / USD · 25–35 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Zhejiang Zhongshan Chemical Industry Group Co., Ltd.</strong><br><span class='badge'>CN</span> <span class='badge'>Tier-2</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Чжэцзян (Чансин) / Аньхой<br><span style='color:var(--bronze)'>Шанхай / Нинбо</span></td>
+      <td><strong>G2, G3</strong><br><span style='font-size:7.6pt'>Мезотрион, метрибузин, этофумезат, дитианон</span></td>
+      <td>ICAMA TC &#183; Экспорт в &gt;60 стран<br><span class='badge'>IMO 6.1 / 9</span></td>
+      <td><strong>7.9</strong></td>
+      <td>FOB Shanghai/Ningbo · CNY / USD · 30–40 дн.</td>
+    </tr>
+<tr>
+      <td><strong>Volkschem Crop Science Pvt. Ltd.</strong><br><span class='badge badge-ok'>IN</span> <span class='badge'>Tier-2</span> <span style='font-size:7.6pt;color:var(--dim)'>Прямой завод-синтезатор</span></td>
+      <td>Гуджарат (Ахмедабад)<br><span style='color:var(--bronze)'>Мундра</span></td>
+      <td><strong>G2, G3</strong><br><span style='font-size:7.6pt'>Тебуконазол, 2,4-Д (производные)</span></td>
+      <td>CIBRC &#183; Экспортно-ориентированный завод в Гуджарате<br><span class='badge'>IMO 9</span></td>
+      <td><strong>7.6</strong></td>
+      <td>FOB Mundra / CIF · INR / USD · 25–35 дн.</td>
+    </tr></tbody>
+  </table>
+  <div class='page-break'></div>
+  <h2>2. Индикатор «Точки переговорного рычага» (прямые тендеры Китай ↔ Индия)</h2>
+  <p style='font-size:8.8pt;color:var(--dim)'>18 позиций каталога «ЗемлякоФФ», где прямые заводы Китая и Индии обладают сопоставимыми мощностями — приоритет №1 для проведения параллельных ценовых тендеров и сплит-контрактования 60/40.</p>
+  <table>
+    <thead><tr><th style='width:14%'>SKU / Группа</th><th style='width:26%'>Действующее вещество</th><th style='width:22%'>Контур конкуренции</th><th style='width:38%'>Участники тендерного пула</th></tr></thead>
+    <tbody><tr>
+      <td><strong>ZML-G2-01</strong> · G2</td>
+      <td><strong>2,4-Д (сложный 2-этилгексиловый эфир)</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 1928-43-4 · DG</span></td>
+      <td>Китай / Индия ↔ Индия ↔ Китай (полная пара)</td>
+      <td>Meghmani Organics Ltd. / Meghmani Industries Ltd.; Shandong Binnong Technology Co., Ltd.; Shandong Weifang Rainbow Chemical Co., Ltd.; Volkschem Crop Science Pvt. Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G2-05</strong> · G2</td>
+      <td><strong>Мезотрион</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 104206-82-8 · DG</span></td>
+      <td>Китай ↔ Индия (отдельные производители)</td>
+      <td>Jiangsu Changqing Agrochemical Co., Ltd.; Zhejiang Zhongshan Chemical Industry Group Co., Ltd.; Shandong Weifang Rainbow Chemical Co., Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G2-08</strong> · G2</td>
+      <td><strong>Метрибузин</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 21087-64-9 · DG</span></td>
+      <td>Индия / Китай ↔ Китай ↔ Индия (прямой тендер)</td>
+      <td>Meghmani Organics Ltd. / Meghmani Industries Ltd.; Ratnakar India Ltd.; Shandong Weifang Rainbow Chemical Co., Ltd.; Zhejiang Zhongshan Chemical Industry Group Co., Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G3-01</strong> · G3</td>
+      <td><strong>Тебуконазол</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 107534-96-3 · DG</span></td>
+      <td>Китай / Индия ↔ Индия ↔ Китай (прямой тендер)</td>
+      <td>Jiangsu Sword Agrochemicals Co., Ltd.; Ratnakar India Ltd.; Volkschem Crop Science Pvt. Ltd.; Shandong Weifang Rainbow Chemical Co., Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G3-05</strong> · G3</td>
+      <td><strong>Дифеноконазол</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 119446-68-3 · DG</span></td>
+      <td>Китай / Индия ↔ Индия ↔ Китай (прямой тендер)</td>
+      <td>Dhanuka Agritech Limited (Dahej PCPIR); Tagros Chemicals India Pvt. Ltd.; Jiangsu Sword Agrochemicals Co., Ltd.; Shandong Weifang Rainbow Chemical Co., Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G3-06</strong> · G3</td>
+      <td><strong>Ципроконазол</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 94361-06-5 · DG</span></td>
+      <td>Индия / Китай ↔ Китай ↔ Индия</td>
+      <td>UPL Limited (Ankleshwar / Vapi); Tagros Chemicals India Pvt. Ltd.; Jiangsu Sword Agrochemicals Co., Ltd.; Jiangsu Changqing Agrochemical Co., Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G3-07</strong> · G3</td>
+      <td><strong>Пропиконазол</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 60207-90-1 · DG</span></td>
+      <td>Индия / Китай ↔ Китай ↔ Индия (прямой тендер)</td>
+      <td>UPL Limited (Ankleshwar / Vapi); Ratnakar India Ltd.; Jiangsu Sword Agrochemicals Co., Ltd.; Shandong Weifang Rainbow Chemical Co., Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G3-09</strong> · G3</td>
+      <td><strong>Карбендазим</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 10605-21-7 · DG</span></td>
+      <td>Китай ↔ Индия (Gharda / прочие) ↔ Китай</td>
+      <td>Anhui Guangxin Agrochemical Co., Ltd.; Gujarat Insecticides Limited (Gharda Group); Shandong Weifang Rainbow Chemical Co., Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G4-01</strong> · G4</td>
+      <td><strong>Тиаметоксам</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 153719-23-4 · DG</span></td>
+      <td>Китай ↔ Индия ↔ Китай (прямой тендер)</td>
+      <td>Hailir Pesticides and Chemicals Group Co., Ltd.; Nanjing Red Sun Co., Ltd.; UPL Limited (Ankleshwar / Vapi); Meghmani Organics Ltd. / Meghmani Industries Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G4-02</strong> · G4</td>
+      <td><strong>Ацетамиприд</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 135410-20-7 · DG</span></td>
+      <td>Китай / Индия ↔ Индия ↔ Китай</td>
+      <td>Hailir Pesticides and Chemicals Group Co., Ltd.; Nanjing Red Sun Co., Ltd.; UPL Limited (Ankleshwar / Vapi); Heranba Industries Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G4-04</strong> · G4</td>
+      <td><strong>Лямбда-цигалотрин</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 91465-08-6 · DG</span></td>
+      <td>Индия / Китай ↔ Индия ↔ Китай (ключевой паритет)</td>
+      <td>Rallis India Limited (A Tata Enterprise); Bharat Rasayan Ltd.; Heranba Industries Ltd.; Dhanuka Agritech Limited (Dahej PCPIR); Jiangsu Yangnong Chemical Co., Ltd. (Sinochem)</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G4-05</strong> · G4</td>
+      <td><strong>Альфа-циперметрин</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 67375-30-8 · DG</span></td>
+      <td>Индия / Китай ↔ Индия ↔ Китай</td>
+      <td>Heranba Industries Ltd.; Tagros Chemicals India Pvt. Ltd.; Bharat Rasayan Ltd.; Jiangsu Yangnong Chemical Co., Ltd. (Sinochem)</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G5-01</strong> · G5</td>
+      <td><strong>Полисорбаты (Tween 20 / 80, эмульгаторы)</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 9005-65-6 · Non-DG</span></td>
+      <td>Китай / Индия ↔ РФ / Индия ↔ Китай</td>
+      <td>Jiangsu SinvoChem Co., Ltd.; Unitop Chemicals Pvt. Ltd. (Rossari Biotech); Sterling Auxiliaries Pvt. Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G5-02</strong> · G5</td>
+      <td><strong>Этоксилированные жирные спирты (LAE / C12-C14)</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 68439-50-9 · DG</span></td>
+      <td>Китай / Индия ↔ Индия ↔ Китай + РФ (Сибур/смежники оценка)</td>
+      <td>Jiangsu SinvoChem Co., Ltd.; Unitop Chemicals Pvt. Ltd. (Rossari Biotech); Sterling Auxiliaries Pvt. Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G5-03</strong> · G5</td>
+      <td><strong>Специализированные пары эмульгаторов для КЭ / СЭ</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 26264-06-2 · DG</span></td>
+      <td>Китай / Индия ↔ Индия (Sterling / Unitop) ↔ Китай (SinvoChem)</td>
+      <td>Jiangsu SinvoChem Co., Ltd.; Sterling Auxiliaries Pvt. Ltd.; Unitop Chemicals Pvt. Ltd. (Rossari Biotech)</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G5-04</strong> · G5</td>
+      <td><strong>Полимерные диспергаторы для КС и МД</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS — (полимерная смесь) · Non-DG</span></td>
+      <td>Китай / Индия ↔ Индия ↔ Китай</td>
+      <td>Jiangsu SinvoChem Co., Ltd.; Unitop Chemicals Pvt. Ltd. (Rossari Biotech); Sterling Auxiliaries Pvt. Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G5-05</strong> · G5</td>
+      <td><strong>Ароматические растворители (сольвент 150 / 200 ND)</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 64742-94-5 · DG</span></td>
+      <td>РФ (локальная оценка) / Китай ↔ РФ (НПЗ Юга/Поволжья) ↔ Китай / Индия</td>
+      <td>Jiangsu SinvoChem Co., Ltd.; Sterling Auxiliaries Pvt. Ltd.</td>
+    </tr>
+<tr>
+      <td><strong>ZML-G5-06</strong> · G5</td>
+      <td><strong>Силиконовые пеногасители и органосиликоновые адъюванты</strong><br><span style='font-size:7.6pt;color:var(--dim)'>CAS 63148-62-9 · Non-DG</span></td>
+      <td>Китай ↔ Индия ↔ Китай</td>
+      <td>Zhejiang Wynca Chemical Industry Group Co., Ltd.; Jiangsu SinvoChem Co., Ltd.; Unitop Chemicals Pvt. Ltd. (Rossari Biotech)</td>
+    </tr></tbody>
+  </table>
+  <div class='page-break'></div>
+  <h2>3. Карточки производителей (Vendor Dossier · Top-12 Tier-1)</h2>
+  <div class='grid-2'><div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · CN-YANGNONG · K-SCORE 9.2/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Jiangsu Yangnong Chemical Co., Ltd. (Sinochem)</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Цзянсу (Янчжоу / Рудун) → Шанхай / Наньтун | <strong>Группы:</strong> G1, G2, G4 | <strong>DG:</strong> IMO 6.1 / 9 &#183; Полный цикл DG</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Глифосат, никосульфурон, лямбда-цигалотрин, альфа-циперметрин, клетодим</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> ICAMA TC &#183; Поставки в ЕС, США, Австралию &#183; COA/MSDS | <strong>Условия:</strong> FOB Shanghai / CIF, CNY / USD, LT 25–35 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Эталон качества в пиретроидах и глифосате, госконтроль Sinochem, стабильность партий</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Более высокий прайс и жёсткие комплаенс-проверки по экспорту в РФ | <strong>Бэкап-пара:</strong> Rallis India Limited (A Tata Enterprise), Bharat Rasayan Ltd.</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · CN-RAINBOW · K-SCORE 9.1/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Shandong Weifang Rainbow Chemical Co., Ltd.</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Шаньдун (Вэйфан) → Циндао | <strong>Группы:</strong> G1, G2, G3, G4 | <strong>DG:</strong> IMO 6.1 / 9 &#183; Экспортная лицензия</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Тебуконазол, дифеноконазол, протиоконазол, имазамокс, метрибузин, 2,4-Д, фипронил, клетодим</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> Топ-1 КНР по портфелю регистраций ICAMA TC &#183; Глобальный экспорт (ЕС/ЛАТ/СНГ) | <strong>Условия:</strong> FOB Qingdao / CIF Novorossiysk, CNY / USD, LT 25–35 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Максимальная ширина портфеля д.в. из ТЗ, отлаженная экспортная документация</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Сезонная загрузка мощностей в Q1, часть позиций требует проверки (собств. синтез vs субконтракт) | <strong>Бэкап-пара:</strong> Meghmani Organics Ltd. / Meghmani Industries Ltd., Ratnakar India Ltd., Dhanuka Agritech Limited (Dahej PCPIR)</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · CN-WYNCA · K-SCORE 9.0/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Zhejiang Wynca Chemical Industry Group Co., Ltd.</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Чжэцзян (Ханчжоу / Цзяньдэ) → Нинбо / Шанхай | <strong>Группы:</strong> G1, G5 | <strong>DG:</strong> Non-DG / IMO 9</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Глифосат (кислота / калиевая соль), органосиликоновые адъюванты и пеногасители</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> ICAMA TC &#183; Публичная компания (SSE) &#183; Поставки в США/ЕС/РФ | <strong>Условия:</strong> FOB Ningbo/Shanghai / CIF, CNY / USD, LT 25–35 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Вертикальная интеграция в глифосат + кремнийорганику (двойная синергия G1 + G5)</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Волатильность цен на жёлтый фосфор и промышленный кремний | <strong>Бэкап-пара:</strong> Nantong Jiangshan Agrochemical &amp; Chemicals Co., Ltd., Unitop Chemicals Pvt. Ltd. (Rossari Biotech)</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · CN-HAILIR · K-SCORE 8.9/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Hailir Pesticides and Chemicals Group Co., Ltd.</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Шаньдун (Циндао / Вэйфан) → Циндао | <strong>Группы:</strong> G3, G4 | <strong>DG:</strong> IMO 6.1 / 9</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Протиоконазол, пираклостробин, боскалид, тиаметоксам, ацетамиприд</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> ICAMA TC &#183; Публичная компания (SSE: 603639) &#183; COA/MSDS | <strong>Условия:</strong> FOB Qingdao / CIF, CNY / USD, LT 25–40 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Один из лидеров Китая по новому поколению фунгицидов (протиоконазол, пираклостробин) и неоникотиноидам</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Спрос внутри КНР периодически сокращает экспортные квоты на протиоконазол | <strong>Бэкап-пара:</strong> UPL Limited (Ankleshwar / Vapi), Meghmani Organics Ltd. / Meghmani Industries Ltd.</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · CN-GUANGXIN · K-SCORE 8.8/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Anhui Guangxin Agrochemical Co., Ltd.</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Аньхой (Сюаньчэн) → Шанхай / Уху | <strong>Группы:</strong> G1, G2, G3, G4 | <strong>DG:</strong> IMO 9</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Карбендазим, тиофанат-метил, глифосат, фенмедифам, десмедифам, прохлораз</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> ICAMA TC &#183; Публичная компания (SSE: 603599) &#183; Глобальный экспорт | <strong>Условия:</strong> FOB Shanghai / CIF, CNY / USD, LT 25–35 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Мощная фосгеновая интеграция, лучшая себестоимость по бензимидазолам и фенилкарбаматам</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Региональные экологические проверки в промпарке Аньхоя | <strong>Бэкап-пара:</strong> Gujarat Insecticides Limited (Gharda Group), Shandong Binnong Technology Co., Ltd.</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · CN-SWORD · K-SCORE 8.5/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Jiangsu Sword Agrochemicals Co., Ltd.</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Цзянсу (Яньчэн) → Шанхай / Ляньюньган | <strong>Группы:</strong> G3, G4 | <strong>DG:</strong> IMO 6.1 / 9</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Тебуконазол, дифеноконазол, ципроконазол, пропиконазол, флутриафол, тритиконазол</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> ICAMA TC &#183; Высокая специализация по триазолам | <strong>Условия:</strong> FOB Shanghai / CIF, CNY / USD, LT 25–35 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Узкопрофильный гигант именно в линейке триазолов (G3 + G4), высокая повторяемость чистоты</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Промышленный парк в северном Цзянсу периодически проходит строгий ЭКО-аудит | <strong>Бэкап-пара:</strong> Ratnakar India Ltd., Dhanuka Agritech Limited (Dahej PCPIR), UPL Limited (Ankleshwar / Vapi)</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · CN-SINVOCHEM · K-SCORE 8.9/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Jiangsu SinvoChem Co., Ltd.</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Цзянсу (Янчжоу / Нанкин) → Шанхай | <strong>Группы:</strong> G5 | <strong>DG:</strong> Non-DG / IMO 3 / 9</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Полимерные диспергаторы (SC/OD), эмульгаторы (EC/SE), полисорбаты, этоксилаты, силиконы</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> ISO 9001/14001 &#183; Профильный R&amp;D-центр рецептур СЗР | <strong>Условия:</strong> FOB Shanghai / CIF Novorossiysk, CNY / USD, LT 20–30 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Техподдержка по адаптации рецептур КЭ/КС/МД под воду РФ, прямой R&amp;D-контакт для завода в Невинномысске</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Зависимость от импортного EO/PO сырья при скачках нефтехимии | <strong>Бэкап-пара:</strong> Unitop Chemicals Pvt. Ltd. (Rossari Biotech), Sterling Auxiliaries Pvt. Ltd.</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · IN-UPL · K-SCORE 8.8/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>UPL Limited (Ankleshwar / Vapi)</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Гуджарат (Анклешвар / Вапи) → Нава-Шева / Мундра / Хазира | <strong>Группы:</strong> G3, G4 | <strong>DG:</strong> IMO 6.1 / 9</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Пропиконазол, ципроконазол, тиаметоксам, ацетамиприд</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> CIBRC &#183; Глобальный топ-5 &#183; Экспорт ЕС/США/ЛАТ &#183; COA/MSDS | <strong>Условия:</strong> FOB Nhava Sheva/Mundra / CIF, INR / USD / AED, LT 25–35 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Масштаб и надёжность транснационального производителя, идеальное досье для Польши и Сербии</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Сложный корпоративный комплаенс для прямых поставок в РФ | <strong>Бэкап-пара:</strong> Jiangsu Sword Agrochemicals Co., Ltd., Hailir Pesticides and Chemicals Group Co., Ltd.</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · IN-MEGHMANI · K-SCORE 8.7/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Meghmani Organics Ltd. / Meghmani Industries Ltd.</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Гуджарат (Дахедж / Паноли / Ахмедабад) → Мундра / Нава-Шева | <strong>Группы:</strong> G2, G4 | <strong>DG:</strong> IMO 6.1 / 9</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> 2,4-Д (эфир/кислота/соли), метрибузин, тиаметоксам, пиретроиды</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> CIBRC &#183; Публичная компания (NSE/BSE) &#183; Экспорт ЕС/США/СНГ | <strong>Условия:</strong> FOB Mundra / CIF Novorossiysk, INR / USD / AED, LT 25–35 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Мощный прямой бэкап Китаю по 2,4-Д, метрибузину и тиаметоксаму; опыт работы с СНГ</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Возможны задержки судозаходов в муссон (июль–август) | <strong>Бэкап-пара:</strong> Shandong Weifang Rainbow Chemical Co., Ltd., Shandong Binnong Technology Co., Ltd.</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · IN-BHARAT-RASAYAN · K-SCORE 8.6/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Bharat Rasayan Ltd.</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Гуджарат (Дахедж / Анклешвар) → Мундра / Нава-Шева | <strong>Группы:</strong> G3, G4 | <strong>DG:</strong> IMO 6.1 / 9</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Лямбда-цигалотрин, альфа-циперметрин, пропиконазол, тебуконазол</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> CIBRC &#183; Публичная компания (NSE) &#183; Экспорт в &gt;75 стран | <strong>Условия:</strong> FOB Mundra/Nhava Sheva / CIF, INR / USD, LT 25–35 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Один из лучших в Индии по синтезу пиретроидов с вертикальной интеграцией</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Повышенные требования к упаковке IMO 6.1 PG II | <strong>Бэкап-пара:</strong> Jiangsu Yangnong Chemical Co., Ltd. (Sinochem), Jiangsu Sword Agrochemicals Co., Ltd.</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · IN-RATNAKAR · K-SCORE 8.3/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Ratnakar India Ltd.</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Гуджарат (Дахедж / Ахмедабад) → Мундра / Нава-Шева | <strong>Группы:</strong> G2, G3 | <strong>DG:</strong> IMO 9</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Тебуконазол, пропиконазол, метрибузин</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> CIBRC &#183; Экспорт в ЕС, СНГ, Латинскую Америку | <strong>Условия:</strong> FOB Mundra / CIF Novorossiysk, INR / USD / AED, LT 25–35 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Один из самых гибких индийских заводов по триазолам и метрибузину, опыт с РФ</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Меньшая мощность по сравнению с UPL и Meghmani при крупных разовых заказах | <strong>Бэкап-пара:</strong> Jiangsu Sword Agrochemicals Co., Ltd., Shandong Weifang Rainbow Chemical Co., Ltd.</div>
+    </div>
+<div class='card'>
+      <div class='card-sub'>VENDOR DOSSIER · IN-UNITOP · K-SCORE 8.8/10 · Tier-1 · [Открытые данные]</div>
+      <div class='card-title'>Unitop Chemicals Pvt. Ltd. (Rossari Biotech)</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Кластер / порт:</strong> Махараштра (Мумбаи) / Гуджарат (Дахедж) → Нава-Шева / Мундра | <strong>Группы:</strong> G5 | <strong>DG:</strong> Non-DG / IMO 3 / 9</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Ключевые д.в.:</strong> Эмульгаторы EC/EW/ME, диспергаторы (DISPERTOX), этоксилаты, адъюванты, пеногасители</div>
+      <div style='font-size:8.3pt;margin-bottom:4px'><strong>Регуляторика:</strong> ISO 9001/14001 &#183; Группа Rossari Biotech (NSE: ROSSARI) | <strong>Условия:</strong> FOB Nhava Sheva / CIF Novorossiysk, INR / USD / AED, LT 20–30 дн.</div>
+      <div style='font-size:8.3pt;color:var(--green)'><strong>Сильные стороны:</strong> Сильнейший индийский конкурент китайскому SinvoChem по ПАВам под 8 000 т/год в Невинномысске</div>
+      <div style='font-size:8.3pt;color:var(--red)'><strong>Риски:</strong> Требуется тонкая подгонка эмульгаторов под сольвенты российских НПЗ | <strong>Бэкап-пара:</strong> Jiangsu SinvoChem Co., Ltd., Zhejiang Wynca Chemical Industry Group Co., Ltd.</div>
+    </div></div>
+  <div class='doc-foot'><span>© 2026 Dmitry Skobtsov · Import Intelligence Platform · ZML-2026</span><span>importers_final · ГК «ЗемлякоФФ»</span></div>
+</div></body></html>
