@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- Hybrid Import Intelligence Platform v2.8.5 · ГК «ЗемлякоФФ» (ZML-2026) · Ivory-Bronze -->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Import Intelligence Platform — Dmitry Skobtsov | ГК «ЗемлякоФФ» · Матрица международных закупок Китай / Индия · ZML-2026">
+<meta name="author" content="Dmitry Skobtsov">
+<meta name="version" content="2.8.5">
+<meta name="created" content="2026-12-12">
+<meta name="copyright" content="© 2026 Dmitry Skobtsov. Все права защищены.">
+<title>Import Intelligence · ГК «ЗемлякоФФ» · Матрица закупок CN / IN · ZML-2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="maps_key.local.js" onerror="void 0"></script>
+
+<style>
+:root {
+  --ink: #faf7f2; --ink2: #f2ede4; --ink3: #e8e0d0; --line: #d4c8b4;
+  --muted: #8a7a62; --dim: #5c4e38; --ghost: #3a2e1e; --text: #2a2018; --bright: #1a1208; --white: #ffffff;
+  --blue: #8b6914; --blue-dim: rgba(139,105,20,.1); --cyan: #6b4e0a;
+  --green: #4a6741; --green-dim: rgba(74,103,65,.1);
+  --amber: #c27a10; --amber-dim: rgba(194,122,16,.1);
+  --red: #8b2020; --red-dim: rgba(139,32,32,.09);
+  --purple: #5c3d7a; --purple-dim: rgba(92,61,122,.1);
+  --r: 8px; --r-lg: 12px; --blur-radius: 7px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Manrope', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body { background: var(--ink); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--ink2); }
+::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 3px; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--cyan); }
+
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .45;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+.orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+.orb-1 { width: 560px; height: 560px; background: rgba(139,105,20,.07); top: -180px; right: -120px; animation: drift 22s ease-in-out infinite; }
+.orb-2 { width: 420px; height: 420px; background: rgba(74,103,65,.06); bottom: 18%; left: -100px; animation: drift 26s ease-in-out infinite reverse; }
+@keyframes drift { 0%,100%{transform:translate(0,0)} 50%{transform:translate(28px,18px)} }
+
+/* NAV */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(250,247,242,.97); backdrop-filter: blur(18px); border-bottom: 2px solid var(--line); box-shadow: 0 1px 6px rgba(139,105,20,.10); height: 56px; display: flex; align-items: center; padding: 0 clamp(16px,4vw,48px); }
+.nav-brand { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bright); margin-right: auto; display: flex; align-items: center; gap: 10px; }
+.nav-brand-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 10px var(--blue); animation: pulse-dot 2s ease infinite; }
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+.nav-links { display: flex; gap: 2px; list-style: none; }
+.nav-links a { font-family: var(--font-mono); font-size: 10px; color: var(--dim); padding: 5px 10px; border-radius: 5px; transition: all .2s; letter-spacing: .05em; text-transform: uppercase; }
+.nav-links a:hover, .nav-links a.active { color: var(--bright); background: var(--ink3); }
+.lang-toggle { display: flex; gap: 2px; margin-left: 14px; background: var(--ink3); border-radius: 6px; padding: 2px; }
+.lang-btn { font-family: var(--font-mono); font-size: 10px; padding: 3px 9px; border-radius: 4px; border: none; cursor: pointer; color: var(--dim); background: transparent; transition: all .2s; }
+.lang-btn.active { background: var(--blue); color: var(--white); }
+.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; margin-left: 10px; }
+.burger span { width: 22px; height: 2px; background: var(--ghost); border-radius: 1px; }
+.mobile-menu { display: none; position: fixed; top: 56px; left: 0; right: 0; z-index: 998; background: rgba(250,247,242,.98); border-bottom: 1px solid var(--line); padding: 14px 20px; flex-direction: column; gap: 4px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: var(--font-mono); font-size: 12px; color: var(--dim); padding: 9px 12px; border-radius: 6px; text-transform: uppercase; }
+
+/* PROMO BAR */
+.promo-bar { position: fixed; top: 56px; left: 0; right: 0; z-index: 999; background: rgba(242,237,228,.98); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); padding: 8px clamp(16px,4vw,48px); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.promo-label { font-family: var(--font-mono); font-size: 10px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.promo-input-wrap { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.promo-input { font-family: var(--font-mono); font-size: 12px; background: var(--ink); border: 1px solid var(--line); color: var(--bright); padding: 5px 12px; border-radius: 6px; outline: none; width: 195px; letter-spacing: .08em; }
+.promo-input:focus { border-color: var(--blue); }
+.promo-btn { font-family: var(--font-mono); font-size: 10px; background: var(--blue); color: var(--white); border: 1px solid var(--blue); padding: 6px 14px; border-radius: 6px; cursor: pointer; letter-spacing: .08em; text-transform: uppercase; transition: all .2s; }
+.promo-btn:hover { background: var(--cyan); border-color: var(--cyan); }
+.promo-btn-ghost { background: transparent; color: var(--ghost); border: 1px solid var(--muted); }
+.promo-btn-ghost:hover { background: var(--ink3); color: var(--bright); }
+.promo-status { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 5px; display: none; }
+.promo-status.show { display: inline-flex; align-items: center; gap: 6px; }
+.promo-status.ok { background: var(--green-dim); color: var(--green); border: 1px solid rgba(74,103,65,.3); }
+.promo-status.vip { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(92,61,122,.3); }
+.promo-status.err { background: var(--red-dim); color: var(--red); border: 1px solid rgba(139,32,32,.3); }
+.access-badge { margin-left: auto; white-space: nowrap; font-family: var(--font-mono); font-size: 10px; padding: 3px 10px; border-radius: 20px; border: 1px solid var(--line); color: var(--muted); letter-spacing: .08em; }
+.access-badge.preview { border-color: rgba(139,105,20,.4); color: var(--cyan); background: rgba(139,105,20,.08); }
+.access-badge.full { border-color: rgba(92,61,122,.4); color: var(--purple); background: rgba(92,61,122,.1); }
+
+/* LAYOUT */
+.main { position: relative; z-index: 1; padding-top: 112px; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px,4vw,48px); }
+.section { padding: 56px 0; }
+.section + .section { border-top: 1px solid var(--line); }
+
+/* HERO */
+.hero { padding: 40px 0 56px; border-bottom: 1px solid var(--line); }
+.hero-meta { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.hero-meta::before { content: ''; display: block; width: 32px; height: 1px; background: var(--blue); }
+.hero-title { font-family: var(--font-display); font-size: clamp(32px, 5vw, 66px); font-weight: 700; line-height: 1.03; letter-spacing: -.02em; color: var(--bright); margin-bottom: 14px; }
+.hero-title .line2 { color: var(--blue); display: block; }
+.hero-title .line3 { color: var(--dim); font-size: .46em; font-weight: 400; display: block; margin-top: 8px; font-family: var(--font-body); line-height: 1.35; }
+.hero-title .line3-sub { font-family: var(--font-mono); font-size: clamp(13px, 1.45vw, 17px); font-weight: 500; color: var(--blue); letter-spacing: .03em; margin-top: 6px; }
+.hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: start; margin-top: 30px; }
+.hero-brief { font-size: 13.5px; color: var(--ghost); line-height: 1.75; max-width: 680px; }
+.hero-brief strong { color: var(--bright); }
+
+.meta-card { background: var(--ink2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 22px; min-width: 310px; max-width: 380px; }
+.meta-row { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+.meta-key { font-family: var(--font-mono); color: var(--muted); font-size: 10px; letter-spacing: .07em; text-transform: uppercase; min-width: 86px; padding-top: 2px; }
+.meta-val { color: var(--text); font-weight: 500; }
+.meta-val.highlight { color: var(--cyan); font-weight: 600; }
+.meta-countries { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.meta-country { display: inline-flex; align-items: center; white-space: nowrap; }
+
+/* AUTHOR STRIP */
+.author-strip { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.author-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--white); flex-shrink: 0; box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px var(--line); }
+.author-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--bright); }
+.author-title { font-size: 12px; color: var(--dim); }
+.author-contacts { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.contact-pill { font-family: var(--font-mono); font-size: 11px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--line); color: var(--ghost); background: var(--ink2); transition: all .2s; display: inline-flex; align-items: center; gap: 5px; }
+.contact-pill:hover { border-color: var(--blue); color: var(--blue); }
+
+/* KPI STRIP */
+.kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; margin-top: 34px; }
+.kpi-cell { background: var(--ink2); padding: 16px 18px; }
+.kpi-val { font-family: var(--font-display); font-size: 25px; font-weight: 700; color: var(--bright); line-height: 1.05; margin-bottom: 4px; }
+.kpi-val span { font-size: 12px; font-weight: 500; color: var(--blue); font-family: var(--font-mono); }
+.kpi-lbl { font-size: 11px; color: var(--dim); }
+
+/* SECTION HEADER */
+.sec-header { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 28px; flex-wrap: wrap; }
+.sec-num { font-family: var(--font-mono); font-size: 12px; color: var(--blue); letter-spacing: .14em; padding-top: 6px; }
+.sec-titles { flex: 1; }
+.sec-title { font-family: var(--font-display); font-size: clamp(24px, 3vw, 36px); font-weight: 700; color: var(--bright); line-height: 1.1; margin-bottom: 6px; }
+.sec-sub { font-size: 12.5px; color: var(--dim); font-family: var(--font-mono); }
+.access-gate { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10px; padding: 3px 10px; border-radius: 20px; border: 1px solid var(--line); vertical-align: middle; margin-left: 8px; }
+.access-gate.locked { color: var(--red); border-color: rgba(139,32,32,.3); background: var(--red-dim); }
+.access-gate.partial { color: var(--amber); border-color: rgba(194,122,16,.3); background: var(--amber-dim); }
+.access-gate.open { color: var(--green); border-color: rgba(74,103,65,.3); background: var(--green-dim); }
+
+/* CARDS, GRIDS, TABS */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card { background: var(--ink2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 20px; transition: border-color .2s; }
+.card:hover { border-color: var(--muted); }
+.card-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--bright); margin-bottom: 4px; }
+.card-sub { font-family: var(--font-mono); font-size: 10px; color: var(--blue); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
+
+.tab-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+.tab-btn { font-family: var(--font-mono); font-size: 11px; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--ink2); color: var(--dim); cursor: pointer; transition: all .2s; }
+.tab-btn:hover { border-color: var(--blue); color: var(--bright); }
+.tab-btn.act { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.tab-pane { display: none; }
+.tab-pane.act { display: block; }
+
+/* FLAGS & BADGES */
+.cc-flag { display: inline-flex; align-items: center; justify-content: center; font-size: 0; color: transparent; border-radius: 2px; min-width: 19px; height: 12px; border: .5px solid rgba(0,0,0,.25); vertical-align: middle; margin-right: 5px; flex-shrink: 0; }
+.cc-flag[data-country="CN"] { background: radial-gradient(circle at 26% 34%, #ffde00 0 18%, transparent 19%), #de2910; }
+.cc-flag[data-country="IN"] { background: linear-gradient(180deg,#FF9933 0 33%,#fff 33% 66%,#138808 66% 100%); }
+.cc-flag[data-country="RU"] { background: linear-gradient(180deg,#fff 0 33%,#0039A6 33% 66%,#D52B1E 66% 100%); }
+.cc-flag[data-country="BY"] { background: linear-gradient(180deg,#D22730 0 66%,#4AA657 66% 100%); }
+.cc-flag[data-country="PL"] { background: linear-gradient(180deg,#fff 0 50%,#DC143C 50% 100%); }
+.cc-flag[data-country="RS"] { background: linear-gradient(180deg,#C6363C 0 33%,#0C4076 33% 66%,#fff 66% 100%); }
+
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 10px; padding: 2px 7px; border-radius: 4px; border: 1px solid var(--line); background: var(--ink3); color: var(--dim); margin: 1px 2px 1px 0; }
+.tag-dg { background: var(--red-dim); color: var(--red); border-color: rgba(139,32,32,.3); }
+.tag-ok { background: var(--green-dim); color: var(--green); border-color: rgba(74,103,65,.3); }
+.tag-lev { background: var(--blue-dim); color: var(--blue); border-color: rgba(139,105,20,.35); font-weight: 600; }
+.tag-hyp { background: var(--amber-dim); color: var(--amber); border-color: rgba(194,122,16,.3); }
+
+/* INTERACTIVE FILTERS & TABLES */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--ink2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 14px; margin-bottom: 14px; }
+.filter-input, .filter-select { font-family: var(--font-mono); font-size: 11px; background: var(--ink); border: 1px solid var(--line); color: var(--bright); padding: 6px 10px; border-radius: 6px; outline: none; }
+.filter-input { min-width: 210px; flex: 1; }
+.filter-select { cursor: pointer; }
+.filter-check { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--ghost); cursor: pointer; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--ink); }
+.filter-count { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--blue); font-weight: 600; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--ink2); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.data-table th { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; text-align: left; padding: 11px 12px; background: var(--ink3); color: var(--bright); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data-table tbody tr { transition: background .15s; cursor: pointer; }
+.data-table tbody tr:hover { background: rgba(139,105,20,.06); }
+.data-table tbody tr.locked-row { filter: blur(4px); user-select: none; pointer-events: none; opacity: .72; }
+
+/* CLUSTER MAP & FLOWS */
+.grid-map-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 24px; align-items: start; }
+.cluster-svg-wrap { background: var(--ink2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px; }
+.map-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.map-mode-btn { font-family: var(--font-mono); font-size: 10.5px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--ink); color: var(--dim); cursor: pointer; transition: all .15s; }
+.map-mode-btn:hover { border-color: var(--blue); color: var(--bright); }
+.map-mode-btn.act { background: var(--blue); color: var(--white); border-color: var(--blue); }
+#logistics-map { width: 100%; height: 460px; border-radius: 10px; border: 1px solid var(--line); background: #ebe4d6; position: relative; overflow: hidden; z-index: 1; }
+.gmap-key-gate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(135deg, rgba(250,247,242,.97), rgba(242,237,228,.97)); text-align: center; gap: 10px; }
+.gmap-key-card { max-width: 520px; width: 100%; background: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: 0 10px 28px rgba(26,18,8,.08); }
+.gmap-key-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.gmap-key-input { flex: 1; min-width: 210px; font-family: var(--font-mono); font-size: 11.5px; padding: 7px 11px; border-radius: 6px; border: 1px solid var(--line); background: var(--ink2); color: var(--bright); outline: none; }
+.gmap-key-input:focus { border-color: var(--blue); }
+.gmap-pin-cluster { display: flex; align-items: center; justify-content: center; border-radius: 50%; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; color: #fff; border: 2px solid #faf7f2; box-shadow: 0 3px 8px rgba(0,0,0,.28); cursor: pointer; transition: transform .15s; }
+.gmap-pin-cluster:hover { transform: scale(1.12); }
+.gmap-pin-dest { background: #1a1208; color: #fff; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; padding: 3px 7px; border-radius: 5px; border: 1.5px solid #faf7f2; box-shadow: 0 3px 8px rgba(0,0,0,.32); white-space: nowrap; cursor: pointer; }
+.gmap-pin-dest.main { background: #8b6914; }
+.gmap-pin-hub { width: 10px; height: 10px; border-radius: 50%; background: #faf7f2; border: 2px solid #5c4e38; box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 9px; padding: 7px 10px; background: var(--ink); border: 1px solid var(--line); border-radius: 7px; font-family: var(--font-mono); font-size: 10px; color: var(--dim); }
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.leg-line { display: inline-block; width: 22px; height: 0; border-top: 3px solid; }
+.route-mini-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11.5px; }
+.route-mini-table th { font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: .04em; text-align: left; padding: 6px 8px; background: var(--ink3); border: 1px solid var(--line); color: var(--bright); }
+.route-mini-table td { padding: 6px 8px; border: 1px solid var(--line); background: var(--ink); vertical-align: top; }
+.route-mini-table tbody tr { cursor: pointer; transition: background .15s; }
+.route-mini-table tbody tr:hover td, .route-mini-table tbody tr.act td { background: rgba(139,105,20,.08); }
+.flow-list { display: flex; flex-direction: column; gap: 10px; }
+.flow-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--ink); cursor: pointer; transition: border-color .2s; }
+.flow-item.act, .flow-item:hover { border-color: var(--blue); background: rgba(139,105,20,.05); }
+.flow-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+.ft { background: var(--ink3); height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 5px; }
+.ff { height: 100%; background: var(--blue); border-radius: 3px; }
+.ff.in { background: var(--green); }
+@media (max-width: 980px) { .grid-map-layout { grid-template-columns: 1fr; } #logistics-map { height: 360px; } }
+
+/* LEVERAGE CARDS */
+.lev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 24px; }
+.lev-card { background: var(--ink2); border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: 8px; padding: 12px 14px; cursor: pointer; transition: transform .15s, border-color .15s; }
+.lev-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+
+/* SCENARIO SIMULATOR */
+.scen-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.scen-bar-row { display: grid; grid-template-columns: 190px 1fr 70px; gap: 10px; align-items: center; font-size: 12px; }
+.scen-track { background: var(--ink3); height: 10px; border-radius: 5px; overflow: hidden; }
+.scen-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--amber)); border-radius: 5px; transition: width .4s ease; }
+
+/* BLUR LOCK */
+.blur-wrap { position: relative; }
+.blur-lock { display: none; position: sticky; bottom: 12px; margin-top: -54px; z-index: 20; justify-content: center; padding: 14px; background: linear-gradient(to top, var(--ink) 55%, transparent); }
+.blur-lock.visible { display: flex; }
+.blur-lock-msg { font-family: var(--font-mono); font-size: 11px; color: var(--bright); background: var(--ink2); border: 1px solid var(--blue); padding: 8px 16px; border-radius: 20px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+
+/* MODAL */
+.modal-backdrop { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(26,18,8,.58); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 18px; }
+.modal-backdrop.open { display: flex; }
+.modal-card { background: var(--ink); border: 1px solid var(--line); border-radius: 14px; max-width: 780px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 24px 26px; box-shadow: 0 24px 60px rgba(0,0,0,.28); position: relative; }
+.modal-close { position: absolute; top: 14px; right: 16px; background: var(--ink3); border: 1px solid var(--line); color: var(--bright); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.modal-box { background: var(--ink2); border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; font-size: 12.5px; }
+.modal-box-lbl { font-family: var(--font-mono); font-size: 9.5px; color: var(--blue); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+
+/* DOWNLOADS & CTA */
+.dl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--blue); background: transparent; color: var(--blue); cursor: pointer; transition: all .2s; text-decoration: none; }
+.dl-btn:hover { background: var(--blue); color: var(--white); }
+.cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; padding: 11px 22px; border-radius: 8px; cursor: pointer; transition: all .2s; }
+.cta-btn-primary { background: var(--blue); color: var(--white); border: 1px solid var(--blue); }
+.cta-btn-primary:hover { background: var(--cyan); color: var(--white); }
+.cta-btn-ghost { background: transparent; color: var(--ghost); border: 1px solid var(--line); }
+.cta-btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+.footer-cta { border-top: 1px solid var(--line); padding: 60px 0; text-align: center; }
+.footer-legal { border-top: 1px solid var(--line); padding: 22px; text-align: center; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+
+@media (max-width: 920px) {
+  .hero-grid, .grid-2, .grid-3, .modal-grid { grid-template-columns: 1fr; }
+  .meta-card { max-width: 100%; min-width: 0; }
+  .nav-links { display: none; }
+  .burger { display: flex; }
+  .scen-bar-row { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-brand-dot"></div>
+    <span data-ru="ИМПОРТ · АНАЛИТИКА · ЗЕМЛЯКОФФ" data-en="IMPORT · INTELLIGENCE · ZEMLYAKOFF">ИМПОРТ · АНАЛИТИКА · ЗЕМЛЯКОФФ</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#markets" data-ru="Кластеры и SKU" data-en="Clusters & SKUs">Кластеры и SKU</a></li>
+    <li><a href="#importers" data-ru="Производители" data-en="Suppliers">Производители</a></li>
+    <li><a href="#calendar" data-ru="Выставки" data-en="Exhibitions">Выставки</a></li>
+    <li><a href="#strategy" data-ru="Стратегия 2027" data-en="Strategy 2027">Стратегия 2027</a></li>
+    <li><a href="#downloads" data-ru="⬇ Скачать PDF/Excel" data-en="⬇ Download PDF/Excel">⬇ Скачать PDF/Excel</a></li>
+    <li><a href="#cta" data-ru="Контакт" data-en="Contact">Контакт</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+  <div class="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#markets" onclick="toggleMenu()" data-ru="Кластеры и SKU" data-en="Clusters & SKUs">Кластеры и SKU</a>
+  <a href="#importers" onclick="toggleMenu()" data-ru="Производители" data-en="Suppliers">Производители</a>
+  <a href="#calendar" onclick="toggleMenu()" data-ru="Выставки" data-en="Exhibitions">Выставки</a>
+  <a href="#strategy" onclick="toggleMenu()" data-ru="Стратегия 2027" data-en="Strategy 2027">Стратегия 2027</a>
+  <a href="#downloads" onclick="toggleMenu()" data-ru="⬇ Скачать файлы" data-en="⬇ Download files">⬇ Скачать файлы</a>
+  <a href="#cta" onclick="toggleMenu()" data-ru="Контакт" data-en="Contact">Контакт</a>
+</div>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <div class="promo-label" data-ru="🔐 Уровень доступа:" data-en="🔐 Access level:">🔐 Уровень доступа:</div>
+  <div class="promo-input-wrap">
+    <input class="promo-input" type="text" id="promoInput" placeholder="ВВЕДИТЕ КОД" maxlength="40" autocomplete="off">
+    <button class="promo-btn" id="promoSubmitBtn" onclick="applyPromo()" data-ru="ПРИМЕНИТЬ" data-en="UNLOCK">ПРИМЕНИТЬ</button>
+    <a class="promo-btn promo-btn-ghost" href="#cta" onclick="scrollToContacts(event)" data-ru="↓ ПОЛУЧИТЬ" data-en="↓ GET CODE">↓ ПОЛУЧИТЬ</a>
+  </div>
+  <div class="promo-status" id="promoStatus"></div>
+  <div class="access-badge preview" id="accessBadge" data-ru="Режим: ГОСТЬ" data-en="Mode: GUEST">Режим: ГОСТЬ</div>
+</div>
+
+<main class="main">
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-meta">
+      <span data-ru="Import Intelligence Platform · ГК «ЗемлякоФФ» (ООО «Землякофф ФитоФармация»)" data-en="Import Intelligence Platform · Zemlyakoff Group (Zemlyakoff Phytopharmacy LLC)">Import Intelligence Platform · ГК «ЗемлякоФФ» (ООО «Землякофф ФитоФармация»)</span>
+    </div>
+    <h1 class="hero-title">
+      Import
+      <span class="line2">Intelligence · ZML-2026</span>
+      <span class="line3" data-ru="Матрица международных закупок химического сырья и компонентов (Китай / Индия)" data-en="International Procurement Matrix for Agrochemical Actives &amp; Co-formulants (China / India)">Матрица международных закупок химического сырья и компонентов (Китай / Индия)</span>
+      <span class="line3 line3-sub" data-ru="44 SKU (G1–G5) · 30 прямых заводов" data-en="44 SKUs (G1–G5) · 30 Direct Plants">44 SKU (G1–G5) · 30 прямых заводов</span>
+    </h1>
+
+    <div class="hero-grid">
+      <div>
+        <p class="hero-brief">
+          <strong data-ru="Для кого:" data-en="Prepared for:">Для кого:</strong> <span data-ru="ГК «ЗемлякоФФ» · Запуск завода в Невинномысске (июль 2027, до 8 000 т/год жидких форм)" data-en="Zemlyakoff Group · Nevinnomyssk plant launch (July 2027, up to 8,000 t/yr liquid formulations)">ГК «ЗемлякоФФ» · Запуск завода в Невинномысске (июль 2027, до 8 000 т/год жидких форм)</span><br>
+          <strong data-ru="Контур закупок:" data-en="Procurement scope:">Контур закупок:</strong> <span data-ru="250–300 контейнеров/год (~80 SKU), круглогодичный поток (DG + Non-DG), группы G1–G5 [Факт]" data-en="250–300 containers/year (~80 SKUs), year-round flow (DG + Non-DG), groups G1–G5 [Fact]">250–300 контейнеров/год (~80 SKU), круглогодичный поток (DG + Non-DG), группы G1–G5 [Факт]</span><br>
+          <strong data-ru="Источники и маркировка:" data-en="Data provenance:">Источники и маркировка:</strong> <span data-ru="Строгое разделение: [Факт из ТЗ/ANCOR] · [Открытые данные ICAMA/CIBRC/CAS] · [Гипотеза до аудита]. Без вымышленных цен." data-en="Strict separation: [TZ/ANCOR Fact] · [Open ICAMA/CIBRC/CAS Data] · [Pre-audit Hypothesis]. Zero fabricated pricing.">Строгое разделение: [Факт из ТЗ/ANCOR] · [Открытые данные ICAMA/CIBRC/CAS] · [Гипотеза до аудита]. Без вымышленных цен.</span>
+        </p>
+
+        <div class="author-strip">
+          <div class="author-avatar">DS</div>
+          <div>
+            <div class="author-name">Dmitry Skobtsov</div>
+            <div class="author-title" data-ru="Senior Foreign Economic Activity Specialist · Import Strategy · Chemical Procurement" data-en="Senior Foreign Economic Activity Specialist · Import Strategy · Chemical Procurement">Senior Foreign Economic Activity Specialist · Import Strategy · Chemical Procurement</div>
+          </div>
+          <div class="author-contacts">
+            <a class="contact-pill" href="tel:+79199903500">📞 +7 919 990-35-00</a>
+            <a class="contact-pill" href="https://t.me/dimasko" target="_blank">✈ Telegram</a>
+            <a class="contact-pill" href="mailto:dimasko@gmail.com">✉ dimasko@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-row"><div class="meta-key" data-ru="Отчёт" data-en="Report">Отчёт</div><div class="meta-val">ZML-2026 · ГК «ЗемлякоФФ»</div></div>
+        <div class="meta-row"><div class="meta-key" data-ru="Создан" data-en="Created">Создан</div><div class="meta-val" data-ru="12 декабря 2026" data-en="Dec 12, 2026">12 декабря 2026</div></div>
+        <div class="meta-row"><div class="meta-key" data-ru="Версия" data-en="Version">Версия</div><div class="meta-val highlight" id="ver-meta-card">v2.8.5 · 12.12.2026</div></div>
+        <div class="meta-row"><div class="meta-key" data-ru="Площадки" data-en="Plants">Площадки</div><div class="meta-val meta-countries"><span class="meta-country"><span class="cc-flag" data-country="RU"></span><span data-ru="Россия" data-en="Russia">Россия</span></span><span class="meta-country"><span class="cc-flag" data-country="BY"></span><span data-ru="Беларусь" data-en="Belarus">Беларусь</span></span><span class="meta-country"><span class="cc-flag" data-country="PL"></span><span data-ru="Польша" data-en="Poland">Польша</span></span><span class="meta-country"><span class="cc-flag" data-country="RS"></span><span data-ru="Сербия" data-en="Serbia">Сербия</span></span></div></div>
+        <div class="meta-row"><div class="meta-key" data-ru="Поставщики" data-en="Origins">Поставщики</div><div class="meta-val highlight meta-countries"><span class="meta-country"><span class="cc-flag" data-country="CN"></span><span data-ru="Китай (18)" data-en="China (18)">Китай (18)</span></span><span class="meta-country"><span class="cc-flag" data-country="IN"></span><span data-ru="Индия (12)" data-en="India (12)">Индия (12)</span></span></div></div>
+        <div class="meta-row"><div class="meta-key" data-ru="Доступ" data-en="Access">Доступ</div><div class="meta-val" id="meta-access">Режим: ГОСТЬ</div></div>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-cell"><div class="kpi-val">250–300 <span>конт./г</span></div><div class="kpi-lbl" data-ru="Текущий поток (~80 SKU) [Факт]" data-en="Current volume (~80 SKUs) [Fact]">Текущий поток (~80 SKU) [Факт]</div></div>
+      <div class="kpi-cell"><div class="kpi-val">8 000 т <span>07.2027</span></div><div class="kpi-lbl" data-ru="Запуск Невинномысска [Факт]" data-en="Nevinnomyssk launch [Fact]">Запуск Невинномысска [Факт]</div></div>
+      <div class="kpi-cell"><div class="kpi-val">44 SKU <span>G1–G5</span></div><div class="kpi-lbl" data-ru="Позиций декомпозировано в матрице" data-en="Active & co-formulant SKUs mapped">Позиций декомпозировано в матрице</div></div>
+      <div class="kpi-cell"><div class="kpi-val">30 <span>заводов</span></div><div class="kpi-lbl" data-ru="18 Китай · 12 Индия (Tier-1/2)" data-en="18 China · 12 India (Tier-1/2)">18 Китай · 12 Индия (Tier-1/2)</div></div>
+      <div class="kpi-cell"><div class="kpi-val">18 <span>позиций</span></div><div class="kpi-lbl" data-ru="Точки переговорного рычага CN↔IN" data-en="CN↔IN competitive tender leverage">Точки переговорного рычага CN↔IN</div></div>
+      <div class="kpi-cell"><div class="kpi-val">9.2 <span>K-Score</span></div><div class="kpi-lbl" data-ru="Лидер рейтинга (Yangnong / Rainbow)" data-en="Top K-Score (Yangnong / Rainbow)">Лидер рейтинга (Yangnong / Rainbow)</div></div>
+      <div class="kpi-cell"><div class="kpi-val">7 <span>кластеров</span></div><div class="kpi-lbl" data-ru="Цзянсу · Шаньдун · Гуджарат и др." data-en="Jiangsu · Shandong · Gujarat etc.">Цзянсу · Шаньдун · Гуджарат и др.</div></div>
+      <div class="kpi-cell"><div class="kpi-val">30–60–90 <span>дней</span></div><div class="kpi-lbl" data-ru="Дорожная карта вхождения и аудита" data-en="90-day onboarding & audit plan">Дорожная карта вхождения и аудита</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 01: CLUSTERS & SKU MATRIX -->
+<section class="section" id="markets">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">01</div>
+      <div class="sec-titles">
+        <div class="sec-title">
+          <span data-ru="География кластеров и Матрица сырья (G1–G5)" data-en="Cluster Geography & Material Matrix (G1–G5)">География кластеров и Матрица сырья (G1–G5)</span>
+          <span class="access-gate locked" id="gate-markets">🔒 Ознакомительный вид</span>
+        </div>
+        <div class="sec-sub" data-ru="Интерактивная карта промпарков Китая и Индии · 44 позиции с CAS, IMO/UN, портами и привязкой к препаратам «ЗемлякоФФ»" data-en="Interactive CN/IN chemical clusters · 44 SKUs with CAS, IMO/UN, ports & Zemlyakoff product mapping">Интерактивная карта промпарков Китая и Индии · 44 позиции с CAS, IMO/UN, портами и привязкой к препаратам «ЗемлякоФФ»</div>
+      </div>
+    </div>
+
+    <div class="grid-map-layout">
+      <div class="cluster-svg-wrap">
+        <div class="card-sub">ИНТЕРАКТИВНАЯ КАРТА ЛОГИСТИКИ: КЛАСТЕРЫ CN/IN, РАССТОЯНИЯ И МАРШРУТЫ ДОСТАВКИ</div>
+        <div class="map-controls">
+          <button class="map-mode-btn act" onclick="setRouteMode('ALL', this)">Все маршруты</button>
+          <button class="map-mode-btn" onclick="setRouteMode('sea_auto', this)">🚢 Море + авто</button>
+          <button class="map-mode-btn" onclick="setRouteMode('sea_rail', this)">🚢🚆 Море + Ж/Д</button>
+          <button class="map-mode-btn" onclick="setRouteMode('direct_rail', this)">🚆 Прямое Ж/Д</button>
+          <button class="map-mode-btn" onclick="setRouteMode('truck', this)">🚛 Автофуры (ADR)</button>
+          <select class="filter-select" id="map-dest-select" onchange="setDestPlant(this.value)" style="margin-left:auto">
+            <option value="ALL">Все площадки назначения</option>
+            <option value="DEST-RF">РФ · Невинномысск (8 000 т/г)</option>
+            <option value="DEST-BY">Беларусь · Минский узел</option>
+            <option value="DEST-PL">Польша · Освенцим</option>
+            <option value="DEST-RS">Сербия · Белград</option>
+          </select>
+          <button class="map-mode-btn" onclick="resetMapView()" title="Показать всю Евразию">⌖ Вся карта</button>
+          <button class="map-mode-btn" id="gmap-key-btn" onclick="promptMapsKey()" title="Настроить Google Maps API Key">🔑 API Key</button>
+        </div>
+
+        <div id="logistics-map"></div>
+
+        <div class="map-legend">
+          <span class="leg-item"><span class="leg-line" style="border-color:#1e5f74"></span>Море + авто</span>
+          <span class="leg-item"><span class="leg-line" style="border-color:#2e7d5b;border-top-style:dashed"></span>Море + Ж/Д (ДВ / МТК Север–Юг)</span>
+          <span class="leg-item"><span class="leg-line" style="border-color:#8b6914;border-top-style:dashed"></span>Прямое Ж/Д (Алашанькоу / Забайкальск)</span>
+          <span class="leg-item"><span class="leg-line" style="border-color:#c25910;border-top-style:dotted"></span>Автофуры / TIR / ADR</span>
+          <span style="margin-left:auto;color:var(--blue)">● Клик по линии или таблице ниже = фокус на маршрут</span>
+        </div>
+
+        <div id="cluster-detail-box" style="margin-top:10px;padding:10px 12px;background:var(--ink);border:1px solid var(--line);border-radius:8px;font-size:12px;"></div>
+        <div style="overflow-x:auto">
+          <table class="route-mini-table">
+            <thead>
+              <tr>
+                <th>Вид транспорта</th>
+                <th>Маршрут и погранпереход / порт</th>
+                <th>Расстояние</th>
+                <th>Разбивка по плечам</th>
+                <th>Срок и DG</th>
+              </tr>
+            </thead>
+            <tbody id="route-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sub">ДОЛЯ SKU ПО ХИМИЧЕСКИМ КЛАСТЕРАМ (КЛИКНИТЕ ДЛЯ ФИЛЬТРА КАРТЫ)</div>
+        <div class="flow-list" id="cluster-flow-list"></div>
+      </div>
+    </div>
+
+    <!-- SKU MATRIX FILTERS -->
+    <div class="filter-bar">
+      <input class="filter-input" id="sku-search" type="text" placeholder="Поиск по д.в., CAS, препарату («Модерн», 107534-96-3)..." oninput="renderSkuTable()">
+      <select class="filter-select" id="sku-group" onchange="renderSkuTable()">
+        <option value="ALL">Все группы (G1–G5)</option>
+        <option value="G1">G1 · Неселективные гербициды</option>
+        <option value="G2">G2 · Селективные гербициды</option>
+        <option value="G3">G3 · Фунгициды</option>
+        <option value="G4">G4 · Протравители и инсектициды</option>
+        <option value="G5">G5 · Ко-формулянты и ПАВ</option>
+      </select>
+      <select class="filter-select" id="sku-dg" onchange="renderSkuTable()">
+        <option value="ALL">Любой класс груза</option>
+        <option value="DG">Только DG (Опасные IMO)</option>
+        <option value="Non-DG">Только Non-DG</option>
+      </select>
+      <label class="filter-check"><input type="checkbox" id="sku-lev" onchange="renderSkuTable()"> ⚖ Тендер CN↔IN (рычаг)</label>
+      <div class="filter-count" id="sku-count">44 / 44 SKU</div>
+    </div>
+
+    <div class="blur-wrap">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>SKU / Группа</th>
+              <th>Д.В. и CAS</th>
+              <th>Класс IMO / UN</th>
+              <th>Препараты «ЗемлякоФФ»</th>
+              <th>Страна / Бэкап / Порты</th>
+              <th>Условия / LT / Риск</th>
+            </tr>
+          </thead>
+          <tbody id="sku-tbody"></tbody>
+        </table>
+      </div>
+      <div class="blur-lock visible" id="lock-markets">
+        <div class="blur-lock-msg">🔒 <span data-ru="В режиме ГОСТЬ открыты первые 6 позиций · Введите PREVIEW или VIP для разблокировки всех 44 SKU" data-en="GUEST mode shows top 6 items · Enter PREVIEW or VIP to unlock all 44 SKUs">В режиме ГОСТЬ открыты первые 6 позиций · Введите PREVIEW или VIP для разблокировки всех 44 SKU</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02: SUPPLIERS & LEVERAGE -->
+<section class="section" id="importers">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">02</div>
+      <div class="sec-titles">
+        <div class="sec-title">
+          <span data-ru="Реестр производителей (CN / IN) и Точки рычага" data-en="Manufacturer Registry (CN / IN) & Negotiation Leverage">Реестр производителей (CN / IN) и Точки рычага</span>
+          <span class="access-gate locked" id="gate-importers">🔒 Закрыто до VIP</span>
+        </div>
+        <div class="sec-sub" data-ru="30 верифицированных прямых заводов (18 Китай · 12 Индия) с K-Score, ICAMA/CIBRC и Vendor Dossier по клику" data-en="30 verified direct plants (18 China · 12 India) with K-Score, ICAMA/CIBRC & click-to-open Vendor Dossier">30 верифицированных прямых заводов (18 Китай · 12 Индия) с K-Score, ICAMA/CIBRC и Vendor Dossier по клику</div>
+      </div>
+    </div>
+
+    <div class="card-sub">ИНДИКАТОР «ТОЧКИ ПЕРЕГОВОРНОГО РЫЧАГА» — ПРЯМАЯ КОНКУРЕНЦИЯ КИТАЙ ↔ ИНДИЯ (18 ПОЗИЦИЙ)</div>
+    <div class="lev-grid" id="leverage-grid"></div>
+
+    <div class="filter-bar">
+      <input class="filter-input" id="mfr-search" type="text" placeholder="Поиск завода, кластера или д.в. (Rainbow, Meghmani, тебуконазол)..." oninput="renderMfrTable()">
+      <select class="filter-select" id="mfr-country" onchange="renderMfrTable()">
+        <option value="ALL">Все страны (CN + IN)</option>
+        <option value="CN">Китай (18 заводов)</option>
+        <option value="IN">Индия (12 заводов)</option>
+      </select>
+      <select class="filter-select" id="mfr-group" onchange="renderMfrTable()">
+        <option value="ALL">Все категории (G1–G5)</option>
+        <option value="G1">G1 · Неселективные</option>
+        <option value="G2">G2 · Селективные</option>
+        <option value="G3">G3 · Фунгициды</option>
+        <option value="G4">G4 · Протравители / Инсектициды</option>
+        <option value="G5">G5 · ПАВ и ко-формулянты</option>
+      </select>
+      <select class="filter-select" id="mfr-tier" onchange="renderMfrTable()">
+        <option value="ALL">Все Tier</option>
+        <option value="Tier-1">Только Tier-1</option>
+        <option value="Tier-2">Tier-2</option>
+      </select>
+      <div class="filter-count" id="mfr-count">30 / 30 заводов</div>
+    </div>
+
+    <div class="blur-wrap">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Производитель</th>
+              <th>Кластер и порт</th>
+              <th>Группы и ключевые д.в.</th>
+              <th>Регуляторика и DG</th>
+              <th>K-Score</th>
+              <th>Базис / Валюта / LT</th>
+            </tr>
+          </thead>
+          <tbody id="mfr-tbody"></tbody>
+        </table>
+      </div>
+      <div class="blur-lock visible" id="lock-importers">
+        <div class="blur-lock-msg">🔒 <span data-ru="В режиме ГОСТЬ показаны 3 завода · Введите VIP или ADMIN для полного доступа к базе 30 производителей и Vendor Dossier" data-en="GUEST mode shows 3 plants · Enter VIP or ADMIN for full 30-plant registry & Vendor Dossiers">В режиме ГОСТЬ показаны 3 завода · Введите VIP или ADMIN для полного доступа к базе 30 производителей и Vendor Dossier</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: EXHIBITIONS -->
+<section class="section" id="calendar">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">03</div>
+      <div class="sec-titles">
+        <div class="sec-title">
+          <span data-ru="Календарь выставок и контрольных точек 2027–2028" data-en="Agrochemical Exhibitions & Milestones 2027–2028">Календарь выставок и контрольных точек 2027–2028</span>
+          <span class="access-gate locked" id="gate-calendar">🔒 Ознакомительный вид</span>
+        </div>
+        <div class="sec-sub" data-ru="Синхронизация переговоров в Шанхае, Дубае, Минске и РФ с запуском завода в Невинномысске (июль 2027)" data-en="Negotiation schedule across Shanghai, Dubai, Minsk & RF aligned to July 2027 Nevinnomyssk launch">Синхронизация переговоров в Шанхае, Дубае, Минске и РФ с запуском завода в Невинномысске (июль 2027)</div>
+      </div>
+    </div>
+
+    <div class="tab-strip">
+      <button class="tab-btn act" onclick="filterExhibitions('ALL', this)">Все события (10)</button>
+      <button class="tab-btn" onclick="filterExhibitions('Китай', this)">Китай (CAC / ACE)</button>
+      <button class="tab-btn" onclick="filterExhibitions('Индия / ОАЭ', this)">Индия / ОАЭ (ICSCE)</button>
+      <button class="tab-btn" onclick="filterExhibitions('РФ / РБ', this)">РФ / РБ (Невинномысск / ЮГАГРО)</button>
+      <button class="tab-btn" onclick="filterExhibitions('Европа', this)">Европа (Chemspec)</button>
+    </div>
+
+    <div class="blur-wrap">
+      <div class="table-wrap">
+        <table class="data-table cal-table">
+          <thead><tr><th>Даты</th><th>Событие и приоритет</th><th>Город / Регион</th><th>Группы ТЗ</th><th>Целевой результат для закупок «ЗемлякоФФ»</th></tr></thead>
+          <tbody id="ex-tbody"></tbody>
+        </table>
+      </div>
+      <div class="blur-lock visible" id="lock-calendar">
+        <div class="blur-lock-msg">🔒 <span data-ru="Введите PREVIEW или VIP для доступа ко всем 10 событиям и печати альбомного PDF-календаря" data-en="Enter PREVIEW or VIP to unlock all 10 events & landscape PDF calendar">Введите PREVIEW или VIP для доступа ко всем 10 событиям и печати альбомного PDF-календаря</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: STRATEGY 2026 -> 2027 -->
+<section class="section" id="strategy">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">04</div>
+      <div class="sec-titles">
+        <div class="sec-title">
+          <span data-ru="Сценарии 2026 → 2027, SWOT и Roadmap 30–60–90" data-en="2026 → 2027 Scenarios, SWOT & 30–60–90 Roadmap">Сценарии 2026 → 2027, SWOT и Roadmap 30–60–90</span>
+          <span class="access-gate locked" id="gate-strategy">🔒 Закрыто до VIP</span>
+        </div>
+        <div class="sec-sub" data-ru="Моделирование нагрузки при выходе Невинномысска на 8 000 т/год · План диверсификации и снижения рисков" data-en="Load modeling for 8,000 t/yr Nevinnomyssk ramp-up · Diversification & risk mitigation plan">Моделирование нагрузки при выходе Невинномысска на 8 000 т/год · План диверсификации и снижения рисков</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-sub">СИМУЛЯТОР ОБЪЁМОВ И СЦЕНАРИЕВ (2026 → ИЮЛЬ 2027) [ГИПОТЕЗА ДО АУДИТА]</div>
+      <div class="tab-strip" id="scen-tabs"></div>
+      <div id="scen-panel"></div>
+    </div>
+
+    <div class="blur-wrap" id="strat-steps-inner">
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="card">
+          <div class="card-sub">SWOT-АНАЛИЗ · КИТАЙ / ИНДИЯ / НЕВИННОМЫССК</div>
+          <div class="tab-strip">
+            <button class="tab-btn act" onclick="showTab('swot-cn', this, 'swot')">Китай (База)</button>
+            <button class="tab-btn" onclick="showTab('swot-in', this, 'swot')">Индия (Бэкап)</button>
+            <button class="tab-btn" onclick="showTab('swot-rf', this, 'swot')">Локализация РФ</button>
+          </div>
+          <div class="tab-pane act" id="swot-swot-cn">
+            <p style="font-size:12.5px"><strong>Сильные стороны:</strong> Полный охват G1–G5, прямые ICAMA TC, расчёты в CNY, быстрый ж/д канал.</p>
+            <p style="font-size:12.5px;margin-top:6px"><strong>Риски:</strong> Зимне-экологические остановки в Цзянсу/Шаньдуне, концентрация фосгена и жёлтого фосфора.</p>
+          </div>
+          <div class="tab-pane" id="swot-swot-in">
+            <p style="font-size:12.5px"><strong>Сильные стороны:</strong> Лидерство в пиретроидах, триазолах, 2,4-Д, метрибузине и ПАВ (Unitop/Sterling) — рычаг снижения цены.</p>
+            <p style="font-size:12.5px;margin-top:6px"><strong>Риски:</strong> Муссонные окна (VI–IX), нагрузка на Нава-Шева и комплаенс INR/AED.</p>
+          </div>
+          <div class="tab-pane" id="swot-swot-rf">
+            <p style="font-size:12.5px"><strong>Сильные стороны:</strong> Запуск 8 000 т/год в Невинномысске (07.2027) убирает зависимость от площадок ЕС по запрещённым там д.в.</p>
+            <p style="font-size:12.5px;margin-top:6px"><strong>Риски:</strong> Необходимость лабораторной квалификации 30+ азиатских д.в. и ПАВ до июля 2027.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-sub">ДОРОЖНАЯ КАРТА ВХОЖДЕНИЯ · 30–60–90 ДНЕЙ</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">
+            <div style="padding:8px 10px;background:var(--ink);border:1px solid var(--line);border-radius:6px"><strong style="color:var(--blue)">Дни 1–30 · Аудит ~80 SKU:</strong> Выгрузка фактических объёмов и цен за 12–24 мес., выделение позиций с 1 поставщиком, проверка ставок DG.</div>
+            <div style="padding:8px 10px;background:var(--ink);border:1px solid var(--line);border-radius:6px"><strong style="color:var(--blue)">Дни 31–60 · Квалификация:</strong> Запрос ICAMA/CIBRC/COA/MSDS у Top-15 заводов, доставка образцов (G3/G4/G5) в лабораторию Невинномысска.</div>
+            <div style="padding:8px 10px;background:var(--ink);border:1px solid var(--line);border-radius:6px"><strong style="color:var(--blue)">Дни 61–90 · Сплит 60/40:</strong> Параллельные тендеры CN↔IN по 18 конкурентным молекулам, перевод растворителей G5 на НПЗ РФ, тест-отгрузка IMO 6.1.</div>
+          </div>
+        </div>
+      </div>
+      <div class="blur-lock visible" id="lock-strategy">
+        <div class="blur-lock-msg">🔒 <span data-ru="Введите VIP или ADMIN для снятия защиты и скачивания полной стратегии + Executive Summary" data-en="Enter VIP or ADMIN to unlock Strategy & Executive Summary PDF">Введите VIP или ADMIN для снятия защиты и скачивания полной стратегии + Executive Summary</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOADS -->
+<section class="section" id="downloads">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">05</div>
+      <div class="sec-titles">
+        <div class="sec-title" data-ru="Пакет документов и выгрузка базы (PDF · Excel · CSV · JSON)" data-en="Document Package & Database Exports (PDF · Excel · CSV · JSON)">Пакет документов и выгрузка базы (PDF · Excel · CSV · JSON)</div>
+        <div class="sec-sub" data-ru="Разграничение доступа по уровням: ГОСТЬ → PREVIEW → VIP / ADMIN" data-en="Tiered access control: GUEST → PREVIEW → VIP / ADMIN">Разграничение доступа по уровням: ГОСТЬ → PREVIEW → VIP / ADMIN</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:20px">
+      <div class="card">
+        <div class="card-sub">PREVIEW · PDF 01</div>
+        <div class="card-title" style="font-size:15px">Рынки и карточки G1–G5</div>
+        <p style="font-size:11.5px;color:var(--dim);margin-bottom:10px">Кластеры CN/IN, логистические коридоры, 5 категорийных карточек (44 SKU).</p>
+        <a class="dl-btn" id="dl-btn-markets" href="#" onclick="triggerDownload(event,'markets')" style="opacity:.4;pointer-events:none">⬇ Скачать PDF</a>
+        <div id="dl-lock-markets" style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:6px">🔑 Введите код PREVIEW</div>
+      </div>
+
+      <div class="card">
+        <div class="card-sub">PREVIEW · PDF 03 (A4 Альбом)</div>
+        <div class="card-title" style="font-size:15px">Календарь выставок 2027–2028</div>
+        <p style="font-size:11.5px;color:var(--dim);margin-bottom:10px">10 профильных событий (ICSCE, CAC, ACE, ЮГАГРО, Химия) + чек-лист стенда.</p>
+        <a class="dl-btn" id="dl-btn-calendar" href="#" onclick="triggerDownload(event,'calendar')" style="opacity:.4;pointer-events:none">⬇ Скачать PDF</a>
+        <div id="dl-lock-calendar" style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:6px">🔑 Введите код PREVIEW</div>
+      </div>
+
+      <div class="card" id="card-importers" style="border-color:rgba(92,61,122,.28)">
+        <div class="card-sub" style="color:var(--purple)">VIP / ADMIN · PDF 02</div>
+        <div class="card-title" style="font-size:15px">Реестр заводов и Vendor Dossier</div>
+        <p style="font-size:11.5px;color:var(--dim);margin-bottom:10px">30 заводов CN/IN, методика K-Score, 18 точек рычага и 12 досье Tier-1.</p>
+        <a class="cta-btn cta-btn-primary" id="action-importers-bar" href="#cta" onclick="scrollToContacts(event)" style="font-size:11px;padding:8px 14px">📅 Обсудить детали (VIP)</a>
+      </div>
+
+      <div class="card" id="card-strategy" style="border-color:rgba(92,61,122,.28)">
+        <div class="card-sub" style="color:var(--purple)">VIP / ADMIN · PDF 04</div>
+        <div class="card-title" style="font-size:15px">Стратегия 2027 и Exec. Summary</div>
+        <p style="font-size:11.5px;color:var(--dim);margin-bottom:10px">Сценарии 2026→2027, SWOT, Roadmap 30–60–90 и матрица рисков DG.</p>
+        <a class="cta-btn cta-btn-primary" id="action-strategy-bar" href="#cta" onclick="scrollToContacts(event)" style="font-size:11px;padding:8px 14px">📅 Обсудить детали (VIP)</a>
+      </div>
+    </div>
+
+    <div class="card" id="data-export-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <div class="card-sub">СТРУКТУРИРОВАННАЯ БАЗА ДАННЫХ (VIP / ADMIN)</div>
+        <div style="font-size:13px;font-weight:600;color:var(--bright)">Выгрузка матрицы закупок для Excel / BI / ERP (6 листов .xlsx + CSV + JSON)</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="data-export-btns">
+        <a class="dl-btn" id="dl-btn-xlsx" href="#" onclick="triggerDownload(event,'xlsx')" style="opacity:.4;pointer-events:none">📊 Excel (.xlsx)</a>
+        <a class="dl-btn" id="dl-btn-csv" href="#" onclick="triggerDownload(event,'csv')" style="opacity:.4;pointer-events:none">📄 CSV (SKU)</a>
+        <a class="dl-btn" id="dl-btn-json" href="#" onclick="triggerDownload(event,'json')" style="opacity:.4;pointer-events:none">🗂 JSON</a>
+      </div>
+    </div>
+
+    <div id="file-status-note" style="margin-top:14px;padding:12px 16px;border-radius:8px;border:1px solid var(--line);background:var(--ink2);font-family:var(--font-mono);font-size:11px;color:var(--dim);display:none">
+      ℹ️ <span id="file-status-text"></span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta" id="cta">
+  <div class="container">
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--blue);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px">Technology helped. AI amplified. I delivered.</div>
+    <h2 style="font-family:var(--font-display);font-size:clamp(26px,3.8vw,44px);color:var(--bright);margin-bottom:10px">Следующий шаг: аудит ~80 SKU и запуск квалификации</h2>
+    <p style="font-size:13.5px;color:var(--dim);max-width:620px;margin:0 auto 26px">Готов провести калибровку матрицы на фактической истории закупок ГК «ЗемлякоФФ», запустить RFI/RFQ по топ-30 заводам Китая и Индии и подготовить цепочки снабжения к выходу Невинномысска на 8 000 т/год.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="cta-btn cta-btn-primary" href="https://t.me/dimasko" target="_blank">✈ Написать в Telegram (@dimasko)</a>
+      <a class="cta-btn cta-btn-ghost" href="tel:+79199903500">📞 +7 919 990-35-00</a>
+      <a class="cta-btn cta-btn-ghost" href="mailto:dimasko@gmail.com">✉ dimasko@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer-legal">
+  <strong style="color:var(--ghost)">© 2026 Скобцов Дмитрий Олегович (Dmitry Skobtsov)</strong> · Import Intelligence Platform · ГК «ЗемлякоФФ» · <span id="ver-footer">v2.8.5 · 12.12.2026</span>
+</div>
+</main>
+
+<!-- DETAIL MODAL (SKU & VENDOR DOSSIER) -->
+<div class="modal-backdrop" id="detail-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// EMBEDDED MASTER DATA (Injected by build_package.ps1)
+const MATRIX_DATA = {
+  "meta": {
+    "report_id": "ZML-2026",
+    "client_ru": "ГК «ЗемлякоФФ» (ООО «Землякофф ФитоФармация»)",
+    "client_en": "Zemlyakoff Group (Zemlyakoff Phytopharmacy LLC)",
+    "title_ru": "Матрица международных закупок химического сырья и компонентов (Китай / Индия)",
+    "title_en": "International Procurement Matrix for Agrochemical Actives & Co-formulants (China / India)",
+    "version": "2.8.5",
+    "date": "2026-12-12",
+    "author": "Dmitry Skobtsov",
+    "baseline_volume": "250–300 контейнеров/год (~80 SKU), круглогодичный поток, DG + Non-DG [Факт: скрининг ANCOR]",
+    "nevinnomyssk_launch": "Июль 2027 · проектная мощность до 8 000 т жидких препаративных форм/год [Факт]",
+    "plants": ["РФ (Невинномысск, запуск 07.2027)", "Беларусь", "Польша (Synthos / AGROPAK / ICB Pharma / Nobilla)", "Сербия"],
+    "provenance_legend": {
+      "fact": "[Факт из каталога/скрининга] — данные ТЗ, каталога препаратов «ЗемлякоФФ» и скрининга ANCOR",
+      "open_data": "[Открытые рыночные данные] — CAS, классы опасности IMO/UN, ICAMA/CIBRC и профили реальных заводов CN/IN",
+      "hypothesis": "[Гипотеза / требует аудита] — расчётные доли контейнеров, сценарии 2027 и маршрутные оценки до внутреннего аудита"
+    },
+    "eip_iip_mapping": [
+      {"tz_block": "Блок A. Идентификация и химия", "tz_fields": "SKU_ID, G1–G5, CAS, чистота, форма, IMO/UN/PG, препараты", "iip_module": "Hero KPI / Section 01 SKU Matrix / Markets PDF"},
+      {"tz_block": "Блок B. Геолокация и производитель", "tz_fields": "Страна CN/IN, кластер, порт, завод vs трейдер, ICAMA/CIBRC, COA/MSDS", "iip_module": "Section 01 Cluster Map / Section 02 Registry & Vendor Dossier"},
+      {"tz_block": "Блок C. Коммерция и экономика", "tz_fields": "Incoterms, драйвер цены/сезонность, MOQ, контейнер, Lead Time, CNY/INR/USD", "iip_module": "SKU Modal / Markets & Strategy PDF"},
+      {"tz_block": "Блок D. Логистика площадок", "tz_fields": "РФ (Невинномысск) / РБ / Польша / Сербия, 2026 vs 2027+, спецразрешения", "iip_module": "Section 01 Corridors / Section 04 2026→2027 Simulator"},
+      {"tz_block": "Блок E. Риски и диверсификация", "tz_fields": "Зависимость от 1 источника, бэкап CN↔IN, главный риск", "iip_module": "Section 02 Negotiation Leverage / Section 04 Risk Matrix"}
+    ]
+  },
+  "groups": [
+    {"code": "G1", "name_ru": "Неселективные гербициды", "name_en": "Non-selective Herbicides", "badge": "Крупнотоннажные", "geo_focus": "Китай (основа синтеза)", "data_tag": "Факт + Открытые данные"},
+    {"code": "G2", "name_ru": "Селективные гербициды", "name_en": "Selective Herbicides", "badge": "Зерновые / кукуруза / свёкла / соя", "geo_focus": "Китай (основа) + Индия (2,4-Д, метрибузин)", "data_tag": "Факт + Открытые данные"},
+    {"code": "G3", "name_ru": "Фунгициды", "name_en": "Fungicides", "badge": "Прямая конкуренция CN ↔ IN", "geo_focus": "Китай (стробилурины, SDHI) ↔ Индия (триазолы)", "data_tag": "Факт + Открытые данные"},
+    {"code": "G4", "name_ru": "Протравители семян и инсектициды", "name_en": "Seed Treatments & Insecticides", "badge": "Повышенный класс опасности", "geo_focus": "Китай (неоникотиноиды) ↔ Индия (пиретроиды)", "data_tag": "Факт + Открытые данные"},
+    {"code": "G5", "name_ru": "Ко-формулянты, ПАВы, адъюванты, растворители", "name_en": "Co-formulants, Surfactants & Solvents", "badge": "Основа под 8 000 т/год", "geo_focus": "Китай + Индия + оценка локальных поставщиков РФ/ЕАЭС", "data_tag": "Факт + Гипотеза"}
+  ],
+  "clusters": [
+    {"id": "CL-CN-JS", "country": "CN", "lat": 32.06, "lon": 120.89, "name_ru": "Цзянсу (Наньтун / Янчжоу / Нанкин / Чанчжоу)", "name_en": "Jiangsu Chemical Belt", "port": "Шанхай / Наньтун / Ляньюньган", "sku_share_pct": 34, "corridor_rf": "Шанхай → Новороссийск (море 34–42 дн.) → авто Невинномысск (385 км); или ДВ/РК → ж/д", "corridor_eu": "Шанхай → Гданьск / Копер (36–44 дн.) → Польша / Сербия", "risk_note": "Высокая концентрация R&D-заводов; периодические инспекции промпарков", "data_tag": "Открытые данные"},
+    {"id": "CL-CN-SD", "country": "CN", "lat": 36.71, "lon": 119.16, "name_ru": "Шаньдун (Вэйфан / Цзинань / Биньчжоу)", "name_en": "Shandong Agrochemical Hub", "port": "Циндао", "sku_share_pct": 25, "corridor_rf": "Циндао → Новороссийск (34–42 дн.) → Невинномысск; ж/д через Забайкальск/Алашанькоу", "corridor_eu": "Циндао → Гданьск / Риека (36–44 дн.)", "risk_note": "Крупнейший экспортный кластер ICAMA; зимнее отопление/экологический контроль в Q4–Q1", "data_tag": "Открытые данные"},
+    {"id": "CL-CN-ZJ", "country": "CN", "lat": 30.03, "lon": 120.87, "name_ru": "Чжэцзян (Ханчжоу / Шаосин-Шанъюй / Нинбо)", "name_en": "Zhejiang Fine Chem & Glyphosate", "port": "Нинбо / Шанхай", "sku_share_pct": 14, "corridor_rf": "Нинбо → Новороссийск (34–42 дн.) → Невинномысск", "corridor_eu": "Нинбо → Гданьск / Гамбург", "risk_note": "Фокус на глифосат, триазины и контрактный синтез; высокая загрузка порта Нинбо в пики", "data_tag": "Открытые данные"},
+    {"id": "CL-CN-AH", "country": "CN", "lat": 30.94, "lon": 118.76, "name_ru": "Аньхой (Сюаньчэн / Хэфэй / Уху)", "name_en": "Anhui Phosgene & Fungicides", "port": "Уху (речной) → Шанхай / Нинбо", "sku_share_pct": 9, "corridor_rf": "Шанхай → Новороссийск / ДВ → ж/д", "corridor_eu": "Шанхай → Гданьск / Копер", "risk_note": "Специализация на фосгенировании (карбендазим, тиофанат-метил) и глифосате", "data_tag": "Открытые данные"},
+    {"id": "CL-CN-SC", "country": "CN", "lat": 31.47, "lon": 104.74, "name_ru": "Сычуань (Мяньян / Лэшань)", "name_en": "Sichuan Phosphorus & Pyridine Belt", "port": "Янцзы (Чунцин) → Шанхай / ж/д Чэнду–ЕАЭС", "sku_share_pct": 4, "corridor_rf": "Прямое Ж/Д Чэнду → Алашанькоу → РФ/РБ (20–26 дн.) или баржа → Шанхай", "corridor_eu": "Ж/д Чэнду → Малашевиче (Польша, при наличии допусков)", "risk_note": "Длинное плечо до морского порта; зависимость от гидроэнергетики летом", "data_tag": "Открытые данные"},
+    {"id": "CL-IN-GJ", "country": "IN", "lat": 21.63, "lon": 73.00, "name_ru": "Гуджарат (Анклешвар / Дахедж / Вапи / Паноли)", "name_en": "Gujarat PCPIR & Golden Corridor", "port": "Мундра / Хазира / Нава-Шева", "sku_share_pct": 11, "corridor_rf": "Мундра / Нава-Шева → Новороссийск (19–26 дн. море) → Невинномысск; или МТК Север–Юг (Астрахань)", "corridor_eu": "Мундра → Гданьск / Копер (22–28 дн.)", "risk_note": "Главный узел диверсификации Индии; муссонные задержки (июнь–сентябрь) и комплаенс INR/AED", "data_tag": "Открытые данные"},
+    {"id": "CL-IN-MH", "country": "IN", "lat": 18.95, "lon": 72.95, "name_ru": "Махараштра (Мумбаи / Нави-Мумбаи / Тане / Дахедж-связка)", "name_en": "Maharashtra Specialty & Surfactants", "port": "Нава-Шева (JNPT)", "sku_share_pct": 3, "corridor_rf": "Нава-Шева → Новороссийск (19–26 дн.) → Невинномысск", "corridor_eu": "Нава-Шева → Роттердам / Гданьск / Копер", "risk_note": "Центр ПАВ, эмульгаторов (G5) и штаб-квартир экспортёров; перегруженность JNPT", "data_tag": "Открытые данные"}
+  ],
+  "destinations": [
+    {"id": "DEST-RF", "country": "RU", "lat": 44.63, "lon": 41.94, "name_ru": "РФ · Невинномысск", "role": "ООО «Землякофф ФитоФармация» · Запуск 07.2027 (8 000 т/год)"},
+    {"id": "DEST-BY", "country": "BY", "lat": 53.90, "lon": 27.57, "name_ru": "Беларусь · Минский узел", "role": "Действующая площадка формуляции (ЕАЭС)"},
+    {"id": "DEST-PL", "country": "PL", "lat": 50.04, "lon": 19.22, "name_ru": "Польша · Освенцим / Юг", "role": "Контрактные площадки (Synthos / AGROPAK / ICB Pharma / Nobilla)"},
+    {"id": "DEST-RS", "country": "RS", "lat": 44.82, "lon": 20.46, "name_ru": "Сербия · Белград", "role": "Европейская контрактная площадка (данные рекрутера)"}
+  ],
+  "transit_hubs": [
+    {"id": "HUB-NOV", "name": "Порт Новороссийск", "type": "Морской порт (РФ)", "lat": 44.72, "lon": 37.77},
+    {"id": "HUB-VVO", "name": "Владивосток / Восточный", "type": "Морской/ЖД хаб (РФ)", "lat": 43.11, "lon": 131.88},
+    {"id": "HUB-ALA", "name": "Алашанькоу / Достык", "type": "Ж/Д погранпереход (КНР–РК)", "lat": 45.17, "lon": 82.57},
+    {"id": "HUB-KHO", "name": "Хоргос / Алтынколь", "type": "Авто/ЖД переход (КНР–РК)", "lat": 44.21, "lon": 80.41},
+    {"id": "HUB-ZAB", "name": "Маньчжурия / Забайкальск", "type": "Ж/Д погранпереход (КНР–РФ)", "lat": 49.60, "lon": 117.39},
+    {"id": "HUB-BND", "name": "Бендер-Аббас (Иран)", "type": "Порт МТК Север–Юг", "lat": 27.18, "lon": 56.28},
+    {"id": "HUB-AST", "name": "Астрахань / Оля", "type": "Каспийский узел (РФ)", "lat": 46.35, "lon": 48.04},
+    {"id": "HUB-GDA", "name": "Порт Гданьск (DCT)", "type": "Балтийский порт (Польша)", "lat": 54.40, "lon": 18.67},
+    {"id": "HUB-KOP", "name": "Порт Копер", "type": "Адриатический порт (Словения)", "lat": 45.55, "lon": 13.73},
+    {"id": "HUB-BRE", "name": "Брест / Малашевиче", "type": "Ж/Д узел ЕАЭС–ЕС", "lat": 52.09, "lon": 23.69}
+  ],
+  "routes": [
+    {
+      "id": "R-CN-NOV-RF", "mode": "sea_auto", "mode_label": "Море + авто",
+      "name": "Восточный Китай (Шанхай/Нинбо/Циндао) → Новороссийск → Невинномысск",
+      "clusters": ["CL-CN-JS", "CL-CN-SD", "CL-CN-ZJ", "CL-CN-AH"], "dest": "DEST-RF",
+      "dist_km": 16185, "legs": "Море 15 800 км + Авто 385 км", "days": "34–42 дн.",
+      "dg": "IMO 6.1 / 9 (по букингу линии)", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[31.23,121.47],[24.5,120.2],[14.0,115.0],[1.26,103.82],[6.0,80.0],[12.6,43.3],[29.97,32.55],[31.26,32.30],[36.5,27.0],[41.1,29.07],[44.72,37.77],[44.63,41.94]]
+    },
+    {
+      "id": "R-IN-NOV-RF", "mode": "sea_auto", "mode_label": "Море + авто",
+      "name": "Зап. Индия (Мундра / Нава-Шева) → Суэц → Новороссийск → Невинномысск",
+      "clusters": ["CL-IN-GJ", "CL-IN-MH"], "dest": "DEST-RF",
+      "dist_km": 7285, "legs": "Море 6 900 км + Авто 385 км", "days": "19–26 дн.",
+      "dg": "IMO 6.1 / 9", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[22.84,69.72],[18.95,72.95],[14.5,58.0],[12.6,43.3],[29.97,32.55],[31.26,32.30],[36.5,27.0],[41.1,29.07],[44.72,37.77],[44.63,41.94]]
+    },
+    {
+      "id": "R-CN-GDA-PL", "mode": "sea_auto", "mode_label": "Море + авто",
+      "name": "Восточный Китай → Суэц → Гибралтар → Гданьск → Польша",
+      "clusters": ["CL-CN-JS", "CL-CN-SD", "CL-CN-ZJ", "CL-CN-AH"], "dest": "DEST-PL",
+      "dist_km": 19950, "legs": "Море 19 420 км + Авто 530 км", "days": "36–44 дн.",
+      "dg": "IMO 6.1 / 9", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[31.23,121.47],[14.0,115.0],[1.26,103.82],[6.0,80.0],[12.6,43.3],[31.26,32.30],[36.0,14.5],[36.0,-5.5],[48.5,-5.0],[55.5,10.8],[54.40,18.67],[52.23,21.01],[50.04,19.22]]
+    },
+    {
+      "id": "R-IN-KOP-RS", "mode": "sea_auto", "mode_label": "Море + авто",
+      "name": "Зап. Индия (Мундра / Нава-Шева) → Суэц → Копер → Сербия",
+      "clusters": ["CL-IN-GJ", "CL-IN-MH"], "dest": "DEST-RS",
+      "dist_km": 7940, "legs": "Море 7 400 км + Авто 540 км", "days": "22–28 дн.",
+      "dg": "IMO 6.1 / 9", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[22.84,69.72],[18.95,72.95],[12.6,43.3],[31.26,32.30],[38.0,18.5],[45.55,13.73],[45.81,15.98],[44.82,20.46]]
+    },
+    {
+      "id": "R-CN-VVO-RF", "mode": "sea_rail", "mode_label": "Море + Ж/Д",
+      "name": "Шанхай / Циндао → фидер Владивосток → Транссиб Ж/Д → Невинномысск",
+      "clusters": ["CL-CN-JS", "CL-CN-SD", "CL-CN-ZJ", "CL-CN-AH"], "dest": "DEST-RF",
+      "dist_km": 11060, "legs": "Море 1 850 км + Ж/Д 9 150 км + Авто 60 км", "days": "28–36 дн.",
+      "dg": "Non-DG / IMO 9 (обход Суэца)", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[31.23,121.47],[36.07,120.38],[38.5,129.0],[43.11,131.88],[48.48,135.07],[52.28,104.28],[55.01,82.93],[55.16,61.40],[53.20,50.15],[48.70,44.51],[44.63,41.94]]
+    },
+    {
+      "id": "R-CN-VVO-BY", "mode": "sea_rail", "mode_label": "Море + Ж/Д",
+      "name": "Шанхай / Циндао → фидер Владивосток → Транссиб Ж/Д → Минск",
+      "clusters": ["CL-CN-JS", "CL-CN-SD", "CL-CN-ZJ"], "dest": "DEST-BY",
+      "dist_km": 10900, "legs": "Море 1 850 км + Ж/Д 9 000 км + Авто 50 км", "days": "29–37 дн.",
+      "dg": "Non-DG / IMO 9", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[31.23,121.47],[36.07,120.38],[43.11,131.88],[52.28,104.28],[55.01,82.93],[56.84,60.61],[55.75,37.62],[53.90,27.57]]
+    },
+    {
+      "id": "R-IN-INSTC-RF", "mode": "sea_rail", "mode_label": "Море + Ж/Д",
+      "name": "Мундра → Бендер-Аббас → Иран/Каспий (МТК Север–Юг) → Астрахань → Невинномысск",
+      "clusters": ["CL-IN-GJ", "CL-IN-MH"], "dest": "DEST-RF",
+      "dist_km": 4620, "legs": "Море 1 750 км + Ж/Д-авто Иран 2 250 км + Авто 620 км", "days": "22–30 дн.",
+      "dg": "Non-DG / IMO 9 (без Суэца)", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[22.84,69.72],[24.5,61.5],[27.18,56.28],[35.69,51.39],[37.47,49.46],[46.35,48.04],[44.63,41.94]]
+    },
+    {
+      "id": "R-CN-RAIL-KZ-RF", "mode": "direct_rail", "mode_label": "Прямое Ж/Д",
+      "name": "Китай (Цзянсу/Шаньдун/Чэнду) → Алашанькоу/Достык (РК) → Волгоград → Невинномысск",
+      "clusters": ["CL-CN-SC", "CL-CN-JS", "CL-CN-SD", "CL-CN-AH"], "dest": "DEST-RF",
+      "dist_km": 7650, "legs": "Прямое Ж/Д 7 580 км + Авто 70 км", "days": "20–26 дн.",
+      "dg": "Non-DG / спецсогласование IMO 9", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[32.06,120.89],[34.26,108.94],[30.67,104.07],[36.06,103.83],[43.82,87.62],[45.17,82.57],[47.11,51.92],[48.70,44.51],[44.63,41.94]]
+    },
+    {
+      "id": "R-CN-RAIL-ZAB-BY", "mode": "direct_rail", "mode_label": "Прямое Ж/Д",
+      "name": "Шаньдун / Цзянсу → Маньчжурия/Забайкальск → Транссиб → Минск",
+      "clusters": ["CL-CN-SD", "CL-CN-JS", "CL-CN-SC"], "dest": "DEST-BY",
+      "dist_km": 8720, "legs": "Прямое Ж/Д 8 670 км + Авто 50 км", "days": "22–28 дн.",
+      "dg": "Non-DG / часть IMO 9", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[36.71,119.16],[39.90,116.40],[45.80,126.53],[49.60,117.39],[52.05,113.50],[52.28,104.28],[55.01,82.93],[56.84,60.61],[55.75,37.62],[53.90,27.57]]
+    },
+    {
+      "id": "R-CN-TRUCK-RF", "mode": "truck", "mode_label": "Автофуры (ADR/TIR)",
+      "name": "Китай → Хоргос (перецепка) → Алматы → Актобе → Астрахань → Невинномысск",
+      "clusters": ["CL-CN-JS", "CL-CN-SD", "CL-CN-ZJ", "CL-CN-SC", "CL-CN-AH"], "dest": "DEST-RF",
+      "dist_km": 8250, "legs": "Прямая автофура (TIR / рефрижератор 20'RF) 8 250 км", "days": "16–22 дн.",
+      "dg": "ADR / Reefer (клетодим, срочные д.в.)", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[32.06,120.89],[34.75,113.62],[34.26,108.94],[43.82,87.62],[44.21,80.41],[43.24,76.89],[50.28,57.17],[46.35,48.04],[44.63,41.94]]
+    },
+    {
+      "id": "R-CN-TRUCK-BY", "mode": "truck", "mode_label": "Автофуры (ADR/TIR)",
+      "name": "Китай → Хоргос / Забайкальск → Казахстан → Москва → Минск",
+      "clusters": ["CL-CN-JS", "CL-CN-SD", "CL-CN-SC"], "dest": "DEST-BY",
+      "dist_km": 8950, "legs": "Прямая автофура (TIR / ADR / LCL сборка) 8 950 км", "days": "18–24 дн.",
+      "dg": "ADR / Reefer / сборный груз", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[36.71,119.16],[34.75,113.62],[43.82,87.62],[44.21,80.41],[51.16,71.47],[55.16,61.40],[55.79,49.12],[55.75,37.62],[53.90,27.57]]
+    }
+  ],
+  "skus": [
+    {
+      "id": "ZML-G1-01", "group": "G1", "name_ru": "Глифосат (кислота / калиевая соль TC)", "name_en": "Glyphosate (Acid / K-salt Technical)", "cas": "1071-83-6",
+      "purity_spec": "95% TC (кислота) / 62% IPA или K-соль", "supply_form": "Кристаллический порошок / жидкость",
+      "dg_status": "Non-DG", "imo_class": "Non-DG (отд. соли: IMO 9)", "un_number": "— / UN 3082", "packing_group": "— / III",
+      "zemlyakoff_products": "Аристократ Супер", "primary_country": "Китай", "backup_country": "Локальная переработка / Индия (огранич.)",
+      "clusters": "Чжэцзян, Цзянсу, Аньхой, Сычуань", "ports": "Шанхай, Нинбо", "manufacturer_ids": ["CN-WYNCA", "CN-JIANGSHAN", "CN-YANGNONG", "CN-GUANGXIN"],
+      "incoterms": "FOB Shanghai / CIF Novorossiysk", "price_volatility_note": "Привязка к индексу жёлтого фосфора и глицина; пик спроса Q4–Q1 перед посевной [Открытые данные]",
+      "moq": "1×20'DC (18–20 т)", "container_type": "20'DC / биг-бэги или изотанк (соль)", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / USD (предоплата / аккредитив)",
+      "target_plants": "РФ (Невинномысск), Беларусь, Польша", "scenario_2027": "Рост под загрузку линий ВР в Невинномысске [Гипотеза]",
+      "dependency_level": "Высокий", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Концентрация мирового синтеза в Китае, скачки цен на жёлтый фосфор", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G1-02", "group": "G1", "name_ru": "Дикват дибромид", "name_en": "Diquat dibromide", "cas": "85-00-7",
+      "purity_spec": "40% TK (водный концентрат) / 95% TC", "supply_form": "Водный раствор / порошок",
+      "dg_status": "DG", "imo_class": "IMO 6.1 (Токсич.)", "un_number": "UN 2781 / UN 3016", "packing_group": "II / III",
+      "zemlyakoff_products": "Дикватерр Мега", "primary_country": "Китай", "backup_country": "Ограниченный бэкап (РФ/CN 2-й завод)",
+      "clusters": "Цзянсу, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-RED-SUN", "CN-LIER", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF Novorossiysk (DG)", "price_volatility_note": "Пиридиновый цикл синтеза; рост цен на 2,2'-бипиридил [Открытые данные]",
+      "moq": "1×20'DC DG (IBC-кубы / бочки)", "container_type": "20'DC (сертиф. DG)", "lead_time_days": "30–45 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Перенос формуляции десикантов в РФ [Гипотеза]",
+      "dependency_level": "Высокий", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Опасный груз IMO 6.1 (допуск морских линий, спецтаможня), узкий круг синтезаторов", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-01", "group": "G2", "name_ru": "2,4-Д (сложный 2-этилгексиловый эфир)", "name_en": "2,4-D 2-ethylhexyl ester", "cas": "1928-43-4",
+      "purity_spec": "95–96% TC", "supply_form": "Вязкая жидкость",
+      "dg_status": "DG", "imo_class": "IMO 9 (Опасн. для окр. среды)", "un_number": "UN 3082", "packing_group": "III",
+      "zemlyakoff_products": "Модерн, Эксперт Квадро ОФ", "primary_country": "Китай / Индия", "backup_country": "Индия ↔ Китай (полная пара)",
+      "clusters": "Шаньдун, Цзянсу / Гуджарат (Паноли, Дахедж)", "ports": "Циндао / Мундра, Нава-Шева", "manufacturer_ids": ["IN-MEGHMANI", "CN-BINNONG", "CN-RAINBOW", "IN-VOLKSCHEM"],
+      "incoterms": "FOB / CIF Novorossiysk", "price_volatility_note": "Зависимость от фенола и хлоруксусной кислоты; высокая конкуренция CN vs IN [Открытые данные]",
+      "moq": "1×20'DC (бочки 200 кг / флекситанк)", "container_type": "20'DC DG / Изотанк", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / INR / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Польша", "scenario_2027": "Крупнотоннажная загрузка линий КЭ в Невинномысске [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Волатильность хлорфенольного сырья и фрахта IMO 9", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-02", "group": "G2", "name_ru": "Флорасулам", "name_en": "Florasulam", "cas": "145701-23-1",
+      "purity_spec": "95–97% TC", "supply_form": "Кристаллический порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Модерн, Статус Голд", "primary_country": "Китай", "backup_country": "2-й завод в Китае (Шаньдун ↔ Цзянсу)",
+      "clusters": "Цзянсу, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-CHANGQING", "CN-RAINBOW", "CN-NUTRICHEM"],
+      "incoterms": "CIF / DAP (возможна авиа-партия)", "price_volatility_note": "Фторированные гетероциклы; малые дозировки, высокая удельная стоимость [Открытые данные]",
+      "moq": "100–500 кг (фибробарабаны 25 кг)", "container_type": "LCL / Авиа / Сборный 20'DC", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Польша", "scenario_2027": "Сохранение/рост в СЭ-формуляциях [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Строгий контроль примесей при анализе COA в российской лаборатории", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-03", "group": "G2", "name_ru": "Трибенурон-метил", "name_en": "Tribenuron-methyl", "cas": "101200-48-0",
+      "purity_spec": "95% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Статус Голд / Статус Крос", "primary_country": "Китай", "backup_country": "2-й завод в Китае / Индия (лимит.)",
+      "clusters": "Цзянсу, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-LIANHE", "CN-CHANGQING", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Сульфонилмочевины чувствительны к межсезонному накоплению запасов в РФ [Открытые данные]",
+      "moq": "500–1000 кг", "container_type": "LCL / 20'DC", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "Беларусь, Польша, РФ", "scenario_2027": "Стабильный спрос на зерновой пакет [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Чувствительность к влаге при морской перетарке", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-04", "group": "G2", "name_ru": "Никосульфурон", "name_en": "Nicosulfuron", "cas": "111991-09-4",
+      "purity_spec": "95% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Эксперт Квадро ОФ, Импульс Макс", "primary_country": "Китай", "backup_country": "2-й завод в Китае",
+      "clusters": "Цзянсу, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-YANGNONG", "CN-RAINBOW", "CN-SINOAGRI"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Пики отгрузок в Q4–Q1 под масляные дисперсии (МД) на кукурузу [Открытые данные]",
+      "moq": "1 000 кг", "container_type": "20'DC / LCL", "lead_time_days": "25–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Рост МД-формуляций на заводе в Невинномысске [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Стабильность суспензии в МД зависит от размера частиц (PSD) и чистоты TC", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-05", "group": "G2", "name_ru": "Мезотрион", "name_en": "Mesotrione", "cas": "104206-82-8",
+      "purity_spec": "95–98% TC", "supply_form": "Порошок / кристаллы",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Эксперт Квадро ОФ, Импульс Макс", "primary_country": "Китай", "backup_country": "Индия (отдельные производители)",
+      "clusters": "Цзянсу, Шаньдун, Чжэцзян", "ports": "Шанхай, Нинбо, Циндао", "manufacturer_ids": ["CN-CHANGQING", "CN-ZHONGSHAN", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Зависимость от орто-нитротолуольных интермедиатов [Открытые данные]",
+      "moq": "1 000 кг", "container_type": "20'DC (фибробарабаны)", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Локализация кукурузной линейки в РФ [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Сезонный дефицит мощностей перед весной (Q1)", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-06", "group": "G2", "name_ru": "Пиноксаден", "name_en": "Pinoxaden", "cas": "243973-20-8",
+      "purity_spec": "95–97% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Авантикс Турбо", "primary_country": "Китай", "backup_country": "2-й синтезатор в Китае",
+      "clusters": "Цзянсу, Чжэцзян", "ports": "Шанхай, Нинбо", "manufacturer_ids": ["CN-LIANHE", "CN-NUTRICHEM", "CN-RAINBOW"],
+      "incoterms": "CIF / Авиа-сборка", "price_volatility_note": "Высокомаржинальный постпатентный граминицид; узкий пул заводов [Открытые данные]",
+      "moq": "250–500 кг", "container_type": "LCL / Авиа", "lead_time_days": "35–50 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Польша", "scenario_2027": "Перенос формуляции КЭ в Невинномысск [Гипотеза]",
+      "dependency_level": "Высокий", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Высокая зависимость от 2–3 китайских заводов, жёсткие требования к антидоту", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-07", "group": "G2", "name_ru": "Имазамокс", "name_en": "Imazamox", "cas": "114311-32-9",
+      "purity_spec": "95–97% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Глобал (соя / подсолнечник)", "primary_country": "Китай", "backup_country": "Индия (точечно) / Китай 2-й завод",
+      "clusters": "Цзянсу, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-RAINBOW", "CN-CHANGQING", "CN-BINNONG"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Имидазолиноновый синтез, пик закупок Q4–Q1 [Открытые данные]",
+      "moq": "500–1 000 кг", "container_type": "20'DC / LCL", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Сербия", "scenario_2027": "Увеличение импорта под ВР в РФ [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Задержка инспекций и качества изомерного состава", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-08", "group": "G2", "name_ru": "Метрибузин", "name_en": "Metribuzin", "cas": "21087-64-9",
+      "purity_spec": "95–97% TC", "supply_form": "Кристаллический порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Селективные гербициды (соя / картофель)", "primary_country": "Индия / Китай", "backup_country": "Китай ↔ Индия (прямой тендер)",
+      "clusters": "Гуджарат (Дахедж, Ахмедабад) / Шаньдун, Цзянсу", "ports": "Мундра, Нава-Шева / Циндао", "manufacturer_ids": ["IN-MEGHMANI", "IN-RATNAKAR", "CN-RAINBOW", "CN-ZHONGSHAN"],
+      "incoterms": "FOB / CIF Novorossiysk", "price_volatility_note": "Зона активной ценовой конкуренции Индии и Китая [Открытые данные]",
+      "moq": "1–5 т (биг-бэги / мешки 25 кг)", "container_type": "20'DC", "lead_time_days": "25–35 дн.", "currency_contour": "INR / CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Опорная позиция для 2-источникового тендера [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Муссонные логистические окна в Гуджарате vs экологические стопы в Шаньдуне", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-09", "group": "G2", "name_ru": "Флумиоксазин", "name_en": "Flumioxazin", "cas": "103361-09-7",
+      "purity_spec": "95–98% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Почвенные гербициды (соя)", "primary_country": "Китай", "backup_country": "2-й завод в Китае",
+      "clusters": "Цзянсу, Чжэцзян", "ports": "Шанхай, Нинбо", "manufacturer_ids": ["CN-NUTRICHEM", "CN-HUIFENG", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Высокотехнологичный многостадийный синтез [Открытые данные]",
+      "moq": "500 кг", "container_type": "LCL / 20'DC", "lead_time_days": "35–45 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Польша", "scenario_2027": "Расширение линейки КС-суспензий [Гипотеза]",
+      "dependency_level": "Высокий", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Узкий круг лицензированных ICAMA TC производителей", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-10", "group": "G2", "name_ru": "Фенмедифам", "name_en": "Phenmedipham", "cas": "13684-63-4",
+      "purity_spec": "95–97% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Свекловичная группа (КЭ / КС)", "primary_country": "Китай", "backup_country": "Европа / 2-й завод в Китае",
+      "clusters": "Шаньдун, Цзянсу, Аньхой", "ports": "Циндао, Шанхай", "manufacturer_ids": ["CN-GUANGXIN", "CN-BINNONG", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Закупка в комплексе с десмедифамом и этофумезатом [Открытые данные]",
+      "moq": "1–2 т", "container_type": "20'DC", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "Беларусь, РФ (Невинномысск), Польша", "scenario_2027": "Локализация свекловичных трио в РФ/РБ [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Несовпадение сроков поставки 3 д.в. свекловичного трио срывает выпуск партии", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-11", "group": "G2", "name_ru": "Десмедифам", "name_en": "Desmedipham", "cas": "13684-56-5",
+      "purity_spec": "95–97% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Свекловичная группа (КЭ / КС)", "primary_country": "Китай", "backup_country": "2-й завод в Китае",
+      "clusters": "Шаньдун, Аньхой", "ports": "Циндао, Шанхай", "manufacturer_ids": ["CN-GUANGXIN", "CN-RAINBOW", "CN-BINNONG"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Синхронизация с фенмедифамом; жёсткий контроль по остаточным растворителям [Открытые данные]",
+      "moq": "1–2 т", "container_type": "20'DC", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "Беларусь, РФ (Невинномысск), Польша", "scenario_2027": "Пакетное контрактование с фенмедифамом [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Синхронизация логистики с партнёрскими д.в. свекловичной группы", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-12", "group": "G2", "name_ru": "Этофумезат", "name_en": "Ethofumesate", "cas": "26225-79-6",
+      "purity_spec": "96–98% TC", "supply_form": "Кристаллы / расплав",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Свекловичная группа (КЭ / КС)", "primary_country": "Китай", "backup_country": "Индия (нишевые) / Китай 2-й завод",
+      "clusters": "Цзянсу, Чжэцзян", "ports": "Шанхай, Нинбо", "manufacturer_ids": ["CN-NUTRICHEM", "CN-ZHONGSHAN", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Пик закупок в Q4 для весенней переработки свеклы [Открытые данные]",
+      "moq": "2–5 т", "container_type": "20'DC", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "Беларусь, РФ (Невинномысск), Польша", "scenario_2027": "Входит в перенос формуляций из ЕС в РФ [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Температурное слёживание при летней морской доставке через Южные моря", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-13", "group": "G2", "name_ru": "Клетодим", "name_en": "Clethodim", "cas": "99129-21-2",
+      "purity_spec": "90–94% TC (маслянистая жидкость / р-р)", "supply_form": "Жидкость (требует термоконтроля)",
+      "dg_status": "DG", "imo_class": "IMO 9 (или IMO 3 с сольвентом)", "un_number": "UN 3082 / UN 1993", "packing_group": "III",
+      "zemlyakoff_products": "Противозлаковые гербициды (соя / рапс / свёкла)", "primary_country": "Китай", "backup_country": "Индия (точечно) / Китай 2-й завод",
+      "clusters": "Шаньдун, Цзянсу", "ports": "Циндао, Шанхай", "manufacturer_ids": ["CN-RAINBOW", "CN-YANGNONG", "CN-BINNONG"],
+      "incoterms": "CIF Novorossiysk (Reefer 20'RF)", "price_volatility_note": "Нестабилен при перегреве; требуется стабилизированный технический продукт [Открытые данные]",
+      "moq": "2–5 т", "container_type": "20'RF (термоконтейнер) DG", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Критический контроль холодовой цепи к июлю 2027 [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Деградация д.в. при нарушении температурного режима (Reefer) в транзите", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G2-14", "group": "G2", "name_ru": "Клоквинтосет-мексил (антидот)", "name_en": "Cloquintocet-mexyl (Safener)", "cas": "99607-70-2",
+      "purity_spec": "95–98% TC", "supply_form": "Кристаллический порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Авантикс Турбо (в паре с пиноксаденом)", "primary_country": "Китай", "backup_country": "Индия (отдельные) / Китай 2-й завод",
+      "clusters": "Цзянсу, Чжэцзян", "ports": "Шанхай, Нинбо", "manufacturer_ids": ["CN-LIANHE", "CN-NUTRICHEM", "CN-RAINBOW"],
+      "incoterms": "CIF / Авиа", "price_volatility_note": "Закупается строго в соотношении к пиноксадену [Открытые данные]",
+      "moq": "100–300 кг", "container_type": "LCL / Авиа", "lead_time_days": "30–45 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Польша", "scenario_2027": "Синхронное снабжение линий КЭ [Гипотеза]",
+      "dependency_level": "Высокий", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Блокировка выпуска готового препарата при срыве даже малой партии антидота", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-01", "group": "G3", "name_ru": "Тебуконазол", "name_en": "Tebuconazole", "cas": "107534-96-3",
+      "purity_spec": "97–98% TC", "supply_form": "Кристаллический порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Нортон Про, Дедвейт, Новус Трио", "primary_country": "Китай / Индия", "backup_country": "Индия ↔ Китай (прямой тендер)",
+      "clusters": "Цзянсу (Sword), Шаньдун / Гуджарат (Дахедж, Ахмедабад)", "ports": "Шанхай, Циндао / Мундра, Нава-Шева", "manufacturer_ids": ["CN-SWORD", "IN-RATNAKAR", "IN-VOLKSCHEM", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF Novorossiysk", "price_volatility_note": "Базовый триазол; сильный ценовой паритет и конкуренция CN ↔ IN [Открытые данные]",
+      "moq": "1–5 т", "container_type": "20'DC", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / INR / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Польша, Сербия", "scenario_2027": "Якорный лот для сплита 60/40 Китай–Индия [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Валютный комплаенс по контрактам с Индией и сроки инспекции ICAMA", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-02", "group": "G3", "name_ru": "Протиоконазол", "name_en": "Prothioconazole", "cas": "178928-70-6",
+      "purity_spec": "97–98% TC", "supply_form": "Кристаллический порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Нортон Про, Терапевт Про", "primary_country": "Китай", "backup_country": "Индия (новые мощности) / Китай 2-й завод",
+      "clusters": "Шаньдун (Hailir), Цзянсу", "ports": "Циндао, Шанхай", "manufacturer_ids": ["CN-HAILIR", "CN-RAINBOW", "CN-NUTRICHEM"],
+      "incoterms": "FOB / CIF Novorossiysk", "price_volatility_note": "Высокомаржинальный постпатентный триазолинтион; высокая волатильность по мере ввода мощностей в CN [Открытые данные]",
+      "moq": "500–1 000 кг", "container_type": "20'DC / LCL", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Польша", "scenario_2027": "Ключевой драйвер роста стоимости фунгицидного портфеля [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Контроль чистоты (содержание димерных примесей и дестио-примеси)", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-03", "group": "G3", "name_ru": "Пираклостробин", "name_en": "Pyraclostrobin", "cas": "175013-18-0",
+      "purity_spec": "97–98% TC", "supply_form": "Кристаллы / расплав",
+      "dg_status": "DG", "imo_class": "IMO 6.1 / 9", "un_number": "UN 2588 / UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Оскар, Терапевт Про", "primary_country": "Китай", "backup_country": "Индия (растущие заводы) / Китай 2-й завод",
+      "clusters": "Цзянсу, Шаньдун, Чжэцзян", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-ROTAM", "CN-HAILIR", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Стробилурин; сезонность спроса Q4–Q2, зависимость от хлорнитробензольных интермедиатов [Открытые данные]",
+      "moq": "1–2 т", "container_type": "20'DC DG", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Польша", "scenario_2027": "Перенос сложных КС/КЭ формуляций в РФ [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Классификация UN 2588 (IMO 6.1) у части перевозчиков повышает фрахт", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-04", "group": "G3", "name_ru": "Флуксапироксад", "name_en": "Fluxapyroxad", "cas": "907204-31-3",
+      "purity_spec": "97–98% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Премиальные SDHI-фунгициды (Терапевт/линейка)", "primary_country": "Китай", "backup_country": "2-й завод в Китае (Цзянсу ↔ Шаньдун)",
+      "clusters": "Цзянсу, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-LIANHE", "CN-RAINBOW", "CN-NUTRICHEM"],
+      "incoterms": "CIF / Авиа", "price_volatility_note": "Новейший SDHI-сегмент; мало серийных производителей [Открытые данные]",
+      "moq": "250–500 кг", "container_type": "LCL / Авиа", "lead_time_days": "35–50 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Польша", "scenario_2027": "Квалификация лабораторией Невинномысска в приоритете [Гипотеза]",
+      "dependency_level": "Высокий", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Патентные и регистрационные ограничения на отдельных рынках (Польша/ЕС)", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-05", "group": "G3", "name_ru": "Дифеноконазол", "name_en": "Difenoconazole", "cas": "119446-68-3",
+      "purity_spec": "95–97% TC", "supply_form": "Воскообразная масса / кристаллы",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Фильтерр, Новус Трио", "primary_country": "Китай / Индия", "backup_country": "Индия ↔ Китай (прямой тендер)",
+      "clusters": "Цзянсу, Шаньдун / Гуджарат (Дахедж — Dhanuka / Tagros)", "ports": "Шанхай, Циндао / Мундра, Нава-Шева", "manufacturer_ids": ["IN-DHANUKA", "IN-TAGROS", "CN-SWORD", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF Novorossiysk", "price_volatility_note": "Отличная база для параллельного тендера Индия ↔ Китай [Открытые данные]",
+      "moq": "1–2 т", "container_type": "20'DC", "lead_time_days": "25–35 дн.", "currency_contour": "INR / CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Сербия", "scenario_2027": "Сплит 50/50 для снижения зависимости от 1 страны [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Различия в температуре плавления и вязкости между партиями разных заводов", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-06", "group": "G3", "name_ru": "Ципроконазол", "name_en": "Cyproconazole", "cas": "94361-06-5",
+      "purity_spec": "95% TC", "supply_form": "Кристаллический порошок",
+      "dg_status": "DG", "imo_class": "IMO 6.1", "un_number": "UN 2588", "packing_group": "III",
+      "zemlyakoff_products": "Дедвейт, Новус Трио", "primary_country": "Индия / Китай", "backup_country": "Китай ↔ Индия",
+      "clusters": "Гуджарат / Цзянсу", "ports": "Мундра / Шанхай", "manufacturer_ids": ["IN-UPL", "IN-TAGROS", "CN-SWORD", "CN-CHANGQING"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Ограничения в ЕС стимулируют перенос формуляций на площадки РФ/РБ [Открытые данные]",
+      "moq": "1 т", "container_type": "20'DC DG", "lead_time_days": "30–40 дн.", "currency_contour": "INR / CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Перенос из ЕС в РФ/РБ из-за регуляторики ЕС [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Опасный груз IMO 6.1; повышенные требования к перетарке", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-07", "group": "G3", "name_ru": "Пропиконазол", "name_en": "Propiconazole", "cas": "60207-90-1",
+      "purity_spec": "95% TC", "supply_form": "Вязкая жидкость",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3082", "packing_group": "III",
+      "zemlyakoff_products": "Новус Трио, зерновые фунгициды", "primary_country": "Индия / Китай", "backup_country": "Китай ↔ Индия (прямой тендер)",
+      "clusters": "Гуджарат (Дахедж, Вапи) / Цзянсу", "ports": "Мундра, Нава-Шева / Шанхай", "manufacturer_ids": ["IN-UPL", "IN-RATNAKAR", "CN-SWORD", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF Novorossiysk", "price_volatility_note": "Индия традиционно сильна в 1,2,4-триазольной цепочке пропиконазола [Открытые данные]",
+      "moq": "2–5 т (бочки 200 кг)", "container_type": "20'DC DG", "lead_time_days": "25–35 дн.", "currency_contour": "INR / CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Сербия", "scenario_2027": "Высокий потенциал закупки из Индии [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Спецификация вязкости и цветности; контроль утечки бочек", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-08", "group": "G3", "name_ru": "Боскалид", "name_en": "Boscalid", "cas": "188425-85-6",
+      "purity_spec": "97–98% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Эквинокс", "primary_country": "Китай", "backup_country": "2-й завод в Китае / Индия (огранич.)",
+      "clusters": "Цзянсу, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-HAILIR", "CN-LIANHE", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Зависимость от 2-хлорникотиновой кислоты (пиридиновый хаб) [Открытые данные]",
+      "moq": "500–1 000 кг", "container_type": "20'DC / LCL", "lead_time_days": "30–45 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Польша, Беларусь", "scenario_2027": "Рост КС-формуляций на подсолнечник/рапс [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Волатильность ключевых пиридиновых интермедиатов в Китае", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-09", "group": "G3", "name_ru": "Карбендазим", "name_en": "Carbendazim", "cas": "10605-21-7",
+      "purity_spec": "98% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Дедвейт, протравители/фунгициды", "primary_country": "Китай", "backup_country": "Индия (Gharda / прочие) ↔ Китай",
+      "clusters": "Аньхой (Guangxin), Цзянсу / Гуджарат", "ports": "Шанхай / Нава-Шева", "manufacturer_ids": ["CN-GUANGXIN", "IN-GIL", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Фосгеновый синтез; чувствителен к экологическим проверкам в Аньхое [Открытые данные]",
+      "moq": "5–10 т", "container_type": "20'DC", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / INR / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Базовый объём КС для РФ и РБ [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Монополизация фосгенового сырья в отдельных промпарках Аньхоя", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-10", "group": "G3", "name_ru": "Флутриафол", "name_en": "Flutriafol", "cas": "76674-21-0",
+      "purity_spec": "95% TC", "supply_form": "Кристаллический порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Фильтерр, зерновые/свекловичные фунгициды", "primary_country": "Китай", "backup_country": "Индия (огранич.) / Китай 2-й завод",
+      "clusters": "Цзянсу, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-SWORD", "CN-HUIFENG", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Стабильный спрос; умеренная волатильность фторорганики [Открытые данные]",
+      "moq": "1 т", "container_type": "20'DC", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Локализация в Невинномысске [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Сезонные задержки отгрузок в преддверии китайского Нового года", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G3-11", "group": "G3", "name_ru": "Дитианон", "name_en": "Dithianon", "cas": "3347-22-6",
+      "purity_spec": "95% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 6.1", "un_number": "UN 2588", "packing_group": "III",
+      "zemlyakoff_products": "Садовые фунгициды (яблоня)", "primary_country": "Китай", "backup_country": "Индия (точечно) / Китай 2-й завод",
+      "clusters": "Цзянсу, Чжэцзян", "ports": "Шанхай, Нинбо", "manufacturer_ids": ["CN-ZHONGSHAN", "CN-NUTRICHEM", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Нишевый садовый сегмент, пик Q1 (Ставрополье/Краснодар) [Открытые данные]",
+      "moq": "1 т", "container_type": "20'DC DG", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск — близость к садам Юга РФ), Польша", "scenario_2027": "Высокая синергия с локализацией в Невинномысске [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Класс опасности IMO 6.1, ограниченное число букируемых линий", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-01", "group": "G4", "name_ru": "Тиаметоксам", "name_en": "Thiamethoxam", "cas": "153719-23-4",
+      "purity_spec": "97–98% TC", "supply_form": "Кристаллический порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Квестор / Квестор Форте, Магнат Тотал", "primary_country": "Китай", "backup_country": "Индия ↔ Китай (прямой тендер)",
+      "clusters": "Шаньдун, Цзянсу / Гуджарат (UPL / Meghmani)", "ports": "Циндао, Шанхай / Мундра, Нава-Шева", "manufacturer_ids": ["CN-HAILIR", "CN-RED-SUN", "IN-UPL", "IN-MEGHMANI"],
+      "incoterms": "FOB / CIF Novorossiysk", "price_volatility_note": "Один из самых ликвидных неоникотиноидов; прямой торг CN ↔ IN [Открытые данные]",
+      "moq": "1–5 т", "container_type": "20'DC", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / INR / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Сербия", "scenario_2027": "Перенос протравителей семян из ЕС в РФ/РБ [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Регуляторные запреты в ЕС (Польша — только на реэкспорт/исключения)", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-02", "group": "G4", "name_ru": "Ацетамиприд", "name_en": "Acetamiprid", "cas": "135410-20-7",
+      "purity_spec": "97–98% TC", "supply_form": "Кристаллический порошок",
+      "dg_status": "DG", "imo_class": "IMO 6.1", "un_number": "UN 2588", "packing_group": "III",
+      "zemlyakoff_products": "Альтерр, инсектицидная линейка", "primary_country": "Китай / Индия", "backup_country": "Индия ↔ Китай",
+      "clusters": "Цзянсу, Шаньдун / Гуджарат", "ports": "Шанхай, Циндао / Мундра", "manufacturer_ids": ["CN-HAILIR", "CN-RED-SUN", "IN-UPL", "IN-HERANBA"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Разрешён в ЕС дольше других неоникотиноидов; высокий экспортный спрос [Открытые данные]",
+      "moq": "1–2 т", "container_type": "20'DC DG", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / INR / USD",
+      "target_plants": "РФ (Невинномысск), Польша, Беларусь", "scenario_2027": "Стабильный рост объёмов [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Оформление DG IMO 6.1 и перетарка в транзитных портах", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-03", "group": "G4", "name_ru": "Фипронил", "name_en": "Fipronil", "cas": "120068-37-3",
+      "purity_spec": "95–97% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 6.1 (Повышенный риск)", "un_number": "UN 2588", "packing_group": "II / III",
+      "zemlyakoff_products": "Квестор Форте, почвенные/семенные инсектициды", "primary_country": "Китай", "backup_country": "Индия (Gharda / Bharat Rasayan) / Китай 2-й завод",
+      "clusters": "Цзянсу, Шаньдун / Гуджарат", "ports": "Шанхай, Циндао / Мундра", "manufacturer_ids": ["CN-CHANGQING", "CN-RAINBOW", "IN-GIL"],
+      "incoterms": "FOB / CIF Novorossiysk (DG)", "price_volatility_note": "Фторированный фенилпиразол; высокая чувствительность к экологическому контролю в КНР [Открытые данные]",
+      "moq": "500–1 000 кг", "container_type": "20'DC DG (PG II/III)", "lead_time_days": "35–45 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Требует раннего букирования линий с допуском PG II [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": true, "negotiation_leverage": false,
+      "main_risk": "Жёсткие требования к морской перевозке IMO 6.1 и дефицит фторированных прекурсоров", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-04", "group": "G4", "name_ru": "Лямбда-цигалотрин", "name_en": "Lambda-cyhalothrin", "cas": "91465-08-6",
+      "purity_spec": "95–97% TC", "supply_form": "Твёрдая масса / кристаллы",
+      "dg_status": "DG", "imo_class": "IMO 6.1 (PG II)", "un_number": "UN 2588 / UN 3349", "packing_group": "II",
+      "zemlyakoff_products": "Агент Супер, Альтерр", "primary_country": "Индия / Китай", "backup_country": "Индия ↔ Китай (ключевой паритет)",
+      "clusters": "Гуджарат (Анклешвар, Дахедж, Вапи) / Цзянсу (Yangnong)", "ports": "Мундра, Нава-Шева / Шанхай", "manufacturer_ids": ["IN-RALLIS", "IN-BHARAT-RASAYAN", "IN-HERANBA", "IN-DHANUKA", "CN-YANGNONG"],
+      "incoterms": "FOB / CIF Novorossiysk (DG)", "price_volatility_note": "Индия — мировой лидер по синтезу пиретроидов наравне с Yangnong; максимальный рычаг торга [Открытые данные]",
+      "moq": "1–2 т", "container_type": "20'DC DG (PG II)", "lead_time_days": "25–35 дн.", "currency_contour": "INR / CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Польша, Сербия", "scenario_2027": "Перевод 50% объёма в Индию для диверсификации рисков КНР [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Строгий допуск на IMO 6.1 PG II (UN 2588), контроль цис-транс изомеров", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-05", "group": "G4", "name_ru": "Альфа-циперметрин", "name_en": "Alpha-cypermethrin", "cas": "67375-30-8",
+      "purity_spec": "95–97% TC", "supply_form": "Кристаллический порошок",
+      "dg_status": "DG", "imo_class": "IMO 6.1 (PG III)", "un_number": "UN 2588", "packing_group": "III",
+      "zemlyakoff_products": "Пиретроидные инсектициды", "primary_country": "Индия / Китай", "backup_country": "Индия ↔ Китай",
+      "clusters": "Гуджарат (Вапи, Дахедж) / Цзянсу", "ports": "Нава-Шева, Мундра / Шанхай", "manufacturer_ids": ["IN-HERANBA", "IN-TAGROS", "IN-BHARAT-RASAYAN", "CN-YANGNONG"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Привязка к циперметриновой кислоте (DV-acid), где у Индии вертикальная интеграция [Открытые данные]",
+      "moq": "1–2 т", "container_type": "20'DC DG", "lead_time_days": "25–35 дн.", "currency_contour": "INR / CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Сербия", "scenario_2027": "Высокая конкурентоспособность индийских заводов [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Фрахтовые надбавки IMO 6.1 и расчёты в INR/AED", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-06", "group": "G4", "name_ru": "Люфенурон", "name_en": "Lufenuron", "cas": "103055-07-8",
+      "purity_spec": "97% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Органза Голд (сады / чешуекрылые)", "primary_country": "Китай", "backup_country": "Индия (Heranba / прочие) / Китай 2-й завод",
+      "clusters": "Цзянсу, Шаньдун / Гуджарат", "ports": "Шанхай, Циндао / Мундра", "manufacturer_ids": ["CN-RAINBOW", "CN-NUTRICHEM", "IN-HERANBA"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Бензоилмочевины; рост спроса на юге РФ (сады/овощи) [Открытые данные]",
+      "moq": "500 кг", "container_type": "20'DC / LCL", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Польша", "scenario_2027": "Оптимален для производства в Невинномысске под садовый пояс Юга РФ [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": true, "negotiation_leverage": false,
+      "main_risk": "Узкий рынок фторанилиновых интермедиатов", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-07", "group": "G4", "name_ru": "Тритиконазол", "name_en": "Triticonazole", "cas": "131983-72-7",
+      "purity_spec": "95% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Протравители семян зерновых", "primary_country": "Китай", "backup_country": "2-й завод в Китае",
+      "clusters": "Цзянсу, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-SWORD", "CN-RAINBOW", "CN-CHANGQING"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Пик закупок в Q2–Q3 под осенний протравочный сезон и Q4 под яровые [Открытые данные]",
+      "moq": "500–1 000 кг", "container_type": "20'DC / LCL", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Рост КС-протравителей на новой площадке в РФ [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Сезонный сдвиг графика производства срывает окно посевной", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-08", "group": "G4", "name_ru": "Флудиоксонил", "name_en": "Fludioxonil", "cas": "131341-86-1",
+      "purity_spec": "97–98% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Магнат Тотал / Магнат Флекс", "primary_country": "Китай", "backup_country": "2-й завод в Китае (Цзянсу ↔ Шаньдун)",
+      "clusters": "Цзянсу, Шаньдун, Чжэцзян", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-HUIFENG", "CN-NUTRICHEM", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Ключевой протравитель; многостадийный синтез с дифтордиоксолом [Открытые данные]",
+      "moq": "500–1 000 кг", "container_type": "20'DC / LCL", "lead_time_days": "35–45 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Польша", "scenario_2027": "Высокий приоритет квалификации 2 китайских заводов [Гипотеза]",
+      "dependency_level": "Высокий", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Долгий производственный цикл и высокая стоимость брака по примесям", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-09", "group": "G4", "name_ru": "Прохлораз", "name_en": "Prochloraz", "cas": "67747-09-5",
+      "purity_spec": "97% TC", "supply_form": "Кристаллы / расплав",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Протравители и зерновые фунгициды", "primary_country": "Китай", "backup_country": "2-й завод в Китае / Индия (огранич.)",
+      "clusters": "Цзянсу, Аньхой, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-HUIFENG", "CN-GUANGXIN", "CN-RAINBOW"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Фосген/имидазольный путь синтеза; высокая чувствительность к экологии КНР [Открытые данные]",
+      "moq": "1–2 т", "container_type": "20'DC", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Локализация в РФ/РБ на фоне вывода из ЕС [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Перебои отгрузок из-за проверок фосгеновых установок", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-10", "group": "G4", "name_ru": "Тиофанат-метил", "name_en": "Thiophanate-methyl", "cas": "23564-05-8",
+      "purity_spec": "97% TC", "supply_form": "Порошок",
+      "dg_status": "DG", "imo_class": "IMO 9", "un_number": "UN 3077", "packing_group": "III",
+      "zemlyakoff_products": "Протравители и садовые фунгициды", "primary_country": "Китай", "backup_country": "Индия (точечно) / Китай 2-й завод",
+      "clusters": "Аньхой (Guangxin), Цзянсу", "ports": "Шанхай", "manufacturer_ids": ["CN-GUANGXIN", "CN-RAINBOW", "CN-BINNONG"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Крупнейший мировой центр — Anhui Guangxin [Открытые данные]",
+      "moq": "2–5 т", "container_type": "20'DC", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Стабильный поток под КС [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Высокая доля одного региона (Аньхой) в мировом предложении", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G4-11", "group": "G4", "name_ru": "Мефеноксам (Металаксил-М)", "name_en": "Mefenoxam (Metalaxyl-M)", "cas": "70630-17-0",
+      "purity_spec": "95–97% TC (жидкость)", "supply_form": "Жидкость",
+      "dg_status": "Non-DG", "imo_class": "Non-DG / IMO 9 (по паспорту SDS)", "un_number": "— / UN 3082", "packing_group": "— / III",
+      "zemlyakoff_products": "Магнат Флекс, протравители (соя / кукуруза / подсолнечник)", "primary_country": "Китай", "backup_country": "Индия (рацемат/М) / Китай 2-й завод",
+      "clusters": "Цзянсу, Шаньдун", "ports": "Шанхай, Циндао", "manufacturer_ids": ["CN-SINOAGRI", "CN-RAINBOW", "CN-LIANHE"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Энантиомерно чистый R-изомер дороже обычного металаксила; требуется поляриметрия в COA [Открытые данные]",
+      "moq": "500–1 000 кг (бочки)", "container_type": "20'DC / LCL", "lead_time_days": "30–40 дн.", "currency_contour": "CNY / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Польша", "scenario_2027": "Критичен для линейки протравителей Магнат [Гипотеза]",
+      "dependency_level": "Высокий", "has_cn_in_backup": false, "negotiation_leverage": false,
+      "main_risk": "Риск подмены оптической чистоты (доля S-изомера) при закупке у трейдеров", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G5-01", "group": "G5", "name_ru": "Полисорбаты (Tween 20 / 80, эмульгаторы)", "name_en": "Polysorbates (Tween Series)", "cas": "9005-65-6",
+      "purity_spec": "Техн. / агрохимический сорт (HLB 15–16.7)", "supply_form": "Жидкость",
+      "dg_status": "Non-DG", "imo_class": "Non-DG", "un_number": "—", "packing_group": "—",
+      "zemlyakoff_products": "Корнет, Бэкграунд, основа для КЭ/КС", "primary_country": "Китай / Индия", "backup_country": "РФ / Индия ↔ Китай",
+      "clusters": "Цзянсу (Нанкин) / Махараштра–Гуджарат", "ports": "Шанхай / Нава-Шева", "manufacturer_ids": ["CN-SINVOCHEM", "IN-UNITOP", "IN-STERLING"],
+      "incoterms": "FOB / CIF / FCA (РФ)", "price_volatility_note": "Зависимость от окиси этилена и жирных кислот [Открытые данные]",
+      "moq": "5–15 т (бочки / IBC)", "container_type": "20'DC / Флекситанк", "lead_time_days": "20–30 дн.", "currency_contour": "CNY / INR / RUB",
+      "target_plants": "РФ (Невинномысск — 8 000 т/год), Беларусь", "scenario_2027": "Резкий рост тоннажа к июлю 2027 [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Замерзание/загустевание зимой при перевалке без обогрева", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G5-02", "group": "G5", "name_ru": "Этоксилированные жирные спирты (LAE / C12-C14)", "name_en": "Ethoxylated Fatty Alcohols", "cas": "68439-50-9",
+      "purity_spec": "99% активн. (EO 3–12)", "supply_form": "Жидкость / паста",
+      "dg_status": "DG", "imo_class": "Non-DG / IMO 9 (ряд марок)", "un_number": "— / UN 3082", "packing_group": "— / III",
+      "zemlyakoff_products": "Адъюванты (Бэкграунд) и смачиватели КС/МД", "primary_country": "Китай / Индия", "backup_country": "Индия ↔ Китай + РФ (Сибур/смежники оценка)",
+      "clusters": "Цзянсу / Гуджарат (Дахедж)", "ports": "Шанхай / Нава-Шева, Мундра", "manufacturer_ids": ["CN-SINVOCHEM", "IN-UNITOP", "IN-STERLING"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Зависимость от пальмоядрового спирта и этиленоксида [Открытые данные]",
+      "moq": "10–18 т", "container_type": "20'DC / Флекситанк", "lead_time_days": "20–30 дн.", "currency_contour": "CNY / INR / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Массовый ко-формулянт под 8 000 т/год [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Нестабильность эмульсии при смене длины EO-цепи без лабораторной пробы", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G5-03", "group": "G5", "name_ru": "Специализированные пары эмульгаторов для КЭ / СЭ", "name_en": "EC / SE Emulsifier Pairs (Calcium DDBSA + Non-ionics)", "cas": "26264-06-2",
+      "purity_spec": "Сбалансированные пары анионный + неионогенный ПАВ", "supply_form": "Жидкость в растворителе",
+      "dg_status": "DG", "imo_class": "IMO 3 / IMO 9", "un_number": "UN 1993 / UN 3082", "packing_group": "III",
+      "zemlyakoff_products": "Модерн, Статус Голд, Авантикс, Агент Супер", "primary_country": "Китай / Индия", "backup_country": "Индия (Sterling / Unitop) ↔ Китай (SinvoChem)",
+      "clusters": "Цзянсу / Гуджарат–Махараштра", "ports": "Шанхай / Нава-Шева", "manufacturer_ids": ["CN-SINVOCHEM", "IN-STERLING", "IN-UNITOP"],
+      "incoterms": "FOB / CIF Novorossiysk", "price_volatility_note": "Рецептурная привязка под жёсткость воды РФ/Юга; требуется лабораторная квалификация [Открытые данные]",
+      "moq": "5–16 т (IBC / бочки)", "container_type": "20'DC DG", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / INR / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь, Польша", "scenario_2027": "Ключ к стабильности формуляций при переносе из Польши [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Расслоение КЭ при переходе с европейских ПАВ (Clariant/Nouryon) на азиатские аналоги", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G5-04", "group": "G5", "name_ru": "Полимерные диспергаторы для КС и МД", "name_en": "Polymeric Dispersants for SC / OD", "cas": "— (полимерная смесь)",
+      "purity_spec": "Гребенчатые / акрилатные сополимеры (35–100% актив.)", "supply_form": "Жидкость / порошок",
+      "dg_status": "Non-DG", "imo_class": "Non-DG", "un_number": "—", "packing_group": "—",
+      "zemlyakoff_products": "Нортон Про, Оскар, Магнат, Эксперт Квадро ОФ", "primary_country": "Китай / Индия", "backup_country": "Индия ↔ Китай",
+      "clusters": "Цзянсу (SinvoChem) / Махараштра (Unitop)", "ports": "Шанхай / Нава-Шева", "manufacturer_ids": ["CN-SINVOCHEM", "IN-UNITOP", "IN-STERLING"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Высокая добавленная стоимость; замена европейских аналогов на азиатские даёт экономию до 20–35% [Гипотеза]",
+      "moq": "2–10 т", "container_type": "20'DC", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / INR / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Критично для запуска линий КС/МД в июле 2027 [Гипотеза]",
+      "dependency_level": "Средний", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Ухудшение реологии / осадок при хранении без тестов на ускоренное старение (54°C)", "data_tag": "Факт + Открытые данные"
+    },
+    {
+      "id": "ZML-G5-05", "group": "G5", "name_ru": "Ароматические растворители (сольвент 150 / 200 ND)", "name_en": "Heavy Aromatic Solvents (Solvesso 150 / 200)", "cas": "64742-94-5",
+      "purity_spec": "Фракция C10–C12, низконафталиновая (ND)", "supply_form": "Жидкость",
+      "dg_status": "DG", "imo_class": "IMO 9 / IMO 3 (по t вспышки)", "un_number": "UN 3082 / UN 1268", "packing_group": "III",
+      "zemlyakoff_products": "Основа жидких КЭ-форм (8 000 т/год)", "primary_country": "РФ (локальная оценка) / Китай", "backup_country": "РФ (НПЗ Юга/Поволжья) ↔ Китай / Индия",
+      "clusters": "Локальные НПЗ РФ / Цзянсу, Шаньдун / Гуджарат", "ports": "Авто/ж/д цистерны РФ; или Циндао / Мундра", "manufacturer_ids": ["CN-SINVOCHEM", "IN-STERLING"],
+      "incoterms": "FCA (РФ) / CIF (импорт при нехватке ND-сорта)", "price_volatility_note": "Возить базовый сольвент из Китая морем невыгодно; импорт оправдан только для специфических ND/биологических марок [Гипотеза]",
+      "moq": "20 т (танк-контейнер / автоцистерна)", "container_type": "Изотанк / Бочки", "lead_time_days": "7–14 дн. (РФ) / 35 дн. (импорт)", "currency_contour": "RUB / CNY",
+      "target_plants": "РФ (Невинномысск)", "scenario_2027": "Приоритетная локализация в РФ под Невинномысск [Факт + Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Переплата на логистике при импорте крупнотоннажных растворителей из Азии", "data_tag": "Факт + Гипотеза"
+    },
+    {
+      "id": "ZML-G5-06", "group": "G5", "name_ru": "Силиконовые пеногасители и органосиликоновые адъюванты", "name_en": "Silicone Antifoams & Trisiloxane Adjuvants", "cas": "63148-62-9",
+      "purity_spec": "10–30% эмульсия (пеногаситель) / 100% трисилоксан", "supply_form": "Жидкость / эмульсия",
+      "dg_status": "Non-DG", "imo_class": "Non-DG", "un_number": "—", "packing_group": "—",
+      "zemlyakoff_products": "Корнет, Бэкграунд + антипенные добавки в КС/ВР", "primary_country": "Китай", "backup_country": "Индия ↔ Китай",
+      "clusters": "Чжэцзян (Wynca — кремнийорганика), Цзянсу / Махараштра", "ports": "Нинбо, Шанхай / Нава-Шева", "manufacturer_ids": ["CN-WYNCA", "CN-SINVOCHEM", "IN-UNITOP"],
+      "incoterms": "FOB / CIF", "price_volatility_note": "Wynca интегрирована по металлическому кремнию и силиконам; сильный контроль себестоимости [Открытые данные]",
+      "moq": "1–5 т (IBC / бочки)", "container_type": "20'DC", "lead_time_days": "25–35 дн.", "currency_contour": "CNY / INR / USD",
+      "target_plants": "РФ (Невинномысск), Беларусь", "scenario_2027": "Рост потребления вместе с ВР/КС в Невинномысске [Гипотеза]",
+      "dependency_level": "Низкий", "has_cn_in_backup": true, "negotiation_leverage": true,
+      "main_risk": "Расслоение силиконовой эмульсии при заморозке в зимнем транзите", "data_tag": "Факт + Открытые данные"
+    }
+  ],
+  "manufacturers": [
+    {"id": "CN-YANGNONG", "name": "Jiangsu Yangnong Chemical Co., Ltd. (Sinochem)", "country": "CN", "cluster": "Цзянсу (Янчжоу / Рудун)", "port": "Шанхай / Наньтун", "status": "Прямой завод-синтезатор", "groups": ["G1", "G2", "G4"], "key_ais": "Глифосат, никосульфурон, лямбда-цигалотрин, альфа-циперметрин, клетодим", "dg_capability": "IMO 6.1 / 9 · Полный цикл DG", "regulatory_status": "ICAMA TC · Поставки в ЕС, США, Австралию · COA/MSDS", "k_score": 9.2, "tier": "Tier-1", "incoterms": "FOB Shanghai / CIF", "currency": "CNY / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["IN-RALLIS", "IN-BHARAT-RASAYAN"], "strengths": "Эталон качества в пиретроидах и глифосате, госконтроль Sinochem, стабильность партий", "risks": "Более высокий прайс и жёсткие комплаенс-проверки по экспорту в РФ", "website": "https://www.yangnong.cn", "data_tag": "Открытые данные"},
+    {"id": "CN-RAINBOW", "name": "Shandong Weifang Rainbow Chemical Co., Ltd.", "country": "CN", "cluster": "Шаньдун (Вэйфан)", "port": "Циндао", "status": "Прямой завод-синтезатор", "groups": ["G1", "G2", "G3", "G4"], "key_ais": "Тебуконазол, дифеноконазол, протиоконазол, имазамокс, метрибузин, 2,4-Д, фипронил, клетодим", "dg_capability": "IMO 6.1 / 9 · Экспортная лицензия", "regulatory_status": "Топ-1 КНР по портфелю регистраций ICAMA TC · Глобальный экспорт (ЕС/ЛАТ/СНГ)", "k_score": 9.1, "tier": "Tier-1", "incoterms": "FOB Qingdao / CIF Novorossiysk", "currency": "CNY / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["IN-MEGHMANI", "IN-RATNAKAR", "IN-DHANUKA"], "strengths": "Максимальная ширина портфеля д.в. из ТЗ, отлаженная экспортная документация", "risks": "Сезонная загрузка мощностей в Q1, часть позиций требует проверки (собств. синтез vs субконтракт)", "website": "https://www.rainbowagro.com", "data_tag": "Открытые данные"},
+    {"id": "CN-WYNCA", "name": "Zhejiang Wynca Chemical Industry Group Co., Ltd.", "country": "CN", "cluster": "Чжэцзян (Ханчжоу / Цзяньдэ)", "port": "Нинбо / Шанхай", "status": "Прямой завод-синтезатор", "groups": ["G1", "G5"], "key_ais": "Глифосат (кислота / калиевая соль), органосиликоновые адъюванты и пеногасители", "dg_capability": "Non-DG / IMO 9", "regulatory_status": "ICAMA TC · Публичная компания (SSE) · Поставки в США/ЕС/РФ", "k_score": 9.0, "tier": "Tier-1", "incoterms": "FOB Ningbo/Shanghai / CIF", "currency": "CNY / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-JIANGSHAN", "IN-UNITOP"], "strengths": "Вертикальная интеграция в глифосат + кремнийорганику (двойная синергия G1 + G5)", "risks": "Волатильность цен на жёлтый фосфор и промышленный кремний", "website": "https://www.wynca.com", "data_tag": "Открытые данные"},
+    {"id": "CN-HAILIR", "name": "Hailir Pesticides and Chemicals Group Co., Ltd.", "country": "CN", "cluster": "Шаньдун (Циндао / Вэйфан)", "port": "Циндао", "status": "Прямой завод-синтезатор", "groups": ["G3", "G4"], "key_ais": "Протиоконазол, пираклостробин, боскалид, тиаметоксам, ацетамиприд", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "ICAMA TC · Публичная компания (SSE: 603639) · COA/MSDS", "k_score": 8.9, "tier": "Tier-1", "incoterms": "FOB Qingdao / CIF", "currency": "CNY / USD", "lead_time": "25–40 дн.", "backup_pair_ids": ["IN-UPL", "IN-MEGHMANI"], "strengths": "Один из лидеров Китая по новому поколению фунгицидов (протиоконазол, пираклостробин) и неоникотиноидам", "risks": "Спрос внутри КНР периодически сокращает экспортные квоты на протиоконазол", "website": "https://www.hailir.cn", "data_tag": "Открытые данные"},
+    {"id": "CN-GUANGXIN", "name": "Anhui Guangxin Agrochemical Co., Ltd.", "country": "CN", "cluster": "Аньхой (Сюаньчэн)", "port": "Шанхай / Уху", "status": "Прямой завод-синтезатор", "groups": ["G1", "G2", "G3", "G4"], "key_ais": "Карбендазим, тиофанат-метил, глифосат, фенмедифам, десмедифам, прохлораз", "dg_capability": "IMO 9", "regulatory_status": "ICAMA TC · Публичная компания (SSE: 603599) · Глобальный экспорт", "k_score": 8.8, "tier": "Tier-1", "incoterms": "FOB Shanghai / CIF", "currency": "CNY / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["IN-GIL", "CN-BINNONG"], "strengths": "Мощная фосгеновая интеграция, лучшая себестоимость по бензимидазолам и фенилкарбаматам", "risks": "Региональные экологические проверки в промпарке Аньхоя", "website": "https://www.chinaguangxin.com", "data_tag": "Открытые данные"},
+    {"id": "CN-JIANGSHAN", "name": "Nantong Jiangshan Agrochemical & Chemicals Co., Ltd.", "country": "CN", "cluster": "Цзянсу (Наньтун)", "port": "Наньтун / Шанхай", "status": "Прямой завод-синтезатор", "groups": ["G1"], "key_ais": "Глифосат TC и соли", "dg_capability": "Non-DG / IMO 9", "regulatory_status": "ICAMA TC · Публичная компания (SSE: 600389)", "k_score": 8.7, "tier": "Tier-1", "incoterms": "FOB Shanghai/Nantong", "currency": "CNY / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-WYNCA", "CN-GUANGXIN"], "strengths": "Старейший крупнотоннажный производитель глифосата с прямым выходом на Янцзы", "risks": "Узкая товарная специализация по сравнению с универсалами", "website": "https://www.jsac.com.cn", "data_tag": "Открытые данные"},
+    {"id": "CN-SWORD", "name": "Jiangsu Sword Agrochemicals Co., Ltd.", "country": "CN", "cluster": "Цзянсу (Яньчэн)", "port": "Шанхай / Ляньюньган", "status": "Прямой завод-синтезатор", "groups": ["G3", "G4"], "key_ais": "Тебуконазол, дифеноконазол, ципроконазол, пропиконазол, флутриафол, тритиконазол", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "ICAMA TC · Высокая специализация по триазолам", "k_score": 8.5, "tier": "Tier-1", "incoterms": "FOB Shanghai / CIF", "currency": "CNY / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["IN-RATNAKAR", "IN-DHANUKA", "IN-UPL"], "strengths": "Узкопрофильный гигант именно в линейке триазолов (G3 + G4), высокая повторяемость чистоты", "risks": "Промышленный парк в северном Цзянсу периодически проходит строгий ЭКО-аудит", "website": "https://www.swordchem.com", "data_tag": "Открытые данные"},
+    {"id": "CN-NUTRICHEM", "name": "Nutrichem Co., Ltd. (Shangyu / Beijing)", "country": "CN", "cluster": "Чжэцзян (Шанъюй) / Цзянсу", "port": "Нинбо / Шанхай", "status": "Прямой завод-синтезатор", "groups": ["G2", "G3", "G4"], "key_ais": "Флумиоксазин, этофумезат, протиоконазол, пиноксаден, флудиоксонил, боскалид", "dg_capability": "IMO 9 / GLP-лаборатории", "regulatory_status": "ICAMA TC · Поставки в ЕС, США, Австралию · OECD GLP", "k_score": 8.8, "tier": "Tier-1", "incoterms": "FOB Ningbo/Shanghai / CIF", "currency": "CNY / USD / EUR", "lead_time": "30–45 дн.", "backup_pair_ids": ["CN-LIANHE", "CN-RAINBOW"], "strengths": "Высшие стандарты аналитики (OECD GLP) — идеально для квалификации сложных д.в. и площадок ЕС/РФ", "risks": "Премиальный ценовой сегмент, длинный Lead Time", "website": "https://www.nutrichem.cn", "data_tag": "Открытые данные"},
+    {"id": "CN-SINVOCHEM", "name": "Jiangsu SinvoChem Co., Ltd.", "country": "CN", "cluster": "Цзянсу (Янчжоу / Нанкин)", "port": "Шанхай", "status": "Спецпроизводитель ПАВ и ко-формулянтов", "groups": ["G5"], "key_ais": "Полимерные диспергаторы (SC/OD), эмульгаторы (EC/SE), полисорбаты, этоксилаты, силиконы", "dg_capability": "Non-DG / IMO 3 / 9", "regulatory_status": "ISO 9001/14001 · Профильный R&D-центр рецептур СЗР", "k_score": 8.9, "tier": "Tier-1", "incoterms": "FOB Shanghai / CIF Novorossiysk", "currency": "CNY / USD", "lead_time": "20–30 дн.", "backup_pair_ids": ["IN-UNITOP", "IN-STERLING"], "strengths": "Техподдержка по адаптации рецептур КЭ/КС/МД под воду РФ, прямой R&D-контакт для завода в Невинномысске", "risks": "Зависимость от импортного EO/PO сырья при скачках нефтехимии", "website": "https://www.sinvochem-agri.com", "data_tag": "Открытые данные"},
+    {"id": "CN-LIANHE", "name": "Jiangsu Lianhe Chemical Technology Co., Ltd. (Lianhetech)", "country": "CN", "cluster": "Цзянсу (Тайчжоу / Шанхай)", "port": "Шанхай", "status": "Прямой завод-синтезатор", "groups": ["G2", "G3", "G4"], "key_ais": "Флуксапироксад, пиноксаден, трибенурон-метил, боскалид, мефеноксам", "dg_capability": "IMO 9 / High-barrier synthesis", "regulatory_status": "ICAMA TC · Публичная компания (SZSE: 002250) · Экспорт ЕС/США", "k_score": 8.6, "tier": "Tier-1", "incoterms": "FOB Shanghai / CIF", "currency": "CNY / USD", "lead_time": "35–45 дн.", "backup_pair_ids": ["CN-NUTRICHEM"], "strengths": "Сильнейшие компетенции в сложных фтор- и гетероциклических молекулах (SDHI, пиноксаден)", "risks": "Фокус на долгосрочных контрактах с транснационалами; высокий MOQ", "website": "https://www.lianhetech.com", "data_tag": "Открытые данные"},
+    {"id": "CN-CHANGQING", "name": "Jiangsu Changqing Agrochemical Co., Ltd.", "country": "CN", "cluster": "Цзянсу (Янчжоу / Наньтун)", "port": "Шанхай", "status": "Прямой завод-синтезатор", "groups": ["G2", "G3", "G4"], "key_ais": "Мезотрион, флорасулам, трибенурон-метил, имазамокс, фипронил, ципроконазол", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "ICAMA TC · Публичная компания (SZSE: 002391)", "k_score": 8.4, "tier": "Tier-1", "incoterms": "FOB Shanghai / CIF", "currency": "CNY / USD", "lead_time": "25–40 дн.", "backup_pair_ids": ["CN-RAINBOW", "IN-GIL"], "strengths": "Широкая линейка гербицидов G2 и фипронила при хорошем соотношении цена/качество", "risks": "Периодические квоты по фипронилу", "website": "https://www.jscq.com", "data_tag": "Открытые данные"},
+    {"id": "CN-HUIFENG", "name": "Adama Huifeng (Jiangsu) Ltd.", "country": "CN", "cluster": "Цзянсу (Яньчэн)", "port": "Шанхай / Ляньюньган", "status": "Прямой завод-синтезатор", "groups": ["G2", "G3", "G4"], "key_ais": "Флудиоксонил, прохлораз, флумиоксазин, флутриафол", "dg_capability": "IMO 9 / 6.1", "regulatory_status": "ICAMA TC · Стандарты группы ADAMA", "k_score": 8.3, "tier": "Tier-1", "incoterms": "FOB Shanghai / CIF", "currency": "CNY / USD", "lead_time": "30–45 дн.", "backup_pair_ids": ["CN-NUTRICHEM", "CN-GUANGXIN"], "strengths": "Надёжный источник сложных протравителей (флудиоксонил, прохлораз)", "risks": "Загрузка мощностей внутрикорпоративными заказами группы ADAMA", "website": "https://www.huifeng.com", "data_tag": "Открытые данные"},
+    {"id": "CN-BINNONG", "name": "Shandong Binnong Technology Co., Ltd.", "country": "CN", "cluster": "Шаньдун (Биньчжоу)", "port": "Циндао", "status": "Прямой завод-синтезатор", "groups": ["G2", "G4"], "key_ais": "2,4-Д (эфир/соли), клетодим, имазамокс, фенмедифам, тиофанат-метил", "dg_capability": "IMO 9", "regulatory_status": "ICAMA TC · Широкий экспортный портфель регистраций", "k_score": 8.2, "tier": "Tier-1", "incoterms": "FOB Qingdao / CIF", "currency": "CNY / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["IN-MEGHMANI", "CN-RAINBOW"], "strengths": "Конкурентный производитель гербицидов G2, гибкие коммерческие условия", "risks": "Синтез части сопутствующих позиций завязан на смежников Шаньдуна", "website": "https://www.binnong.com", "data_tag": "Открытые данные"},
+    {"id": "CN-ROTAM", "name": "Jiangsu Rotam Chemistry Co., Ltd.", "country": "CN", "cluster": "Цзянсу (Куньшань / Сучжоу)", "port": "Шанхай", "status": "Прямой завод-синтезатор", "groups": ["G3"], "key_ais": "Пираклостробин, стробилурины, смесевые технологические компоненты", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "ICAMA TC · Глобальное досье (ЕС/ЛАТ/США)", "k_score": 8.1, "tier": "Tier-2", "incoterms": "FOB Shanghai / CIF", "currency": "CNY / USD / EUR", "lead_time": "30–40 дн.", "backup_pair_ids": ["CN-HAILIR"], "strengths": "Сильное регуляторное досье, удобно для поставок в Польшу и Сербию", "risks": "Умеренная гибкость по малым партиям и ценам", "website": "https://www.rotam.com", "data_tag": "Открытые данные"},
+    {"id": "CN-RED-SUN", "name": "Nanjing Red Sun Co., Ltd.", "country": "CN", "cluster": "Цзянсу (Нанкин / Аньхой)", "port": "Шанхай / Нанкин", "status": "Прямой завод-синтезатор", "groups": ["G1", "G4"], "key_ais": "Дикват дибромид, тиаметоксам, ацетамиприд (пиридиновая цепь)", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "ICAMA TC · Публичная компания (SZSE: 000525)", "k_score": 8.3, "tier": "Tier-1", "incoterms": "FOB Shanghai / CIF", "currency": "CNY / USD", "lead_time": "30–40 дн.", "backup_pair_ids": ["CN-LIER", "IN-UPL"], "strengths": "Глубокая интеграция по пиридину (ключевое сырьё для диквата и неоникотиноидов)", "risks": "Кредитная нагрузка и перестройка корпоративного управления в прошлые годы", "website": "https://www.chinaredsun.com", "data_tag": "Открытые данные"},
+    {"id": "CN-SINOAGRI", "name": "Shandong Sino-Agri United Biotechnology Co., Ltd.", "country": "CN", "cluster": "Шаньдун (Тайань / Вэйфан)", "port": "Циндао", "status": "Прямой завод-синтезатор", "groups": ["G2", "G4"], "key_ais": "Никосульфурон, мефеноксам (металаксил-М), неоникотиноиды", "dg_capability": "Non-DG / IMO 9", "regulatory_status": "ICAMA TC · Публичная компания (SZSE: 002909)", "k_score": 8.0, "tier": "Tier-2", "incoterms": "FOB Qingdao / CIF", "currency": "CNY / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-YANGNONG", "CN-RAINBOW"], "strengths": "Хорошая база по никосульфурону и неоникотиноидным полупродуктам", "risks": "Необходимо проверять оптическую чистоту мефеноксама по каждой партии", "website": "https://www.sinoagriunited.com", "data_tag": "Открытые данные"},
+    {"id": "CN-ZHONGSHAN", "name": "Zhejiang Zhongshan Chemical Industry Group Co., Ltd.", "country": "CN", "cluster": "Чжэцзян (Чансин) / Аньхой", "port": "Шанхай / Нинбо", "status": "Прямой завод-синтезатор", "groups": ["G2", "G3"], "key_ais": "Мезотрион, метрибузин, этофумезат, дитианон", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "ICAMA TC · Экспорт в >60 стран", "k_score": 7.9, "tier": "Tier-2", "incoterms": "FOB Shanghai/Ningbo", "currency": "CNY / USD", "lead_time": "30–40 дн.", "backup_pair_ids": ["IN-MEGHMANI", "CN-CHANGQING"], "strengths": "Стабильный экспортёр гербицидов и фунгицидов со средним прайсом", "risks": "Уступает Rainbow и Yangnong по глубине портфеля", "website": "https://www.zhongshanchem.com", "data_tag": "Открытые данные"},
+    {"id": "CN-LIER", "name": "Lier Chemical Co., Ltd.", "country": "CN", "cluster": "Сычуань (Мяньян / Гуанъань)", "port": "Шанхай (баржа) / Ж/д Чэнду", "status": "Прямой завод-синтезатор", "groups": ["G1", "G2"], "key_ais": "Дикват, бипиридиловые и пиридиновые гербициды/интермедиаты", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "ICAMA TC · Публичная компания (SZSE: 002258)", "k_score": 8.2, "tier": "Tier-1", "incoterms": "FOB Shanghai / CPT Alashankou", "currency": "CNY / USD", "lead_time": "30–45 дн.", "backup_pair_ids": ["CN-RED-SUN"], "strengths": "Мощнейший синтез пиридиновой группы + возможность прямого ж/д экспорта из Сычуани", "risks": "Длинное внутреннее плечо до морских портов", "website": "https://www.lierchem.com", "data_tag": "Открытые данные"},
+
+    {"id": "IN-UPL", "name": "UPL Limited (Ankleshwar / Vapi)", "country": "IN", "cluster": "Гуджарат (Анклешвар / Вапи)", "port": "Нава-Шева / Мундра / Хазира", "status": "Прямой завод-синтезатор", "groups": ["G3", "G4"], "key_ais": "Пропиконазол, ципроконазол, тиаметоксам, ацетамиприд", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "CIBRC · Глобальный топ-5 · Экспорт ЕС/США/ЛАТ · COA/MSDS", "k_score": 8.8, "tier": "Tier-1", "incoterms": "FOB Nhava Sheva/Mundra / CIF", "currency": "INR / USD / AED", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-SWORD", "CN-HAILIR"], "strengths": "Масштаб и надёжность транснационального производителя, идеальное досье для Польши и Сербии", "risks": "Сложный корпоративный комплаенс для прямых поставок в РФ", "website": "https://www.upl-ltd.com", "data_tag": "Открытые данные"},
+    {"id": "IN-MEGHMANI", "name": "Meghmani Organics Ltd. / Meghmani Industries Ltd.", "country": "IN", "cluster": "Гуджарат (Дахедж / Паноли / Ахмедабад)", "port": "Мундра / Нава-Шева", "status": "Прямой завод-синтезатор", "groups": ["G2", "G4"], "key_ais": "2,4-Д (эфир/кислота/соли), метрибузин, тиаметоксам, пиретроиды", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "CIBRC · Публичная компания (NSE/BSE) · Экспорт ЕС/США/СНГ", "k_score": 8.7, "tier": "Tier-1", "incoterms": "FOB Mundra / CIF Novorossiysk", "currency": "INR / USD / AED", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-RAINBOW", "CN-BINNONG"], "strengths": "Мощный прямой бэкап Китаю по 2,4-Д, метрибузину и тиаметоксаму; опыт работы с СНГ", "risks": "Возможны задержки судозаходов в муссон (июль–август)", "website": "https://www.meghmani.com", "data_tag": "Открытые данные"},
+    {"id": "IN-BHARAT-RASAYAN", "name": "Bharat Rasayan Ltd.", "country": "IN", "cluster": "Гуджарат (Дахедж / Анклешвар)", "port": "Мундра / Нава-Шева", "status": "Прямой завод-синтезатор", "groups": ["G3", "G4"], "key_ais": "Лямбда-цигалотрин, альфа-циперметрин, пропиконазол, тебуконазол", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "CIBRC · Публичная компания (NSE) · Экспорт в >75 стран", "k_score": 8.6, "tier": "Tier-1", "incoterms": "FOB Mundra/Nhava Sheva / CIF", "currency": "INR / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-YANGNONG", "CN-SWORD"], "strengths": "Один из лучших в Индии по синтезу пиретроидов с вертикальной интеграцией", "risks": "Повышенные требования к упаковке IMO 6.1 PG II", "website": "https://www.bharatrasayan.com", "data_tag": "Открытые данные"},
+    {"id": "IN-RALLIS", "name": "Rallis India Limited (A Tata Enterprise)", "country": "IN", "cluster": "Гуджарат (Анклешвар / Дахедж)", "port": "Нава-Шева / Мундра", "status": "Прямой завод-синтезатор", "groups": ["G3", "G4"], "key_ais": "Лямбда-цигалотрин, пендиметалин, специализированные фунгициды", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "CIBRC · Группа Tata · Экспорт в ЕС, США, Японию", "k_score": 8.5, "tier": "Tier-1", "incoterms": "FOB Nhava Sheva / CIF", "currency": "INR / USD", "lead_time": "30–40 дн.", "backup_pair_ids": ["CN-YANGNONG"], "strengths": "Репутация и стабильность качества группы Tata, глубокая аналитика примесей", "risks": "Консервативный банковский комплаенс и длительное согласование контрактов", "website": "https://www.rallis.com", "data_tag": "Открытые данные"},
+    {"id": "IN-HERANBA", "name": "Heranba Industries Ltd.", "country": "IN", "cluster": "Гуджарат (Вапи / Саригам)", "port": "Нава-Шева / Хазира", "status": "Прямой завод-синтезатор", "groups": ["G4"], "key_ais": "Лямбда-цигалотрин, альфа-циперметрин, ацетамиприд, люфенурон", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "CIBRC · Публичная компания (NSE/BSE) · Топ-экспортёр пиретроидов", "k_score": 8.5, "tier": "Tier-1", "incoterms": "FOB Nhava Sheva / CIF Novorossiysk", "currency": "INR / USD / AED", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-YANGNONG", "CN-HAILIR"], "strengths": "Высокая специализация по синтетическим пиретроидам и ацетамиприду, агрессивная цена в тендерах", "risks": "Загруженность порта Нава-Шева (JNPT)", "website": "https://www.heranba.co.in", "data_tag": "Открытые данные"},
+    {"id": "IN-DHANUKA", "name": "Dhanuka Agritech Limited (Dahej PCPIR)", "country": "IN", "cluster": "Гуджарат (Дахедж PCPIR)", "port": "Мундра / Хазира", "status": "Прямой завод-синтезатор", "groups": ["G3", "G4"], "key_ais": "Дифеноконазол, лямбда-цигалотрин, пиретроиды и триазолы", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "CIBRC · Публичная компания · Современный синтез (38 акров, Дахедж)", "k_score": 8.4, "tier": "Tier-1", "incoterms": "FOB Mundra / CIF", "currency": "INR / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-SWORD", "CN-RAINBOW"], "strengths": "Новый высокоавтоматизированный завод TC в Дахедже, отличный фокус на дифеноконазол", "risks": "Относительно молодой экспортный департамент по техническим продуктам (TC)", "website": "https://www.dhanuka.com", "data_tag": "Открытые данные"},
+    {"id": "IN-RATNAKAR", "name": "Ratnakar India Ltd.", "country": "IN", "cluster": "Гуджарат (Дахедж / Ахмедабад)", "port": "Мундра / Нава-Шева", "status": "Прямой завод-синтезатор", "groups": ["G2", "G3"], "key_ais": "Тебуконазол, пропиконазол, метрибузин", "dg_capability": "IMO 9", "regulatory_status": "CIBRC · Экспорт в ЕС, СНГ, Латинскую Америку", "k_score": 8.3, "tier": "Tier-1", "incoterms": "FOB Mundra / CIF Novorossiysk", "currency": "INR / USD / AED", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-SWORD", "CN-RAINBOW"], "strengths": "Один из самых гибких индийских заводов по триазолам и метрибузину, опыт с РФ", "risks": "Меньшая мощность по сравнению с UPL и Meghmani при крупных разовых заказах", "website": "https://www.ratnakarindia.com", "data_tag": "Открытые данные"},
+    {"id": "IN-GIL", "name": "Gujarat Insecticides Limited (Gharda Group)", "country": "IN", "cluster": "Гуджарат (Анклешвар)", "port": "Нава-Шева / Хазира", "status": "Прямой завод-синтезатор", "groups": ["G3", "G4"], "key_ais": "Карбендазим, фипронил, циперметрин/пиретроиды", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "CIBRC · Группа Gharda · Собственные технологии синтеза", "k_score": 8.2, "tier": "Tier-1", "incoterms": "FOB Nhava Sheva / CIF", "currency": "INR / USD", "lead_time": "30–40 дн.", "backup_pair_ids": ["CN-GUANGXIN", "CN-CHANGQING"], "strengths": "Реальная альтернатива Китаю по карбендазиму и фипронилу", "risks": "Консервативная ценовая политика", "website": "https://www.gilgharda.com", "data_tag": "Открытые данные"},
+    {"id": "IN-TAGROS", "name": "Tagros Chemicals India Pvt. Ltd.", "country": "IN", "cluster": "Гуджарат (Дахедж) / Тамилнад", "port": "Мундра / Ченнаи", "status": "Прямой завод-синтезатор", "groups": ["G3", "G4"], "key_ais": "Дифеноконазол, ципроконазол, альфа-циперметрин", "dg_capability": "IMO 6.1 / 9", "regulatory_status": "CIBRC · Крупный глобальный экспортёр TC", "k_score": 8.2, "tier": "Tier-2", "incoterms": "FOB Mundra / CIF", "currency": "INR / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-SWORD", "CN-YANGNONG"], "strengths": "Высокая экспортная культура и широкая география поставок дифеноконазола и пиретроидов", "risks": "Часть мощностей распределена между Дахеджем и югом Индии", "website": "https://www.tagros.com", "data_tag": "Открытые данные"},
+    {"id": "IN-VOLKSCHEM", "name": "Volkschem Crop Science Pvt. Ltd.", "country": "IN", "cluster": "Гуджарат (Ахмедабад)", "port": "Мундра", "status": "Прямой завод-синтезатор", "groups": ["G2", "G3"], "key_ais": "Тебуконазол, 2,4-Д (производные)", "dg_capability": "IMO 9", "regulatory_status": "CIBRC · Экспортно-ориентированный завод в Гуджарате", "k_score": 7.6, "tier": "Tier-2", "incoterms": "FOB Mundra / CIF", "currency": "INR / USD", "lead_time": "25–35 дн.", "backup_pair_ids": ["CN-SWORD", "CN-RAINBOW"], "strengths": "Быстрая коммуникация и готовность к пробным партиям (MOQ от 1 т)", "risks": "Требует углублённого аудита производственной цепочки до контракта", "website": "https://www.volkschem.com", "data_tag": "Открытые данные"},
+    {"id": "IN-UNITOP", "name": "Unitop Chemicals Pvt. Ltd. (Rossari Biotech)", "country": "IN", "cluster": "Махараштра (Мумбаи) / Гуджарат (Дахедж)", "port": "Нава-Шева / Мундра", "status": "Спецпроизводитель ПАВ и ко-формулянтов", "groups": ["G5"], "key_ais": "Эмульгаторы EC/EW/ME, диспергаторы (DISPERTOX), этоксилаты, адъюванты, пеногасители", "dg_capability": "Non-DG / IMO 3 / 9", "regulatory_status": "ISO 9001/14001 · Группа Rossari Biotech (NSE: ROSSARI)", "k_score": 8.8, "tier": "Tier-1", "incoterms": "FOB Nhava Sheva / CIF Novorossiysk", "currency": "INR / USD / AED", "lead_time": "20–30 дн.", "backup_pair_ids": ["CN-SINVOCHEM", "CN-WYNCA"], "strengths": "Сильнейший индийский конкурент китайскому SinvoChem по ПАВам под 8 000 т/год в Невинномысске", "risks": "Требуется тонкая подгонка эмульгаторов под сольвенты российских НПЗ", "website": "https://www.unitopchemicals.com", "data_tag": "Открытые данные"},
+    {"id": "IN-STERLING", "name": "Sterling Auxiliaries Pvt. Ltd.", "country": "IN", "cluster": "Гуджарат (Дахедж) / Махараштра", "port": "Мундра / Нава-Шева", "status": "Спецпроизводитель ПАВ и ко-формулянтов", "groups": ["G5"], "key_ais": "Модульные и бинарные эмульгаторы (STERMUL) для КЭ, встроенные адъюванты, полисорбаты", "dg_capability": "Non-DG / IMO 3 / 9", "regulatory_status": "ISO 9001 · Специализация на агро-эмульгаторах", "k_score": 8.4, "tier": "Tier-1", "incoterms": "FOB Nhava Sheva/Mundra / CIF", "currency": "INR / USD", "lead_time": "25–30 дн.", "backup_pair_ids": ["CN-SINVOCHEM"], "strengths": "Бинарные пары STERMUL отлично заменяют европейские системы в КЭ-препаратах", "risks": "Загруженность линий перед сезоном муссонов", "website": "https://www.sterlingaux.com", "data_tag": "Открытые данные"}
+  ],
+  "scenarios_2026_2027": [
+    {
+      "id": "base_2026",
+      "name_ru": "Базовый контур 2026 [Факт / оценка до аудита]",
+      "name_en": "2026 Baseline [Fact + pre-audit estimate]",
+      "total_containers": 275,
+      "nevinnomyssk_tonnage": 0,
+      "cn_share_pct": 82,
+      "in_share_pct": 14,
+      "local_share_pct": 4,
+      "by_group": {"G1": 75, "G2": 80, "G3": 55, "G4": 35, "G5": 30},
+      "summary_ru": "Текущий объём 250–300 контейнеров/год (~80 SKU). Основной поток идёт на площадки в Польше, РБ и Сербии с высокой долей Китая.",
+      "summary_en": "Current 250–300 containers/year (~80 SKUs) across Poland, Belarus & Serbia plants with high China concentration."
+    },
+    {
+      "id": "loc_2027",
+      "name_ru": "Сценарий A: Локализация ЕС → РФ/РБ (2027) [Гипотеза]",
+      "name_en": "Scenario A: EU → RF/BY Localization (2027) [Hypothesis]",
+      "total_containers": 310,
+      "nevinnomyssk_tonnage": 5200,
+      "cn_share_pct": 70,
+      "in_share_pct": 22,
+      "local_share_pct": 8,
+      "by_group": {"G1": 80, "G2": 88, "G3": 62, "G4": 38, "G5": 42},
+      "summary_ru": "Перенос части формуляций с польских и сербских площадок в Невинномысск и РБ; перевод портов на Новороссийск и диверсификация в Индию по триазолам/пиретроидам.",
+      "summary_en": "Transfer of formulations from EU contract sites to Nevinnomyssk & BY; port shift to Novorossiysk and India diversification."
+    },
+    {
+      "id": "exp_2027",
+      "name_ru": "Сценарий B: Полная загрузка 8 000 т/год (2027+) [Гипотеза]",
+      "name_en": "Scenario B: Full 8,000 t/yr Nevinnomyssk Ramp-up [Hypothesis]",
+      "total_containers": 420,
+      "nevinnomyssk_tonnage": 8000,
+      "cn_share_pct": 64,
+      "in_share_pct": 24,
+      "local_share_pct": 12,
+      "by_group": {"G1": 105, "G2": 110, "G3": 80, "G4": 50, "G5": 75},
+      "summary_ru": "Рост импорта сверх базовых 300 контейнеров при выходе Невинномысска на 8 000 т жидких форм; резкий рост G5 (ПАВы, эмульгаторы, сольвенты).",
+      "summary_en": "Volume expansion above 300 containers at 8,000 t/yr Nevinnomyssk capacity; sharp growth in G5 co-formulants."
+    },
+    {
+      "id": "opt_2027",
+      "name_ru": "Сценарий C: Оптимальный сплит CN↔IN + локализация G5 [Рекомендуется]",
+      "name_en": "Scenario C: Optimal CN↔IN Split + Local G5 Solvents [Recommended]",
+      "total_containers": 380,
+      "nevinnomyssk_tonnage": 8000,
+      "cn_share_pct": 58,
+      "in_share_pct": 28,
+      "local_share_pct": 14,
+      "by_group": {"G1": 98, "G2": 104, "G3": 76, "G4": 48, "G5": 54},
+      "summary_ru": "Базовые растворители G5 переводятся на НПЗ РФ (экономия 20+ контейнеров фрахта), а по 18 конкурентным позициям запускается сплит-контрактование Китай 60% / Индия 40%.",
+      "summary_en": "Bulk G5 solvents localized to Russian refineries while 18 competitive items run 60/40 CN/IN split tenders."
+    }
+  ],
+  "exhibitions": [
+    {"id": "EX-01", "name": "ICSCE 2027 (PMFAI)", "dates": "18–19 янв 2027", "city": "Дубай, ОАЭ (Le Méridien)", "region": "Индия / ОАЭ", "focus_groups": ["G2", "G3", "G4", "G5"], "priority": "Tier-1", "goal_ru": "Прямые переговоры с топ-заводами Индии (Meghmani, Bharat Rasayan, Heranba, Unitop) на нейтральной площадке и согласование платежей INR/AED", "data_tag": "Открытые данные"},
+    {"id": "EX-02", "name": "CAC Shanghai 2027", "dates": "24–26 мар 2027", "city": "Шанхай, КНР (NECC)", "region": "Китай", "focus_groups": ["G1", "G2", "G3", "G4", "G5"], "priority": "Tier-1", "goal_ru": "Главная мировая выставка TC-синтезаторов: аудит 18 заводов КНР, сбор образцов под лабораторию Невинномысска к запуску в июле 2027", "data_tag": "Открытые данные"},
+    {"id": "EX-03", "name": "Chemspec Europe 2027", "dates": "24–25 мая 2027", "city": "Базель, Швейцария (Messe Basel)", "region": "Европа", "focus_groups": ["G2", "G3", "G5"], "priority": "Tier-2", "goal_ru": "Стыковка с европейскими контрактными площадками (Польша/Сербия) и специализированными поставщиками ПАВ/интермедиатов", "data_tag": "Открытые данные"},
+    {"id": "EX-04", "name": "Belagro 2027", "dates": "8–12 июн 2027", "city": "Минск, Беларусь", "region": "РФ / РБ", "focus_groups": ["G1", "G2", "G3", "G4"], "priority": "Tier-2", "goal_ru": "Координация поставок сырья для белорусской площадки и согласование межзаводского баланса РФ↔РБ", "data_tag": "Открытые данные"},
+    {"id": "EX-05", "name": "Запуск ООО «Землякофф ФитоФармация»", "dates": "Июль 2027 (контрольная точка)", "city": "Невинномысск, РФ", "region": "РФ / РБ", "focus_groups": ["G1", "G2", "G3", "G4", "G5"], "priority": "Tier-1", "goal_ru": "Выход на проектную мощность до 8 000 т/год жидких форм; завершение квалификации азиатских образцов", "data_tag": "Факт"},
+    {"id": "EX-06", "name": "AgroChemEx (ACE) 2027", "dates": "28–30 сен 2027", "city": "Шанхай, КНР (NECC)", "region": "Китай", "focus_groups": ["G1", "G2", "G3", "G4", "G5"], "priority": "Tier-1", "goal_ru": "Осенняя контрактация годовых объёмов 2028 года напрямую с членами CCPIA и производителями ICAMA TC", "data_tag": "Открытые данные"},
+    {"id": "EX-07", "name": "Агросалон 2027", "dates": "Окт 2027 (уточняется)", "city": "Москва, РФ (Крокус Экспо)", "region": "РФ / РБ", "focus_groups": ["G1", "G2", "G3"], "priority": "Tier-2", "goal_ru": "Отраслевой мониторинг спроса агрохолдингов РФ и логистических партнёров", "data_tag": "Открытые данные"},
+    {"id": "EX-08", "name": "Химия-2027 (Khimia)", "dates": "8–11 ноя 2027", "city": "Москва, РФ (Тимирязев Центр)", "region": "РФ / РБ", "focus_groups": ["G5"], "priority": "Tier-1", "goal_ru": "Тендер локальных поставщиков ко-формулянтов, растворителей и тары под 8 000 т/год в Невинномысске", "data_tag": "Открытые данные"},
+    {"id": "EX-09", "name": "ЮГАГРО 2027", "dates": "16–19 ноя 2027", "city": "Краснодар, РФ (Экспоград Юг)", "region": "РФ / РБ", "focus_groups": ["G1", "G2", "G3", "G4"], "priority": "Tier-1", "goal_ru": "Прямая встреча с российскими клиентами Юга РФ (рядом с Невинномысском), корректировка плана закупок 2028", "data_tag": "Открытые данные"},
+    {"id": "EX-10", "name": "CAC Shanghai 2028", "dates": "Мар 2028 (прогноз)", "city": "Шанхай, КНР (NECC)", "region": "Китай", "focus_groups": ["G1", "G2", "G3", "G4", "G5"], "priority": "Tier-1", "goal_ru": "Ежегодный пересмотр квот, аудит новых заводов-бэкапов и оптимизация COGS второго года работы завода", "data_tag": "Открытые данные"}
+  ]
+};
+
+const DASHBOARD_VERSION = '2.8.5';
+const DASHBOARD_DATE    = '12.12.2026';
+const DASHBOARD_LABEL   = 'v' + DASHBOARD_VERSION + ' · ' + DASHBOARD_DATE + ' · ZML-2026';
+
+(function(){
+  const m = document.getElementById('ver-meta-card'); if (m) m.textContent = DASHBOARD_LABEL;
+  const f = document.getElementById('ver-footer'); if (f) f.textContent = DASHBOARD_LABEL;
+})();
+
+// SHA-256 hashes ONLY (plaintext codes reside solely in local info.txt)
+const CODES_HASH = {
+    'b62555140955a19cf126188617748073546c85d1e1d0e1cde5b96f3537defc13': 'preview',
+  '00270593784986ce598083fdadcc5d5d7ca872ae889b8d1453ab0cb0ef34fb44': 'vip',
+  'f6d9c60a534c26b7afc5039aee1eaed516839941dd07b013c681a2a0867f522f': 'full'
+};
+
+const LEVEL_NUM = { guest: 0, preview: 1, vip: 2, full: 3 };
+const DOWNLOAD_RULES = {
+  markets:   { minLevel: 1 },
+  calendar:  { minLevel: 1 },
+  importers: { minLevel: 2 },
+  strategy:  { minLevel: 2 },
+  xlsx:      { minLevel: 2 },
+  csv:       { minLevel: 2 },
+  json:      { minLevel: 2 }
+};
+
+const FILE_URLS_PREVIEW = {
+    markets:  { ru: 'mkt-6fd9.pdf', en: 'mkt-6fd9.pdf' },
+  calendar: { ru: 'cal-6fd9.pdf', en: 'cal-6fd9.pdf' }
+};
+const FILE_URLS_VIP = {
+    importers: { ru: 'imp-6fd9.pdf', en: 'imp-6fd9.pdf' },
+  strategy:  { ru: 'str-6fd9.pdf', en: 'str-6fd9.pdf' },
+  xlsx:      { ru: 'data/zemlyakoff_procurement_matrix.xlsx', en: 'data/zemlyakoff_procurement_matrix.xlsx' },
+  csv:       { ru: 'data/zemlyakoff_skus.csv', en: 'data/zemlyakoff_skus.csv' },
+  json:      { ru: 'data/zemlyakoff_procurement_matrix.json', en: 'data/zemlyakoff_procurement_matrix.json' }
+};
+let FILE_URLS = {};
+
+let currentAccess = 'guest';
+let currentLang   = 'ru';
+let activeExRegion = 'ALL';
+let activeClusterId = null;
+
+async function hashCode(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function applyPromo() {
+  const input = document.getElementById('promoInput');
+  const code  = (input.value || '').trim().toUpperCase();
+  const badge = document.getElementById('accessBadge');
+  const meta  = document.getElementById('meta-access');
+  const btn   = document.getElementById('promoSubmitBtn');
+  if (!code) { showStatus('err', '⚠ Введите код доступа'); return; }
+  btn.textContent = '...'; btn.disabled = true;
+  const h = await hashCode(code);
+  const level = CODES_HASH[h];
+  btn.textContent = currentLang === 'ru' ? 'ПРИМЕНИТЬ' : 'UNLOCK'; btn.disabled = false;
+  if (!level) {
+    showStatus('err', currentLang === 'ru' ? '✗ Неверный код доступа' : '✗ Invalid code');
+    return;
+  }
+  currentAccess = level;
+  input.value = '';
+  const labels = { preview: 'Режим: PREVIEW', vip: 'Режим: VIP', full: 'Режим: ADMIN' };
+  const msgs = {
+    preview: '✓ PREVIEW: открыта полная матрица 44 SKU + PDF Рынки и Выставки',
+    vip:     '★ VIP: открыты все 30 заводов, Vendor Dossier, 4 PDF и Excel/CSV/JSON',
+    full:    '★ ADMIN: полный доступ ко всем разделам и выгрузкам'
+  };
+  showStatus(level === 'preview' ? 'ok' : 'vip', msgs[level]);
+  badge.textContent = labels[level];
+  badge.className = 'access-badge ' + (level === 'preview' ? 'preview' : 'full');
+  if (meta) meta.textContent = labels[level];
+  applyAccess();
+}
+
+function showStatus(type, msg) {
+  const s = document.getElementById('promoStatus');
+  s.className = 'promo-status show ' + type;
+  s.textContent = msg;
+  if (type === 'err') setTimeout(() => { s.className = 'promo-status'; }, 3000);
+}
+
+function applyAccess() {
+  const lvl = LEVEL_NUM[currentAccess] || 0;
+  FILE_URLS = lvl >= 2 ? { ...FILE_URLS_PREVIEW, ...FILE_URLS_VIP } : (lvl >= 1 ? { ...FILE_URLS_PREVIEW } : {});
+  const gM = document.getElementById('gate-markets');
+  const gI = document.getElementById('gate-importers');
+  const gC = document.getElementById('gate-calendar');
+  const gS = document.getElementById('gate-strategy');
+  if (lvl >= 1) {
+    if (gM) { gM.className = 'access-gate open'; gM.textContent = '✓ все 44 SKU открыты'; }
+    if (gC) { gC.className = 'access-gate open'; gC.textContent = '✓ календарь открыт'; }
+    document.getElementById('lock-markets')?.classList.remove('visible');
+    document.getElementById('lock-calendar')?.classList.remove('visible');
+  }
+  if (lvl >= 2) {
+    [gI, gS].forEach(g => { if (g) { g.className = 'access-gate open'; g.textContent = '✓ открыто (VIP)'; } });
+    document.getElementById('lock-importers')?.classList.remove('visible');
+    document.getElementById('lock-strategy')?.classList.remove('visible');
+  }
+  renderSkuTable();
+  renderMfrTable();
+  renderExhibitions();
+  updateDownloads();
+}
+
+function updateDownloads() {
+  const lvl = LEVEL_NUM[currentAccess] || 0;
+  ['markets', 'calendar', 'xlsx', 'csv', 'json'].forEach(sec => {
+    const btn = document.getElementById('dl-btn-' + sec);
+    const lock = document.getElementById('dl-lock-' + sec);
+    const ok = lvl >= (DOWNLOAD_RULES[sec]?.minLevel || 99);
+    if (btn) {
+      btn.style.opacity = ok ? '1' : '0.4';
+      btn.style.pointerEvents = ok ? 'auto' : 'none';
+    }
+    if (lock) lock.style.display = ok ? 'none' : 'block';
+  });
+  if (lvl >= 2) {
+    ['importers', 'strategy'].forEach(sec => {
+      const el = document.getElementById('action-' + sec + '-bar');
+      if (el) {
+        el.className = 'dl-btn';
+        el.textContent = currentLang === 'ru' ? '⬇ Скачать PDF' : '⬇ Download PDF';
+        el.setAttribute('onclick', `return triggerDownload(event,'${sec}')`);
+      }
+    });
+  }
+}
+
+function triggerDownload(e, section) {
+  if (e && e.preventDefault) e.preventDefault();
+  const lvl = LEVEL_NUM[currentAccess] || 0;
+  if (lvl < (DOWNLOAD_RULES[section]?.minLevel || 99)) {
+    showToast('🔑 Недостаточный уровень доступа. Введите код выше.', 'warn');
+    return false;
+  }
+  const rawUrl = FILE_URLS[section]?.[currentLang] || FILE_URLS[section]?.ru || FILE_URLS[section];
+  if (!rawUrl || rawUrl.indexOf('UNSET') !== -1) {
+    showToast('⚠ Файл ещё не собран: ' + section, 'warn');
+    return false;
+  }
+  const absUrl = new URL(rawUrl, window.location.href).href;
+  window.open(absUrl, '_blank');
+  showToast('⬇ Открывается: ' + rawUrl, 'ok');
+  return false;
+}
+
+function showToast(msg, type) {
+  document.querySelectorAll('.toast-msg').forEach(t => t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast-msg';
+  t.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9999;padding:12px 18px;border-radius:8px;font-family:var(--font-mono);font-size:12px;background:var(--ink2);border:1px solid ' + (type==='ok'?'var(--green)':'var(--amber)') + ';color:var(--bright);box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer;';
+  t.textContent = msg; t.onclick = () => t.remove();
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 4500);
+}
+
+// LOGISTICS MAP (GOOGLE MAPS PLATFORM — MAPS JS API) & CLUSTERS
+let gMap = null;
+let GMapLibs = null;
+let gInfoWindow = null;
+let gPolylines = [];
+let gMarkers = [];
+let gBootstrapStarted = false;
+let activeRouteMode = 'ALL';
+let activeDestId = 'ALL';
+let activeRouteId = null;
+
+const GMAPS_KEY_STORAGE = 'zml_gmaps_api_key';
+
+const ROUTE_STYLES = {
+  sea_auto:    { color: '#1e5f74', weight: 3.4, dashed: false, dashType: 'solid',   label: 'Море + авто' },
+  sea_rail:    { color: '#2e7d5b', weight: 3.4, dashed: true,  dashType: 'dashed',  label: 'Море + Ж/Д' },
+  direct_rail: { color: '#8b6914', weight: 3.6, dashed: true,  dashType: 'dashdot', label: 'Прямое Ж/Д' },
+  truck:       { color: '#c25910', weight: 3.2, dashed: true,  dashType: 'dotted',  label: 'Автофуры (ADR)' }
+};
+
+function getFilteredRoutes() {
+  if (!MATRIX_DATA || !MATRIX_DATA.routes) return [];
+  return MATRIX_DATA.routes.filter(r => {
+    if (activeRouteMode !== 'ALL' && r.mode !== activeRouteMode) return false;
+    if (activeDestId !== 'ALL' && r.dest !== activeDestId) return false;
+    if (activeClusterId && !r.clusters.includes(activeClusterId)) return false;
+    return true;
+  });
+}
+
+function getStoredMapsKey() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const urlKey = (params.get('gmaps_key') || '').trim();
+    if (urlKey) {
+      localStorage.setItem(GMAPS_KEY_STORAGE, urlKey);
+      params.delete('gmaps_key');
+      const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+      window.history.replaceState({}, '', cleanUrl);
+      return urlKey;
+    }
+  } catch (e) {}
+  if (typeof window.GOOGLE_MAPS_API_KEY === 'string' && window.GOOGLE_MAPS_API_KEY.trim()) {
+    return window.GOOGLE_MAPS_API_KEY.trim();
+  }
+  try {
+    return (localStorage.getItem(GMAPS_KEY_STORAGE) || '').trim();
+  } catch (e) {
+    return '';
+  }
+}
+
+function renderKeyGate(reasonMsg) {
+  const mapEl = document.getElementById('logistics-map');
+  if (!mapEl) return;
+  const saved = getStoredMapsKey();
+  const warnHtml = reasonMsg
+    ? `<div style="background:var(--red-dim);color:var(--red);border:1px solid rgba(139,32,32,.3);border-radius:6px;padding:7px 10px;font-size:11.5px;margin-bottom:8px;text-align:left">${reasonMsg}</div>`
+    : '';
+  mapEl.innerHTML = `
+    <div class="gmap-key-gate">
+      <div class="gmap-key-card">
+        <div class="card-sub" style="margin-bottom:4px">GOOGLE MAPS PLATFORM · MAPS JAVASCRIPT API</div>
+        <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--bright);margin-bottom:6px">Подключите ключ Google Maps для отображения карты</div>
+        ${warnHtml}
+        <p style="font-size:12px;color:var(--dim);line-height:1.55">
+          Ключ не зашивается в публичный HTML-файл из соображений безопасности. Для быстрого старта получите бесплатный <strong>Maps Demo Key</strong> (без биллинга) и вставьте его ниже — он сохранится локально в вашем браузере.
+        </p>
+        <div class="gmap-key-row">
+          <input class="gmap-key-input" id="gmap-key-input" type="password" value="${saved.replace(/"/g, '&quot;')}" placeholder="Вставьте Google Maps API Key...">
+          <button class="promo-btn" onclick="saveMapsKeyFromUI()">Подключить карту</button>
+          <a class="map-mode-btn" href="https://mapsplatform.google.com/maps-demo-key?utm_campaign=gmp_git_agentskills_v1" target="_blank" style="display:inline-flex;align-items:center">Получить Demo Key ↗</a>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:8px;text-align:left">
+          Также поддерживается локальный файл <code>maps_key.local.js</code> (<code>window.GOOGLE_MAPS_API_KEY = "..."</code>) или параметр <code>?gmaps_key=...</code>. Таблица маршрутов и расстояний ниже доступна всегда.
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function saveMapsKeyFromUI() {
+  const inp = document.getElementById('gmap-key-input');
+  const key = (inp ? inp.value : '').trim();
+  if (!key) { showToast('⚠ Введите Google Maps API Key', 'warn'); return; }
+  try { localStorage.setItem(GMAPS_KEY_STORAGE, key); } catch (e) {}
+  if (gBootstrapStarted) {
+    // Google Maps JS loader binds the API key on first bootstrap; reload cleanly with new key
+    window.location.reload();
+    return;
+  }
+  initLogisticsMap();
+}
+
+function promptMapsKey() {
+  if (!gMap && !gBootstrapStarted) {
+    renderKeyGate('');
+    return;
+  }
+  const cur = getStoredMapsKey();
+  const next = window.prompt('Введите Google Maps API Key (оставьте пустым для сброса):', cur);
+  if (next === null) return;
+  try {
+    if (next.trim()) localStorage.setItem(GMAPS_KEY_STORAGE, next.trim());
+    else localStorage.removeItem(GMAPS_KEY_STORAGE);
+  } catch (e) {}
+  window.location.reload();
+}
+
+window.gm_authFailure = function() {
+  gMap = null;
+  renderKeyGate('✗ Google Maps отклонила API-ключ (проверьте активацию <strong>Maps JavaScript API</strong> и ограничения HTTP Referrer в Google Cloud Console).');
+};
+
+function loadGoogleMapsBootstrap(apiKey) {
+  if (gBootstrapStarted) return;
+  gBootstrapStarted = true;
+  // Source: Google Maps Platform Code Assist
+  (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+    key: apiKey,
+    v: "weekly",
+    language: "ru",
+    region: "RU"
+  });
+}
+
+async function initLogisticsMap() {
+  const mapEl = document.getElementById('logistics-map');
+  if (!mapEl) return;
+  const apiKey = getStoredMapsKey();
+  const keyBtn = document.getElementById('gmap-key-btn');
+  if (!apiKey) {
+    if (keyBtn) keyBtn.textContent = '🔑 Подключить API Key';
+    renderKeyGate('');
+    return;
+  }
+  if (keyBtn) keyBtn.textContent = '🔑 Ключ задан';
+
+  try {
+    loadGoogleMapsBootstrap(apiKey);
+    const [mapsLib, markerLib, coreLib] = await Promise.all([
+      google.maps.importLibrary('maps'),
+      google.maps.importLibrary('marker'),
+      google.maps.importLibrary('core')
+    ]);
+    GMapLibs = {
+      Map: mapsLib.Map,
+      Polyline: mapsLib.Polyline,
+      InfoWindow: mapsLib.InfoWindow,
+      AdvancedMarkerElement: markerLib.AdvancedMarkerElement,
+      LatLngBounds: coreLib.LatLngBounds
+    };
+    gMap = new GMapLibs.Map(mapEl, {
+      center: { lat: 37, lng: 74 },
+      zoom: 3,
+      minZoom: 2,
+      maxZoom: 12,
+      mapId: 'DEMO_MAP_ID',
+      internalUsageAttributionIds: ['gmp_git_agentskills_v1'],
+      gestureHandling: 'cooperative',
+      mapTypeControl: true,
+      fullscreenControl: true,
+      scaleControl: true,
+      streetViewControl: false
+    });
+    gInfoWindow = new GMapLibs.InfoWindow({ maxWidth: 320 });
+    renderLogisticsMap();
+  } catch (err) {
+    renderKeyGate('⚠ Не удалось загрузить Google Maps JavaScript API: ' + (err?.message || 'проверьте подключение к сети и API Key.'));
+  }
+}
+
+function buildPolylineIcons(st) {
+  if (!st.dashed) {
+    return [{
+      icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 2.8, strokeColor: st.color, fillColor: st.color, fillOpacity: 1 },
+      offset: '50%',
+      repeat: '160px'
+    }];
+  }
+  if (st.dashType === 'dotted') {
+    return [{
+      icon: { path: 'M 0,-0.4 0,0.4', strokeOpacity: 1, strokeWeight: 3, strokeColor: st.color },
+      offset: '0',
+      repeat: '11px'
+    }];
+  }
+  if (st.dashType === 'dashdot') {
+    return [{
+      icon: { path: 'M 0,-2.5 0,2.5 M 0,5 0,5.6', strokeOpacity: 1, strokeWeight: 3.2, strokeColor: st.color },
+      offset: '0',
+      repeat: '20px'
+    }];
+  }
+  return [{
+    icon: { path: 'M 0,-1.5 0,1.5', strokeOpacity: 1, strokeWeight: 3.2, strokeColor: st.color },
+    offset: '0',
+    repeat: '16px'
+  }];
+}
+
+function openMapInfoWindow(html, position, anchor) {
+  if (!gInfoWindow || !gMap) return;
+  gInfoWindow.setContent(html);
+  if (anchor) {
+    gInfoWindow.open({ map: gMap, anchor, shouldFocus: false });
+  } else {
+    gInfoWindow.setPosition(position);
+    gInfoWindow.open({ map: gMap, shouldFocus: false });
+  }
+}
+
+function renderLogisticsMap() {
+  const routes = getFilteredRoutes();
+  const tbody = document.getElementById('route-table-body');
+  if (tbody) {
+    if (!routes.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--dim)">Нет маршрутов по выбранной комбинации фильтров (сбросьте фильтр кластера или площадки).</td></tr>';
+    } else {
+      tbody.innerHTML = routes.map(r => {
+        const st = ROUTE_STYLES[r.mode] || ROUTE_STYLES.sea_auto;
+        const isAct = (r.id === activeRouteId) ? 'act' : '';
+        return `<tr class="${isAct}" onclick="focusRoute('${r.id}')">
+          <td><span class="tag" style="border-color:${st.color};color:${st.color};font-weight:600">${r.mode_label}</span></td>
+          <td><strong>${r.name}</strong></td>
+          <td class="mono" style="white-space:nowrap;font-weight:600;color:var(--bright)">${r.dist_km.toLocaleString('ru-RU')} км</td>
+          <td style="font-size:11px;color:var(--dim)">${r.legs}</td>
+          <td style="font-size:11px"><strong class="mono">${r.days}</strong><br><span style="color:var(--dim)">${r.dg}</span></td>
+        </tr>`;
+      }).join('');
+    }
+  }
+
+  if (!gMap || !GMapLibs) return;
+
+  // Clear previous overlays
+  gPolylines.forEach(p => p.setMap(null));
+  gPolylines = [];
+  gMarkers.forEach(m => { m.map = null; });
+  gMarkers = [];
+
+  // Render multimodal Polylines
+  routes.forEach(r => {
+    const st = ROUTE_STYLES[r.mode] || ROUTE_STYLES.sea_auto;
+    const isFocused = (r.id === activeRouteId);
+    const path = r.waypoints.map(pt => ({ lat: pt[0], lng: pt[1] }));
+    const poly = new GMapLibs.Polyline({
+      path,
+      geodesic: true,
+      strokeColor: st.color,
+      strokeOpacity: st.dashed ? 0 : (activeRouteId && !isFocused ? 0.35 : 0.9),
+      strokeWeight: isFocused ? 5 : st.weight,
+      icons: buildPolylineIcons(st),
+      map: gMap
+    });
+    poly.addListener('click', (ev) => {
+      activeRouteId = r.id;
+      renderLogisticsMap();
+      const midPt = path[Math.floor(path.length / 2)];
+      const pos = ev?.latLng || midPt;
+      openMapInfoWindow(`
+        <div style="font-family:Manrope,sans-serif;font-size:12px;line-height:1.45">
+          <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:${st.color};font-weight:700;text-transform:uppercase">${r.mode_label}</div>
+          <strong>${r.name}</strong><br>
+          <div style="margin-top:4px">Расстояние: <strong>${r.dist_km.toLocaleString('ru-RU')} км</strong><br>Плечи: ${r.legs}<br>Срок: <strong>${r.days}</strong><br>DG/ADR: ${r.dg}</div>
+        </div>
+      `, pos, null);
+    });
+    gPolylines.push(poly);
+  });
+
+  // Render 7 source clusters via AdvancedMarkerElement
+  MATRIX_DATA.clusters.forEach(c => {
+    const isSel = (c.id === activeClusterId);
+    const size = isSel ? 28 : Math.max(18, Math.round(c.sku_share_pct / 2.2) + 14);
+    const el = document.createElement('div');
+    el.className = 'gmap-pin-cluster';
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.background = c.country === 'CN' ? '#8b6914' : '#4a6741';
+    if (isSel) el.style.outline = '3px solid #1a1208';
+    el.textContent = c.sku_share_pct + '%';
+    el.title = `${c.name_ru} · ${c.sku_share_pct}% SKU`;
+
+    const marker = new GMapLibs.AdvancedMarkerElement({
+      map: gMap,
+      position: { lat: c.lat, lng: c.lon },
+      title: c.name_ru
+    });
+    marker.append(el);
+    marker.addListener('click', () => {
+      selectCluster(c.id);
+      openMapInfoWindow(`
+        <div style="font-family:Manrope,sans-serif;font-size:12px">
+          <strong>${c.name_ru}</strong><br>
+          Доля каталога: <strong>${c.sku_share_pct}% SKU</strong><br>
+          Порт/хаб: <strong>${c.port}</strong><br>
+          <span style="color:#5c4e38">${c.corridor_rf}</span>
+        </div>
+      `, null, marker);
+    });
+    gMarkers.push(marker);
+  });
+
+  // Render 10 transit hubs via AdvancedMarkerElement
+  (MATRIX_DATA.transit_hubs || []).forEach(h => {
+    const el = document.createElement('div');
+    el.className = 'gmap-pin-hub';
+    el.title = `${h.name} (${h.type})`;
+    const marker = new GMapLibs.AdvancedMarkerElement({
+      map: gMap,
+      position: { lat: h.lat, lng: h.lon },
+      title: h.name
+    });
+    marker.append(el);
+    marker.addListener('click', () => {
+      openMapInfoWindow(`<strong>${h.name}</strong><br><span style="color:#5c4e38;font-size:11.5px">${h.type}</span>`, null, marker);
+    });
+    gMarkers.push(marker);
+  });
+
+  // Render 4 Zemlyakoff destination plants via AdvancedMarkerElement
+  (MATRIX_DATA.destinations || []).forEach(d => {
+    const isHighlight = (activeDestId === 'ALL' || activeDestId === d.id);
+    const el = document.createElement('div');
+    el.className = 'gmap-pin-dest' + (d.id === 'DEST-RF' ? ' main' : '');
+    el.style.opacity = isHighlight ? '1' : '0.45';
+    el.textContent = d.name_ru;
+    const marker = new GMapLibs.AdvancedMarkerElement({
+      map: gMap,
+      position: { lat: d.lat, lng: d.lon },
+      title: d.name_ru
+    });
+    marker.append(el);
+    marker.addListener('click', () => {
+      openMapInfoWindow(`<strong>${d.name_ru}</strong><br><span style="font-size:11.5px">${d.role}</span>`, null, marker);
+    });
+    gMarkers.push(marker);
+  });
+}
+
+function setRouteMode(mode, btn) {
+  activeRouteMode = mode;
+  activeRouteId = null;
+  document.querySelectorAll('.map-controls .map-mode-btn').forEach(b => {
+    if (b.getAttribute('onclick')?.includes('setRouteMode')) b.classList.remove('act');
+  });
+  if (btn) btn.classList.add('act');
+  renderLogisticsMap();
+}
+
+function setDestPlant(destId) {
+  activeDestId = destId;
+  activeRouteId = null;
+  renderLogisticsMap();
+}
+
+function focusRoute(routeId) {
+  activeRouteId = (activeRouteId === routeId) ? null : routeId;
+  renderLogisticsMap();
+  if (activeRouteId && gMap && GMapLibs) {
+    const r = MATRIX_DATA.routes.find(x => x.id === activeRouteId);
+    if (r && r.waypoints.length) {
+      const bounds = new GMapLibs.LatLngBounds();
+      r.waypoints.forEach(pt => bounds.extend({ lat: pt[0], lng: pt[1] }));
+      gMap.fitBounds(bounds, 48);
+      const mid = r.waypoints[Math.floor(r.waypoints.length / 2)];
+      const st = ROUTE_STYLES[r.mode] || ROUTE_STYLES.sea_auto;
+      openMapInfoWindow(`
+        <div style="font-family:Manrope,sans-serif;font-size:12px">
+          <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:${st.color};font-weight:700">${r.mode_label}</div>
+          <strong>${r.name}</strong><br>
+          Расстояние: <strong>${r.dist_km.toLocaleString('ru-RU')} км</strong><br>
+          Плечи: ${r.legs} · <strong>${r.days}</strong>
+        </div>
+      `, { lat: mid[0], lng: mid[1] }, null);
+    }
+  }
+}
+
+function resetMapView() {
+  activeClusterId = null;
+  activeRouteMode = 'ALL';
+  activeDestId = 'ALL';
+  activeRouteId = null;
+  const sel = document.getElementById('map-dest-select');
+  if (sel) sel.value = 'ALL';
+  document.querySelectorAll('.map-controls .map-mode-btn').forEach(b => {
+    if (b.getAttribute('onclick')?.includes("'ALL'")) b.classList.add('act');
+    else if (b.getAttribute('onclick')?.includes('setRouteMode')) b.classList.remove('act');
+  });
+  if (gInfoWindow) gInfoWindow.close();
+  renderClusters();
+  if (gMap) {
+    gMap.setCenter({ lat: 37, lng: 74 });
+    gMap.setZoom(3);
+  }
+}
+
+function renderClusters() {
+  if (!MATRIX_DATA) return;
+  const list = document.getElementById('cluster-flow-list');
+  list.innerHTML = MATRIX_DATA.clusters.map(c => `
+    <div class="flow-item ${c.id===activeClusterId?'act':''}" onclick="selectCluster('${c.id}')">
+      <div class="flow-top">
+        <span><span class="cc-flag" data-country="${c.country}"></span>${c.name_ru}</span>
+        <span class="mono" style="color:var(--blue)">${c.sku_share_pct}% SKU</span>
+      </div>
+      <div class="ft"><div class="ff ${c.country==='IN'?'in':''}" style="width:${Math.min(100, c.sku_share_pct*2.6)}%"></div></div>
+      <div style="font-size:11px;color:var(--dim)">Порт/хаб: <strong>${c.port}</strong> · ${c.corridor_rf}</div>
+    </div>
+  `).join('');
+  const cur = activeClusterId ? MATRIX_DATA.clusters.find(x => x.id === activeClusterId) : null;
+  const box = document.getElementById('cluster-detail-box');
+  if (cur) {
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <strong>${cur.name_ru} (${cur.port})</strong>
+        <button class="map-mode-btn" onclick="resetMapView()">✕ Сбросить фильтр кластера</button>
+      </div>
+      <span style="color:var(--dim)">На РФ:</span> ${cur.corridor_rf}<br>
+      <span style="color:var(--dim)">На ЕС/РБ:</span> ${cur.corridor_eu}<br>
+      <span style="color:var(--amber)">Риск:</span> ${cur.risk_note}
+    `;
+  } else {
+    box.innerHTML = `<strong>Обзор всех 7 кластеров снабжения (Китай 86% SKU · Индия 14% SKU)</strong> — кликните на узел на карте или карточку справа, чтобы отфильтровать маршруты и километраж.`;
+  }
+  renderLogisticsMap();
+}
+
+function selectCluster(id) {
+  activeClusterId = (activeClusterId === id) ? null : id;
+  activeRouteId = null;
+  renderClusters();
+  if (activeClusterId && gMap) {
+    const c = MATRIX_DATA.clusters.find(x => x.id === activeClusterId);
+    if (c) gMap.panTo({ lat: c.lat, lng: c.lon });
+  }
+}
+
+function renderSkuTable() {
+  if (!MATRIX_DATA) return;
+  const q = (document.getElementById('sku-search').value || '').toLowerCase();
+  const g = document.getElementById('sku-group').value;
+  const dg = document.getElementById('sku-dg').value;
+  const levOnly = document.getElementById('sku-lev').checked;
+  const lvl = LEVEL_NUM[currentAccess] || 0;
+  const filtered = MATRIX_DATA.skus.filter(s => {
+    if (g !== 'ALL' && s.group !== g) return false;
+    if (dg !== 'ALL' && s.dg_status !== dg) return false;
+    if (levOnly && !s.negotiation_leverage) return false;
+    if (q) {
+      const hay = (s.id + ' ' + s.name_ru + ' ' + s.name_en + ' ' + s.cas + ' ' + s.zemlyakoff_products + ' ' + s.clusters).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  document.getElementById('sku-count').textContent = `${filtered.length} / ${MATRIX_DATA.skus.length} SKU`;
+  document.getElementById('sku-tbody').innerHTML = filtered.map((s, idx) => {
+    const locked = (lvl === 0 && idx >= 6);
+    const dgBadge = s.dg_status === 'DG' ? `<span class="tag tag-dg">DG · ${s.imo_class}</span>` : `<span class="tag tag-ok">Non-DG</span>`;
+    const levBadge = s.negotiation_leverage ? `<span class="tag tag-lev">⚖ Тендер CN↔IN</span>` : '';
+    return `<tr class="${locked ? 'locked-row' : ''}" onclick="${locked ? '' : `openSkuModal('${s.id}')`}">
+      <td><strong class="mono">${s.id}</strong><br><span class="tag">${s.group}</span></td>
+      <td><strong>${s.name_ru}</strong><br><span class="mono" style="font-size:10.5px;color:var(--dim)">CAS ${s.cas} · ${s.purity_spec}</span><br>${levBadge}</td>
+      <td>${dgBadge}<br><span class="mono" style="font-size:10.5px;color:var(--dim)">${s.un_number} · PG ${s.packing_group}</span></td>
+      <td>${s.zemlyakoff_products}</td>
+      <td><strong>${s.primary_country}</strong><br><span style="font-size:11px;color:var(--dim)">Бэкап: ${s.backup_country}</span><br><span style="font-size:11px;color:var(--blue)">${s.ports}</span></td>
+      <td><span style="font-size:11.5px">${s.incoterms} · LT ${s.lead_time_days}</span><br><span style="font-size:11px;color:var(--red)">${s.main_risk}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderLeverage() {
+  if (!MATRIX_DATA) return;
+  const lev = MATRIX_DATA.skus.filter(s => s.negotiation_leverage);
+  document.getElementById('leverage-grid').innerHTML = lev.map(s => `
+    <div class="lev-card" onclick="openSkuModal('${s.id}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span class="mono" style="font-size:10px;color:var(--blue);font-weight:600">${s.id} · ${s.group}</span>
+        <span class="tag tag-lev">CN ↔ IN</span>
+      </div>
+      <div style="font-weight:700;font-size:13.5px;color:var(--bright)">${s.name_ru}</div>
+      <div style="font-size:11px;color:var(--dim);margin-top:2px">CAS ${s.cas} · ${s.zemlyakoff_products}</div>
+    </div>
+  `).join('');
+}
+
+function renderMfrTable() {
+  if (!MATRIX_DATA) return;
+  const q = (document.getElementById('mfr-search').value || '').toLowerCase();
+  const c = document.getElementById('mfr-country').value;
+  const g = document.getElementById('mfr-group').value;
+  const t = document.getElementById('mfr-tier').value;
+  const lvl = LEVEL_NUM[currentAccess] || 0;
+  const filtered = MATRIX_DATA.manufacturers.filter(m => {
+    if (c !== 'ALL' && m.country !== c) return false;
+    if (g !== 'ALL' && !m.groups.includes(g)) return false;
+    if (t !== 'ALL' && m.tier !== t) return false;
+    if (q) {
+      const hay = (m.name + ' ' + m.cluster + ' ' + m.key_ais + ' ' + m.port).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => b.k_score - a.k_score);
+
+  document.getElementById('mfr-count').textContent = `${filtered.length} / ${MATRIX_DATA.manufacturers.length} заводов`;
+  document.getElementById('mfr-tbody').innerHTML = filtered.map((m, idx) => {
+    const locked = (lvl < 2 && idx >= 3);
+    return `<tr class="${locked ? 'locked-row' : ''}" onclick="${locked ? '' : `openMfrModal('${m.id}')`}">
+      <td><span class="cc-flag" data-country="${m.country}"></span><strong>${m.name}</strong><br><span class="tag">${m.tier}</span> <span style="font-size:11px;color:var(--dim)">${m.status}</span></td>
+      <td>${m.cluster}<br><span style="font-size:11px;color:var(--blue)">${m.port}</span></td>
+      <td><strong>${m.groups.join(', ')}</strong><br><span style="font-size:11.5px;color:var(--dim)">${m.key_ais}</span></td>
+      <td><span style="font-size:11.5px">${m.regulatory_status}</span><br><span class="tag">${m.dg_capability}</span></td>
+      <td><strong style="font-family:var(--font-display);font-size:19px;color:var(--blue)">${m.k_score}</strong></td>
+      <td style="font-size:11.5px">${m.incoterms}<br>${m.currency} · ${m.lead_time}</td>
+    </tr>`;
+  }).join('');
+}
+
+function filterExhibitions(region, btn) {
+  activeExRegion = region;
+  btn.closest('.tab-strip').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  renderExhibitions();
+}
+
+function renderExhibitions() {
+  if (!MATRIX_DATA) return;
+  const lvl = LEVEL_NUM[currentAccess] || 0;
+  const items = MATRIX_DATA.exhibitions.filter(e => activeExRegion === 'ALL' || e.region === activeExRegion);
+  document.getElementById('ex-tbody').innerHTML = items.map((e, idx) => {
+    const locked = (lvl === 0 && idx >= 3);
+    return `<tr class="${locked ? 'locked-row' : ''}">
+      <td class="mono" style="white-space:nowrap;font-weight:600">${e.dates}</td>
+      <td><strong>${e.name}</strong><br><span class="tag ${e.priority==='Tier-1'?'tag-lev':''}">${e.priority}</span> <span class="tag">${e.data_tag}</span></td>
+      <td>${e.city}<br><span style="font-size:11px;color:var(--dim)">${e.region}</span></td>
+      <td class="mono">${e.focus_groups.join(', ')}</td>
+      <td style="font-size:12px">${e.goal_ru}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderScenarios() {
+  if (!MATRIX_DATA) return;
+  const tabs = document.getElementById('scen-tabs');
+  tabs.innerHTML = MATRIX_DATA.scenarios_2026_2027.map((s, idx) =>
+    `<button class="tab-btn ${idx===0?'act':''}" onclick="selectScenario('${s.id}', this)">${s.name_ru}</button>`
+  ).join('');
+  selectScenario(MATRIX_DATA.scenarios_2026_2027[0].id, tabs.querySelector('.tab-btn'));
+}
+
+function selectScenario(id, btn) {
+  if (btn) {
+    btn.closest('.tab-strip').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('act'));
+    btn.classList.add('act');
+  }
+  const s = MATRIX_DATA.scenarios_2026_2027.find(x => x.id === id);
+  if (!s) return;
+  const maxC = 130;
+  const groupNames = { G1: 'G1 · Неселективные', G2: 'G2 · Селективные', G3: 'G3 · Фунгициды', G4: 'G4 · Протравители/Инс.', G5: 'G5 · ПАВ и сольвенты' };
+  const bars = Object.keys(s.by_group).map(k => {
+    const v = s.by_group[k];
+    return `<div class="scen-bar-row">
+      <div class="mono" style="font-size:11px">${groupNames[k]}</div>
+      <div class="scen-track"><div class="scen-fill" style="width:${Math.round((v/maxC)*100)}%"></div></div>
+      <div class="mono" style="font-size:11px;text-align:right"><strong>${v} конт.</strong></div>
+    </div>`;
+  }).join('');
+  document.getElementById('scen-panel').innerHTML = `
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px">
+      <span class="tag tag-lev">Всего: ${s.total_containers} конт./год</span>
+      <span class="tag tag-ok">Невинномысск: ${s.nevinnomyssk_tonnage} т/год</span>
+      <span class="tag">Китай ${s.cn_share_pct}% · Индия ${s.in_share_pct}% · Локально ${s.local_share_pct}%</span>
+    </div>
+    <p style="font-size:13px;color:var(--ghost)">${s.summary_ru}</p>
+    <div class="scen-bars">${bars}</div>
+  `;
+}
+
+// MODALS
+function openSkuModal(id) {
+  const s = MATRIX_DATA.skus.find(x => x.id === id); if (!s) return;
+  const mNames = s.manufacturer_ids.map(mid => {
+    const m = MATRIX_DATA.manufacturers.find(x => x.id === mid);
+    return m ? `<a href="javascript:void(0)" onclick="openMfrModal('${m.id}')">${m.name} (${m.country}, K-Score ${m.k_score})</a>` : mid;
+  }).join('<br>');
+  document.getElementById('modal-body').innerHTML = `
+    <div class="card-sub">${s.id} · ${s.group} · [${s.data_tag}]</div>
+    <h2 style="font-family:var(--font-display);font-size:26px;color:var(--bright);margin-bottom:4px">${s.name_ru}</h2>
+    <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--dim);margin-bottom:12px">${s.name_en} · CAS ${s.cas}</div>
+    <div class="modal-grid">
+      <div class="modal-box"><div class="modal-box-lbl">Блок A · Химия и опасность</div>Спецификация: <strong>${s.purity_spec}</strong><br>Форма: ${s.supply_form}<br>Груз: <strong>${s.dg_status}</strong> (${s.imo_class}, ${s.un_number}, PG ${s.packing_group})<br>Препараты: <strong>${s.zemlyakoff_products}</strong></div>
+      <div class="modal-box"><div class="modal-box-lbl">Блок B · Кластеры и заводы</div>Основная страна: <strong>${s.primary_country}</strong><br>Бэкап: ${s.backup_country}<br>Кластеры: ${s.clusters}<br>Порты: <strong>${s.ports}</strong></div>
+      <div class="modal-box"><div class="modal-box-lbl">Блок C · Коммерция</div>Базис: <strong>${s.incoterms}</strong><br>MOQ: ${s.moq} (${s.container_type})<br>Lead Time: <strong>${s.lead_time_days}</strong> · Валюта: ${s.currency_contour}<br>Драйвер цены: ${s.price_volatility_note}</div>
+      <div class="modal-box"><div class="modal-box-lbl">Блок D & E · Логистика и риски</div>Площадки: <strong>${s.target_plants}</strong><br>2027: ${s.scenario_2027}<br>Зависимость: <strong>${s.dependency_level}</strong><br>Главный риск: <span style="color:var(--red)">${s.main_risk}</span></div>
+    </div>
+    <div class="modal-box" style="margin-top:10px"><div class="modal-box-lbl">Целевые прямые заводы (кликните для Vendor Dossier)</div>${mNames}</div>
+  `;
+  document.getElementById('detail-modal').classList.add('open');
+}
+
+function openMfrModal(id) {
+  const m = MATRIX_DATA.manufacturers.find(x => x.id === id); if (!m) return;
+  const lvl = LEVEL_NUM[currentAccess] || 0;
+  if (lvl < 2) { showToast('🔑 Vendor Dossier открывается по коду VIP или ADMIN', 'warn'); return; }
+  const bNames = m.backup_pair_ids.map(bid => {
+    const b = MATRIX_DATA.manufacturers.find(x => x.id === bid);
+    return b ? `${b.name} (${b.country})` : bid;
+  }).join(', ');
+  document.getElementById('modal-body').innerHTML = `
+    <div class="card-sub">VENDOR DOSSIER · ${m.id} · K-SCORE ${m.k_score}/10 · ${m.tier}</div>
+    <h2 style="font-family:var(--font-display);font-size:25px;color:var(--bright);margin-bottom:4px">${m.name}</h2>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--blue);margin-bottom:12px">${m.cluster} · Порт: ${m.port} · ${m.status}</div>
+    <div class="modal-grid">
+      <div class="modal-box"><div class="modal-box-lbl">Профиль и линейка</div>Группы ТЗ: <strong>${m.groups.join(', ')}</strong><br>Ключевые д.в.: <strong>${m.key_ais}</strong></div>
+      <div class="modal-box"><div class="modal-box-lbl">Регуляторика и DG</div>${m.regulatory_status}<br>Допуск грузов: <strong>${m.dg_capability}</strong></div>
+      <div class="modal-box"><div class="modal-box-lbl">Коммерческие параметры</div>Базис: ${m.incoterms}<br>Валюта: ${m.currency} · LT: ${m.lead_time}</div>
+      <div class="modal-box"><div class="modal-box-lbl">Бэкап-пары CN ↔ IN</div>${bNames || '—'}<br>Сайт: <a href="${m.website}" target="_blank">${m.website}</a></div>
+    </div>
+    <div class="modal-box" style="margin-top:10px">
+      <div style="color:var(--green);margin-bottom:4px"><strong>Сильные стороны:</strong> ${m.strengths}</div>
+      <div style="color:var(--red)"><strong>Операционные риски:</strong> ${m.risks}</div>
+    </div>
+  `;
+  document.getElementById('detail-modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('detail-modal').classList.remove('open'); }
+
+function showTab(id, btn, prefix) {
+  const strip = btn.closest('.tab-strip');
+  strip.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  const card = strip.parentElement;
+  card.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('act'));
+  const t = document.getElementById(prefix + '-' + id);
+  if (t) t.classList.add('act');
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  const ab = document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`);
+  if (ab) ab.classList.add('active');
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val) el.textContent = val;
+  });
+  document.getElementById('promoInput').placeholder = lang === 'ru' ? 'ВВЕДИТЕ КОД' : 'ENTER CODE';
+  updateDownloads();
+}
+
+function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
+function scrollToContacts(e) { if (e) e.preventDefault(); document.getElementById('cta').scrollIntoView({ behavior: 'smooth' }); }
+document.getElementById('promoInput').addEventListener('keydown', e => { if (e.key === 'Enter') applyPromo(); });
+
+// INIT
+initLogisticsMap();
+renderClusters();
+renderSkuTable();
+renderLeverage();
+renderMfrTable();
+renderExhibitions();
+renderScenarios();
+updateDownloads();
+</script>
+</body>
+</html>
