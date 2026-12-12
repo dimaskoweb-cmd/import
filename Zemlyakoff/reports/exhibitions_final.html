@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><title>ZML-2026 · Календарь выставок агрохимии 2027–2028</title>
+<style>@page{size:A4 landscape;margin:10mm;} @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --ink:#faf7f2; --ink2:#f2ede4; --ink3:#e8e0d0; --line:#d4c8b4;
+  --muted:#8a7a62; --dim:#5c4e38; --text:#2a2018; --bright:#1a1208;
+  --bronze:#8b6914; --green:#4a6741; --amber:#c27a10; --red:#8b2020; --purple:#5c3d7a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--ink); color:var(--text); font-family:'Manrope','Segoe UI',sans-serif;
+  font-size:10.5pt; line-height:1.45; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.page-wrap{max-width:100%; margin:0 auto;}
+.doc-head{
+  border-bottom:2px solid var(--bronze); padding-bottom:10px; margin-bottom:14px;
+  display:flex; justify-content:space-between; align-items:flex-end; gap:12px;
+}
+.doc-kicker{font-family:'JetBrains Mono',monospace; font-size:8pt; color:var(--bronze); letter-spacing:.14em; text-transform:uppercase; margin-bottom:4px;}
+.doc-title{font-family:'Cormorant Garamond',Georgia,serif; font-size:21pt; font-weight:700; color:var(--bright); line-height:1.1;}
+.doc-sub{font-size:9pt; color:var(--dim); margin-top:4px;}
+.doc-meta{text-align:right; font-family:'JetBrains Mono',monospace; font-size:8pt; color:var(--dim); white-space:nowrap;}
+h2{font-family:'Cormorant Garamond',Georgia,serif; font-size:14.5pt; font-weight:700; color:var(--bright); border-left:3px solid var(--bronze); padding-left:8px; margin:14px 0 8px;}
+h3{font-size:10.5pt; font-weight:700; color:var(--bright); margin:10px 0 5px;}
+p{margin-bottom:7px; color:var(--text);}
+.kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0 14px;}
+.kpi-box{background:var(--ink2); border:1px solid var(--line); border-radius:6px; padding:8px 10px;}
+.kpi-v{font-family:'Cormorant Garamond',Georgia,serif; font-size:16pt; font-weight:700; color:var(--bronze); line-height:1.05;}
+.kpi-l{font-size:8pt; color:var(--dim); margin-top:2px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px;}
+.card{background:var(--ink2); border:1px solid var(--line); border-radius:6px; padding:10px 12px; break-inside:avoid; margin-bottom:8px;}
+.card-title{font-weight:700; font-size:10pt; color:var(--bright); margin-bottom:3px;}
+.card-sub{font-family:'JetBrains Mono',monospace; font-size:7.8pt; color:var(--bronze); margin-bottom:5px;}
+.badge{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:7.2pt; padding:1px 5px; border-radius:3px; border:1px solid var(--line); background:var(--ink3); color:var(--dim); margin-right:3px;}
+.badge-dg{background:rgba(139,32,32,.1); color:var(--red); border-color:rgba(139,32,32,.3);}
+.badge-ok{background:rgba(74,103,65,.12); color:var(--green); border-color:rgba(74,103,65,.3);}
+.badge-lev{background:rgba(139,105,20,.14); color:var(--bronze); border-color:rgba(139,105,20,.35);}
+.badge-hyp{background:rgba(194,122,16,.12); color:var(--amber); border-color:rgba(194,122,16,.3);}
+table{width:100%; border-collapse:collapse; margin:6px 0 12px; font-size:8.2pt;}
+th{background:var(--ink3); color:var(--bright); font-family:'JetBrains Mono',monospace; font-size:7.4pt; text-transform:uppercase; letter-spacing:.04em; text-align:left; padding:5px 6px; border:1px solid var(--line);}
+td{padding:5px 6px; border:1px solid var(--line); vertical-align:top;}
+tr{break-inside:avoid;}
+tbody tr:nth-child(even){background:rgba(242,237,228,.45);}
+.note-box{background:rgba(139,105,20,.08); border-left:3px solid var(--bronze); padding:7px 10px; font-size:8.5pt; margin:8px 0; break-inside:avoid;}
+.doc-foot{margin-top:14px; padding-top:8px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:7.5pt; color:var(--muted); display:flex; justify-content:space-between;}
+.page-break{page-break-before:always;}</style></head><body><div class='page-wrap'>
+  <div class='doc-head'>
+    <div>
+      <div class='doc-kicker'>Import Intelligence Platform · ZML-2026 · Раздел 03 (Альбомный формат A4)</div>
+      <div class='doc-title'>Календарь профильных выставок и контрольных точек (2027–2028)</div>
+      <div class='doc-sub'>ГК &#171;ЗемлякоФФ&#187; (ООО &#171;Землякофф ФитоФармация&#187;) · Синхронизация выездных переговоров с запуском завода в Невинномысске (июль 2027)</div>
+    </div>
+    <div class='doc-meta'>Версия 2.8.5<br>Дата: 12.12.2026<br>Автор: Dmitry Skobtsov</div>
+  </div>
+  <table>
+    <thead><tr><th style='width:14%'>Даты</th><th style='width:21%'>Событие и приоритет</th><th style='width:17%'>Город и регион</th><th style='width:11%'>Группы ТЗ</th><th style='width:37%'>Целевой результат для закупок «ЗемлякоФФ»</th></tr></thead>
+    <tbody><tr>
+      <td><strong>18–19 янв 2027</strong></td>
+      <td><strong>ICSCE 2027 (PMFAI)</strong><br><span class='badge badge-lev'>Tier-1</span> <span class='badge'>Открытые данные</span></td>
+      <td>Дубай, ОАЭ (Le M&#233;ridien)<br><span style='color:var(--dim)'>Индия / ОАЭ</span></td>
+      <td><strong>G2, G3, G4, G5</strong></td>
+      <td>Прямые переговоры с топ-заводами Индии (Meghmani, Bharat Rasayan, Heranba, Unitop) на нейтральной площадке и согласование платежей INR/AED</td>
+    </tr>
+<tr>
+      <td><strong>24–26 мар 2027</strong></td>
+      <td><strong>CAC Shanghai 2027</strong><br><span class='badge badge-lev'>Tier-1</span> <span class='badge'>Открытые данные</span></td>
+      <td>Шанхай, КНР (NECC)<br><span style='color:var(--dim)'>Китай</span></td>
+      <td><strong>G1, G2, G3, G4, G5</strong></td>
+      <td>Главная мировая выставка TC-синтезаторов: аудит 18 заводов КНР, сбор образцов под лабораторию Невинномысска к запуску в июле 2027</td>
+    </tr>
+<tr>
+      <td><strong>24–25 мая 2027</strong></td>
+      <td><strong>Chemspec Europe 2027</strong><br><span class='badge '>Tier-2</span> <span class='badge'>Открытые данные</span></td>
+      <td>Базель, Швейцария (Messe Basel)<br><span style='color:var(--dim)'>Европа</span></td>
+      <td><strong>G2, G3, G5</strong></td>
+      <td>Стыковка с европейскими контрактными площадками (Польша/Сербия) и специализированными поставщиками ПАВ/интермедиатов</td>
+    </tr>
+<tr>
+      <td><strong>8–12 июн 2027</strong></td>
+      <td><strong>Belagro 2027</strong><br><span class='badge '>Tier-2</span> <span class='badge'>Открытые данные</span></td>
+      <td>Минск, Беларусь<br><span style='color:var(--dim)'>РФ / РБ</span></td>
+      <td><strong>G1, G2, G3, G4</strong></td>
+      <td>Координация поставок сырья для белорусской площадки и согласование межзаводского баланса РФ↔РБ</td>
+    </tr>
+<tr>
+      <td><strong>Июль 2027 (контрольная точка)</strong></td>
+      <td><strong>Запуск ООО &#171;Землякофф ФитоФармация&#187;</strong><br><span class='badge badge-lev'>Tier-1</span> <span class='badge'>Факт</span></td>
+      <td>Невинномысск, РФ<br><span style='color:var(--dim)'>РФ / РБ</span></td>
+      <td><strong>G1, G2, G3, G4, G5</strong></td>
+      <td>Выход на проектную мощность до 8 000 т/год жидких форм; завершение квалификации азиатских образцов</td>
+    </tr>
+<tr>
+      <td><strong>28–30 сен 2027</strong></td>
+      <td><strong>AgroChemEx (ACE) 2027</strong><br><span class='badge badge-lev'>Tier-1</span> <span class='badge'>Открытые данные</span></td>
+      <td>Шанхай, КНР (NECC)<br><span style='color:var(--dim)'>Китай</span></td>
+      <td><strong>G1, G2, G3, G4, G5</strong></td>
+      <td>Осенняя контрактация годовых объёмов 2028 года напрямую с членами CCPIA и производителями ICAMA TC</td>
+    </tr>
+<tr>
+      <td><strong>Окт 2027 (уточняется)</strong></td>
+      <td><strong>Агросалон 2027</strong><br><span class='badge '>Tier-2</span> <span class='badge'>Открытые данные</span></td>
+      <td>Москва, РФ (Крокус Экспо)<br><span style='color:var(--dim)'>РФ / РБ</span></td>
+      <td><strong>G1, G2, G3</strong></td>
+      <td>Отраслевой мониторинг спроса агрохолдингов РФ и логистических партнёров</td>
+    </tr>
+<tr>
+      <td><strong>8–11 ноя 2027</strong></td>
+      <td><strong>Химия-2027 (Khimia)</strong><br><span class='badge badge-lev'>Tier-1</span> <span class='badge'>Открытые данные</span></td>
+      <td>Москва, РФ (Тимирязев Центр)<br><span style='color:var(--dim)'>РФ / РБ</span></td>
+      <td><strong>G5</strong></td>
+      <td>Тендер локальных поставщиков ко-формулянтов, растворителей и тары под 8 000 т/год в Невинномысске</td>
+    </tr>
+<tr>
+      <td><strong>16–19 ноя 2027</strong></td>
+      <td><strong>ЮГАГРО 2027</strong><br><span class='badge badge-lev'>Tier-1</span> <span class='badge'>Открытые данные</span></td>
+      <td>Краснодар, РФ (Экспоград Юг)<br><span style='color:var(--dim)'>РФ / РБ</span></td>
+      <td><strong>G1, G2, G3, G4</strong></td>
+      <td>Прямая встреча с российскими клиентами Юга РФ (рядом с Невинномысском), корректировка плана закупок 2028</td>
+    </tr>
+<tr>
+      <td><strong>Мар 2028 (прогноз)</strong></td>
+      <td><strong>CAC Shanghai 2028</strong><br><span class='badge badge-lev'>Tier-1</span> <span class='badge'>Открытые данные</span></td>
+      <td>Шанхай, КНР (NECC)<br><span style='color:var(--dim)'>Китай</span></td>
+      <td><strong>G1, G2, G3, G4, G5</strong></td>
+      <td>Ежегодный пересмотр квот, аудит новых заводов-бэкапов и оптимизация COGS второго года работы завода</td>
+    </tr></tbody>
+  </table>
+  <div class='grid-3'>
+    <div class='card'>
+      <div class='card-sub'>ПАКЕТ КВАЛИФИКАЦИИ НА ВЫСТАВКЕ</div>
+      <div class='card-title'>Что запрашивать у стенда завода</div>
+      <p style='font-size:8.2pt'>1) Свидетельство ICAMA TC (Китай) или CIBRC (Индия) именно на технический продукт; 2) Заводские COA последних 3 партий + MSDS (IMO/UN); 3) Прямые реквизиты юрлица-экспортёра; 4) Образцы 0.5–1 кг для лаборатории Невинномысска.</p>
+    </div>
+    <div class='card'>
+      <div class='card-sub'>ФИЛЬТР «ЗАВОД VS ТРЕЙДЕР»</div>
+      <div class='card-title'>Верификация за 15 минут</div>
+      <p style='font-size:8.2pt'>Сверка адреса промпарка (Цзянсу / Шаньдун / Гуджарат), проверка номера регистрационного досье TC, запрос видео/аудита линии синтеза и подтверждение способности грузить DG (IMO 6.1/9) через Новороссийск.</p>
+    </div>
+    <div class='card'>
+      <div class='card-sub'>ГОРИЗОНТ К ЗАПУСКУ 07.2027</div>
+      <div class='card-title'>Критические окна контрактации</div>
+      <p style='font-size:8.2pt'>Январь 2027 (ICSCE Дубай) — фиксация индийских бэкапов; Март 2027 (CAC Шанхай) — аудит 18 китайских заводов и авиа-отправка образцов, чтобы до мая 2027 закрыть лабораторную квалификацию перед пуском завода в июле.</p>
+    </div>
+  </div>
+  <div class='doc-foot'><span>© 2026 Dmitry Skobtsov · Import Intelligence Platform · ZML-2026</span><span>exhibitions_final · ГК «ЗемлякоФФ»</span></div>
+</div></body></html>

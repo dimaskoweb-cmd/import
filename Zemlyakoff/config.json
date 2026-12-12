@@ -1,0 +1,10 @@
+{
+    "preview":  {
+                    "markets":  "mkt-6fd9.pdf",
+                    "calendar":  "cal-6fd9.pdf"
+                },
+    "vip":  {
+                "importers":  "imp-6fd9.pdf",
+                "strategy":  "str-6fd9.pdf"
+            }
+}

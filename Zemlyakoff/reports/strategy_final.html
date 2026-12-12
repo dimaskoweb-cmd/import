@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><title>ZML-2026 · Executive Summary и стратегия закупок 2026→2027</title>
+<style>@page{size:A4 portrait;margin:11mm;} @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --ink:#faf7f2; --ink2:#f2ede4; --ink3:#e8e0d0; --line:#d4c8b4;
+  --muted:#8a7a62; --dim:#5c4e38; --text:#2a2018; --bright:#1a1208;
+  --bronze:#8b6914; --green:#4a6741; --amber:#c27a10; --red:#8b2020; --purple:#5c3d7a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--ink); color:var(--text); font-family:'Manrope','Segoe UI',sans-serif;
+  font-size:10.5pt; line-height:1.45; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.page-wrap{max-width:100%; margin:0 auto;}
+.doc-head{
+  border-bottom:2px solid var(--bronze); padding-bottom:10px; margin-bottom:14px;
+  display:flex; justify-content:space-between; align-items:flex-end; gap:12px;
+}
+.doc-kicker{font-family:'JetBrains Mono',monospace; font-size:8pt; color:var(--bronze); letter-spacing:.14em; text-transform:uppercase; margin-bottom:4px;}
+.doc-title{font-family:'Cormorant Garamond',Georgia,serif; font-size:21pt; font-weight:700; color:var(--bright); line-height:1.1;}
+.doc-sub{font-size:9pt; color:var(--dim); margin-top:4px;}
+.doc-meta{text-align:right; font-family:'JetBrains Mono',monospace; font-size:8pt; color:var(--dim); white-space:nowrap;}
+h2{font-family:'Cormorant Garamond',Georgia,serif; font-size:14.5pt; font-weight:700; color:var(--bright); border-left:3px solid var(--bronze); padding-left:8px; margin:14px 0 8px;}
+h3{font-size:10.5pt; font-weight:700; color:var(--bright); margin:10px 0 5px;}
+p{margin-bottom:7px; color:var(--text);}
+.kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0 14px;}
+.kpi-box{background:var(--ink2); border:1px solid var(--line); border-radius:6px; padding:8px 10px;}
+.kpi-v{font-family:'Cormorant Garamond',Georgia,serif; font-size:16pt; font-weight:700; color:var(--bronze); line-height:1.05;}
+.kpi-l{font-size:8pt; color:var(--dim); margin-top:2px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px;}
+.card{background:var(--ink2); border:1px solid var(--line); border-radius:6px; padding:10px 12px; break-inside:avoid; margin-bottom:8px;}
+.card-title{font-weight:700; font-size:10pt; color:var(--bright); margin-bottom:3px;}
+.card-sub{font-family:'JetBrains Mono',monospace; font-size:7.8pt; color:var(--bronze); margin-bottom:5px;}
+.badge{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:7.2pt; padding:1px 5px; border-radius:3px; border:1px solid var(--line); background:var(--ink3); color:var(--dim); margin-right:3px;}
+.badge-dg{background:rgba(139,32,32,.1); color:var(--red); border-color:rgba(139,32,32,.3);}
+.badge-ok{background:rgba(74,103,65,.12); color:var(--green); border-color:rgba(74,103,65,.3);}
+.badge-lev{background:rgba(139,105,20,.14); color:var(--bronze); border-color:rgba(139,105,20,.35);}
+.badge-hyp{background:rgba(194,122,16,.12); color:var(--amber); border-color:rgba(194,122,16,.3);}
+table{width:100%; border-collapse:collapse; margin:6px 0 12px; font-size:8.2pt;}
+th{background:var(--ink3); color:var(--bright); font-family:'JetBrains Mono',monospace; font-size:7.4pt; text-transform:uppercase; letter-spacing:.04em; text-align:left; padding:5px 6px; border:1px solid var(--line);}
+td{padding:5px 6px; border:1px solid var(--line); vertical-align:top;}
+tr{break-inside:avoid;}
+tbody tr:nth-child(even){background:rgba(242,237,228,.45);}
+.note-box{background:rgba(139,105,20,.08); border-left:3px solid var(--bronze); padding:7px 10px; font-size:8.5pt; margin:8px 0; break-inside:avoid;}
+.doc-foot{margin-top:14px; padding-top:8px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:7.5pt; color:var(--muted); display:flex; justify-content:space-between;}
+.page-break{page-break-before:always;}</style></head><body><div class='page-wrap'>
+  <div class='doc-head'>
+    <div>
+      <div class='doc-kicker'>Import Intelligence Platform · ZML-2026 · Раздел 04</div>
+      <div class='doc-title'>Executive Summary и стратегия закупок (2026 → 2027)</div>
+      <div class='doc-sub'>ГК &#171;ЗемлякоФФ&#187; (ООО &#171;Землякофф ФитоФармация&#187;) · Подготовка к запуску завода в Невинномысске (июль 2027, до 8 000 т/год)</div>
+    </div>
+    <div class='doc-meta'>Версия 2.8.5<br>Дата: 12.12.2026<br>Автор: Dmitry Skobtsov</div>
+  </div>
+  <h2>1. Executive Summary: ключевые выводы для руководства</h2>
+  <div class='kpi-row'>
+    <div class='kpi-box'><div class='kpi-v'>250–300</div><div class='kpi-l'>Контейнеров/год сейчас [Факт]</div></div>
+    <div class='kpi-box'><div class='kpi-v'>~80 SKU</div><div class='kpi-l'>Круглогодичный импорт без сезонности [Факт]</div></div>
+    <div class='kpi-box'><div class='kpi-v'>18 SKU</div><div class='kpi-l'>Прямой тендерный рычаг CN↔IN</div></div>
+    <div class='kpi-box'><div class='kpi-v'>30–60–90</div><div class='kpi-l'>План вхождения и квалификации</div></div>
+  </div>
+  <div class='card'>
+    <div class='card-title'>Стратегический вызов лета 2027 года</div>
+    <p style='font-size:8.8pt'>Запуск ООО «Землякофф ФитоФармация» в Невинномысске (июль 2027, мощность до <strong>8 000 тонн жидких форм в год</strong>) меняет архитектуру закупок: вместо единой опоры на китайских трейдеров и европейские контрактные площадки (Польша: Synthos, AGROPAK, ICB Pharma, Nobilla; Сербия; РБ) компании требуется прямой портфель верифицированных синтезаторов Китая и Индии, перенастройка морских линий на порт Новороссийск и отдельная программа локализации крупнотоннажных ко-формулянтов (G5).</p>
+    <p style='font-size:8.8pt'><strong>Три главных рычага управляемости:</strong> (1) Сплит-тендеры Китай 60% / Индия 40% по 18 конкурентным молекулам (триазолы, пиретроиды, 2,4-Д, метрибузин, ПАВы); (2) Прямая квалификация азиатских д.в. и ПАВ в лаборатории Невинномысска в Q1–Q2 2027 до пуска; (3) Перевод базовых растворителей (G5) на НПЗ РФ, чтобы не оплачивать морской фрахт воды и углеводородов.</p>
+  </div>
+  <h2>2. Моделирование объёмов и сценариев (2026 → 2027) [Гипотеза до аудита]</h2>
+  <table>
+    <thead><tr><th>Сценарий</th><th>Контейнеров/год</th><th>Невинномысск</th><th>Гео-сплит</th><th>Разбивка по G1–G5</th><th>Суть сценария</th></tr></thead>
+    <tbody><tr>
+      <td><strong>Базовый контур 2026 [Факт / оценка до аудита]</strong></td>
+      <td><strong>275</strong></td>
+      <td>0 т</td>
+      <td>CN 82% / IN 14% / Лок. 4%</td>
+      <td>G1:75 · G2:80 · G3:55 · G4:35 · G5:30</td>
+      <td>Текущий объём 250–300 контейнеров/год (~80 SKU). Основной поток идёт на площадки в Польше, РБ и Сербии с высокой долей Китая.</td>
+    </tr>
+<tr>
+      <td><strong>Сценарий A: Локализация ЕС → РФ/РБ (2027) [Гипотеза]</strong></td>
+      <td><strong>310</strong></td>
+      <td>5200 т</td>
+      <td>CN 70% / IN 22% / Лок. 8%</td>
+      <td>G1:80 · G2:88 · G3:62 · G4:38 · G5:42</td>
+      <td>Перенос части формуляций с польских и сербских площадок в Невинномысск и РБ; перевод портов на Новороссийск и диверсификация в Индию по триазолам/пиретроидам.</td>
+    </tr>
+<tr>
+      <td><strong>Сценарий B: Полная загрузка 8 000 т/год (2027+) [Гипотеза]</strong></td>
+      <td><strong>420</strong></td>
+      <td>8000 т</td>
+      <td>CN 64% / IN 24% / Лок. 12%</td>
+      <td>G1:105 · G2:110 · G3:80 · G4:50 · G5:75</td>
+      <td>Рост импорта сверх базовых 300 контейнеров при выходе Невинномысска на 8 000 т жидких форм; резкий рост G5 (ПАВы, эмульгаторы, сольвенты).</td>
+    </tr>
+<tr>
+      <td><strong>Сценарий C: Оптимальный сплит CN↔IN + локализация G5 [Рекомендуется]</strong></td>
+      <td><strong>380</strong></td>
+      <td>8000 т</td>
+      <td>CN 58% / IN 28% / Лок. 14%</td>
+      <td>G1:98 · G2:104 · G3:76 · G4:48 · G5:54</td>
+      <td>Базовые растворители G5 переводятся на НПЗ РФ (экономия 20+ контейнеров фрахта), а по 18 конкурентным позициям запускается сплит-контрактование Китай 60% / Индия 40%.</td>
+    </tr></tbody>
+  </table>
+  <h2>3. SWOT-анализ стратегии снабжения</h2>
+  <div class='grid-2'>
+    <div class='card'>
+      <div class='card-sub'>STRENGTHS & OPPORTUNITIES (КИТАЙ + ИНДИЯ + НЕВИННОМЫССК)</div>
+      <p style='font-size:8.4pt'><strong>S:</strong> Стабильный круглогодичный поток 250–300 контейнеров даёт хорошую переговорную массу; наличие площадок в РФ, РБ, Польше и Сербии позволяет балансировать регуляторные ограничения.</p>
+      <p style='font-size:8.4pt'><strong>O:</strong> Прямой выход на Top-30 синтезаторов снижает маржу посредников; Индия (Гуджарат) даёт реальный ценовой и логистический бэкап по триазолам и пиретроидам; локализация растворителей G5 в РФ экономит фрахт.</p>
+    </div>
+    <div class='card'>
+      <div class='card-sub'>WEAKNESSES & THREATS (РИСКИ И ОГРАНИЧЕНИЯ)</div>
+      <p style='font-size:8.4pt'><strong>W:</strong> На момент составления ТЗ отсутствуют фактические исторические объёмы по 80 SKU и статус текущих контрактов (требуется аудит первых 14–30 дней).</p>
+      <p style='font-size:8.4pt'><strong>T:</strong> Задержки опасных грузов IMO 6.1 (дикват, фипронил, пиретроиды PG II), банковский комплаенс при расчётах CNY/INR/AED, экологические остановки промпарков в КНР и муссоны в Индии.</p>
+    </div>
+  </div>
+  <div class='page-break'></div>
+  <h2>4. План действий на первые 90 дней (Roadmap 30–60–90)</h2>
+  <table>
+    <thead><tr><th style='width:14%'>Горизонт</th><th style='width:24%'>Ключевая задача</th><th style='width:38%'>Конкретные действия</th><th style='width:24%'>Ожидаемый результат</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Дни 1–30</strong><br>Аудит и быстрые победы</td><td>Калибровка матрицы на реальных данных</td><td>Выгрузка истории закупок ~80 SKU за 12–24 мес., аудит действующих поставщиков (завод vs трейдер), проверка текущих фрахтовых ставок по DG/Non-DG, фиксация критических позиций с 1 источником.</td><td>Фактическая база вместо гипотез; список топ-15 SKU риска; быстрая экономия на 1-й волне тендеров.</td></tr>
+      <tr><td><strong>Дни 31–60</strong><br>Квалификация бэкапов</td><td>Запуск двойного сорсинга Китай ↔ Индия</td><td>RFI/RFQ в топ-15 прямых заводов (CN + IN), сбор ICAMA TC / CIBRC / COA / MSDS, авиа-отправка лабораторных образцов (особенно G5 ПАВы и сложные д.в. G3/G4) на тесты стабильности.</td><td>Шорт-лист по 2–3 завода на каждый ключевой SKU; запуск лабораторной квалификации под Невинномысск.</td></tr>
+      <tr><td><strong>Дни 61–90</strong><br>Контрактование 2027</td><td>Фиксация цепочек под июль 2027</td><td>Рамочные контракты со сплитом 60/40 на 18 конкурентных д.в., согласование платёжных маршрутов (CNY / INR / AED), тест-букинг IMO 6.1 через Новороссийск и локальный тендер G5 в РФ.</td><td>Готовая система снабжения к выходу Невинномысска на 8 000 т/год без срыва сроков.</td></tr>
+    </tbody>
+  </table>
+  <h2>5. Матрица операционных рисков и мер митигации</h2>
+  <table>
+    <thead><tr><th style='width:22%'>Риск (Блок E)</th><th style='width:14%'>Критичность</th><th style='width:28%'>Затронутые группы</th><th style='width:36%'>Мера контроля и митигации</th></tr></thead>
+    <tbody>
+      <tr><td>Зависимость от 1 поставщика / 1 страны</td><td><span class='badge badge-dg'>Высокая</span></td><td>G1 (глифосат, дикват), G2 (пиноксаден, флумиоксазин), G4 (флудиоксонил, мефеноксам)</td><td>Обязательная квалификация 2-го завода внутри КНР (разные провинции) + страховой запас 45–60 дн. на критические д.в.</td></tr>
+      <tr><td>Ограничения морских линий на DG IMO 6.1 / 9</td><td><span class='badge badge-dg'>Высокая</span></td><td>G1 (дикват), G3 (ципроконазол, дитианон), G4 (фипронил, лямбда-цигалотрин)</td><td>Раннее букирование (+14 дн.), проверка кода UN/PG в MSDS, резервный ж/д маршрут через ДВ/Казахстан для совместимых позиций.</td></tr>
+      <tr><td>Банковский комплаенс и валютные задержки</td><td><span class='badge badge-hyp'>Средняя</span></td><td>Все группы (CNY / INR / AED / USD)</td><td>Диверсификация платёжных агентов/банков-корреспондентов, аккредитивы на первые отгрузки, контрактование в CNY и INR.</td></tr>
+      <tr><td>Несовместимость ПАВ и д.в. при локализации в РФ</td><td><span class='badge badge-hyp'>Средняя</span></td><td>G5 (эмульгаторы КЭ/СЭ, диспергаторы), G2 (клетодим, никосульфурон)</td><td>Лабораторные тесты ускоренного старения (54°C, жёсткая вода Юга РФ) за 90 дней до промышленного запуска в июле 2027.</td></tr>
+    </tbody>
+  </table>
+  <div class='doc-foot'><span>© 2026 Dmitry Skobtsov · Import Intelligence Platform · ZML-2026</span><span>strategy_final · ГК «ЗемлякоФФ»</span></div>
+</div></body></html>
