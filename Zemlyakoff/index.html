@@ -190,6 +190,8 @@ body::before {
 .map-mode-btn { font-family: var(--font-mono); font-size: 10.5px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--ink); color: var(--dim); cursor: pointer; transition: all .15s; }
 .map-mode-btn:hover { border-color: var(--blue); color: var(--bright); }
 .map-mode-btn.act { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.mode-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.map-mode-btn.act .mode-dot { box-shadow: 0 0 0 1.5px #ffffff; }
 #logistics-map { width: 100%; height: 460px; border-radius: 10px; border: 1px solid var(--line); background: #ebe4d6; position: relative; overflow: hidden; z-index: 1; }
 .gmap-key-gate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(135deg, rgba(250,247,242,.97), rgba(242,237,228,.97)); text-align: center; gap: 10px; }
 .gmap-key-card { max-width: 520px; width: 100%; background: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: 0 10px 28px rgba(26,18,8,.08); }
@@ -203,7 +205,7 @@ body::before {
 .gmap-pin-hub { width: 10px; height: 10px; border-radius: 50%; background: #faf7f2; border: 2px solid #5c4e38; box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 9px; padding: 7px 10px; background: var(--ink); border: 1px solid var(--line); border-radius: 7px; font-family: var(--font-mono); font-size: 10px; color: var(--dim); }
 .leg-item { display: inline-flex; align-items: center; gap: 6px; }
-.leg-line { display: inline-block; width: 22px; height: 0; border-top: 3px solid; }
+.leg-line { display: inline-block; width: 22px; height: 0; border-top: 3.5px solid; }
 .route-mini-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11.5px; }
 .route-mini-table th { font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: .04em; text-align: left; padding: 6px 8px; background: var(--ink3); border: 1px solid var(--line); color: var(--bright); }
 .route-mini-table td { padding: 6px 8px; border: 1px solid var(--line); background: var(--ink); vertical-align: top; }
@@ -389,10 +391,10 @@ body::before {
         <div class="card-sub">ИНТЕРАКТИВНАЯ КАРТА ЛОГИСТИКИ: КЛАСТЕРЫ CN/IN, РАССТОЯНИЯ И МАРШРУТЫ ДОСТАВКИ</div>
         <div class="map-controls">
           <button class="map-mode-btn act" onclick="setRouteMode('ALL', this)">Все маршруты</button>
-          <button class="map-mode-btn" onclick="setRouteMode('sea_auto', this)">🚢 Море + авто</button>
-          <button class="map-mode-btn" onclick="setRouteMode('sea_rail', this)">🚢🚆 Море + Ж/Д</button>
-          <button class="map-mode-btn" onclick="setRouteMode('direct_rail', this)">🚆 Прямое Ж/Д</button>
-          <button class="map-mode-btn" onclick="setRouteMode('truck', this)">🚛 Автофуры (ADR)</button>
+          <button class="map-mode-btn" onclick="setRouteMode('sea_auto', this)"><span class="mode-dot" style="background:#0052CC"></span>🚢 Море + авто</button>
+          <button class="map-mode-btn" onclick="setRouteMode('sea_rail', this)"><span class="mode-dot" style="background:#7B1FA2"></span>🚢🚆 Море + Ж/Д</button>
+          <button class="map-mode-btn" onclick="setRouteMode('direct_rail', this)"><span class="mode-dot" style="background:#D50000"></span>🚆 Прямое Ж/Д</button>
+          <button class="map-mode-btn" onclick="setRouteMode('truck', this)"><span class="mode-dot" style="background:#00875A"></span>🚛 Автофуры (ADR)</button>
           <select class="filter-select" id="map-dest-select" onchange="setDestPlant(this.value)" style="margin-left:auto">
             <option value="ALL">Все площадки назначения</option>
             <option value="DEST-RF">РФ · Невинномысск (8 000 т/г)</option>
@@ -401,16 +403,15 @@ body::before {
             <option value="DEST-RS">Сербия · Белград</option>
           </select>
           <button class="map-mode-btn" onclick="resetMapView()" title="Показать всю Евразию">⌖ Вся карта</button>
-          <button class="map-mode-btn" id="gmap-key-btn" onclick="promptMapsKey()" title="Настроить Google Maps API Key">🔑 API Key</button>
         </div>
 
         <div id="logistics-map"></div>
 
         <div class="map-legend">
-          <span class="leg-item"><span class="leg-line" style="border-color:#1e5f74"></span>Море + авто</span>
-          <span class="leg-item"><span class="leg-line" style="border-color:#2e7d5b;border-top-style:dashed"></span>Море + Ж/Д (ДВ / МТК Север–Юг)</span>
-          <span class="leg-item"><span class="leg-line" style="border-color:#8b6914;border-top-style:dashed"></span>Прямое Ж/Д (Алашанькоу / Забайкальск)</span>
-          <span class="leg-item"><span class="leg-line" style="border-color:#c25910;border-top-style:dotted"></span>Автофуры / TIR / ADR</span>
+          <span class="leg-item"><span class="leg-line" style="border-color:#0052CC"></span>Море + авто</span>
+          <span class="leg-item"><span class="leg-line" style="border-color:#7B1FA2;border-top-style:dashed"></span>Море + Ж/Д (ДВ / МТК Север–Юг)</span>
+          <span class="leg-item"><span class="leg-line" style="border-color:#D50000;border-top-style:dashed"></span>Прямое Ж/Д (Алашанькоу / Забайкальск)</span>
+          <span class="leg-item"><span class="leg-line" style="border-color:#00875A;border-top-style:dotted"></span>Автофуры / TIR / ADR (Хоргос / Забайкальск)</span>
           <span style="margin-left:auto;color:var(--blue)">● Клик по линии или таблице ниже = фокус на маршрут</span>
         </div>
 
@@ -474,7 +475,7 @@ body::before {
         </table>
       </div>
       <div class="blur-lock visible" id="lock-markets">
-        <div class="blur-lock-msg">🔒 <span data-ru="В режиме ГОСТЬ открыты первые 6 позиций · Введите PREVIEW или VIP для разблокировки всех 44 SKU" data-en="GUEST mode shows top 6 items · Enter PREVIEW or VIP to unlock all 44 SKUs">В режиме ГОСТЬ открыты первые 6 позиций · Введите PREVIEW или VIP для разблокировки всех 44 SKU</span></div>
+        <div class="blur-lock-msg">🔒 <span data-ru="В режиме ГОСТЬ открыты первые 3 позиции · Введите PREVIEW или VIP для разблокировки всех 44 SKU" data-en="GUEST mode shows top 3 items · Enter PREVIEW or VIP to unlock all 44 SKUs">В режиме ГОСТЬ открыты первые 3 позиции · Введите PREVIEW или VIP для разблокировки всех 44 SKU</span></div>
       </div>
     </div>
   </div>
@@ -781,7 +782,7 @@ const MATRIX_DATA = {
     {"id": "HUB-VVO", "name": "Владивосток / Восточный", "type": "Морской/ЖД хаб (РФ)", "lat": 43.11, "lon": 131.88},
     {"id": "HUB-ALA", "name": "Алашанькоу / Достык", "type": "Ж/Д погранпереход (КНР–РК)", "lat": 45.17, "lon": 82.57},
     {"id": "HUB-KHO", "name": "Хоргос / Алтынколь", "type": "Авто/ЖД переход (КНР–РК)", "lat": 44.21, "lon": 80.41},
-    {"id": "HUB-ZAB", "name": "Маньчжурия / Забайкальск", "type": "Ж/Д погранпереход (КНР–РФ)", "lat": 49.60, "lon": 117.39},
+    {"id": "HUB-ZAB", "name": "Маньчжурия / Забайкальск", "type": "Авто/ЖД погранпереход (КНР–РФ)", "lat": 49.60, "lon": 117.39},
     {"id": "HUB-BND", "name": "Бендер-Аббас (Иран)", "type": "Порт МТК Север–Юг", "lat": 27.18, "lon": 56.28},
     {"id": "HUB-AST", "name": "Астрахань / Оля", "type": "Каспийский узел (РФ)", "lat": 46.35, "lon": 48.04},
     {"id": "HUB-GDA", "name": "Порт Гданьск (DCT)", "type": "Балтийский порт (Польша)", "lat": 54.40, "lon": 18.67},
@@ -871,11 +872,27 @@ const MATRIX_DATA = {
     },
     {
       "id": "R-CN-TRUCK-BY", "mode": "truck", "mode_label": "Автофуры (ADR/TIR)",
-      "name": "Китай → Хоргос / Забайкальск → Казахстан → Москва → Минск",
+      "name": "Китай → Хоргос (перецепка) → Казахстан → Москва → Минск",
       "clusters": ["CL-CN-JS", "CL-CN-SD", "CL-CN-SC"], "dest": "DEST-BY",
       "dist_km": 8950, "legs": "Прямая автофура (TIR / ADR / LCL сборка) 8 950 км", "days": "18–24 дн.",
       "dg": "ADR / Reefer / сборный груз", "data_tag": "Открытые данные + Гипотеза",
       "waypoints": [[36.71,119.16],[34.75,113.62],[43.82,87.62],[44.21,80.41],[51.16,71.47],[55.16,61.40],[55.79,49.12],[55.75,37.62],[53.90,27.57]]
+    },
+    {
+      "id": "R-CN-TRUCK-ZAB-RF", "mode": "truck", "mode_label": "Автофуры (ADR/TIR)",
+      "name": "Китай (Шаньдун/Цзянсу) → Маньчжурия / Забайкальск → Чита → Новосибирск → Самара → Невинномысск",
+      "clusters": ["CL-CN-SD", "CL-CN-JS", "CL-CN-ZJ", "CL-CN-AH"], "dest": "DEST-RF",
+      "dist_km": 9950, "legs": "Прямая автофура (КНР–РФ без РК, ADR / 20'RF) 9 950 км", "days": "19–25 дн.",
+      "dg": "ADR / Reefer (прямой переход Забайкальск)", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[36.71,119.16],[39.90,116.40],[45.80,126.53],[49.21,119.76],[49.60,117.39],[52.05,113.50],[51.83,107.58],[52.28,104.28],[56.01,92.85],[55.01,82.93],[54.99,73.37],[55.16,61.40],[53.20,50.15],[48.70,44.51],[44.63,41.94]]
+    },
+    {
+      "id": "R-CN-TRUCK-ZAB-BY", "mode": "truck", "mode_label": "Автофуры (ADR/TIR)",
+      "name": "Китай (Шаньдун/Цзянсу) → Маньчжурия / Забайкальск → Чита → Новосибирск → Москва → Минск",
+      "clusters": ["CL-CN-SD", "CL-CN-JS", "CL-CN-ZJ"], "dest": "DEST-BY",
+      "dist_km": 9620, "legs": "Прямая автофура (TIR / ADR через Забайкальск) 9 620 км", "days": "19–25 дн.",
+      "dg": "ADR / Reefer / сборный груз", "data_tag": "Открытые данные + Гипотеза",
+      "waypoints": [[36.71,119.16],[39.90,116.40],[45.80,126.53],[49.21,119.76],[49.60,117.39],[52.05,113.50],[51.83,107.58],[52.28,104.28],[56.01,92.85],[55.01,82.93],[54.99,73.37],[55.16,61.40],[55.79,49.12],[55.75,37.62],[53.90,27.57]]
     }
   ],
   "skus": [
@@ -1686,10 +1703,10 @@ let activeRouteId = null;
 const GMAPS_KEY_STORAGE = 'zml_gmaps_api_key';
 
 const ROUTE_STYLES = {
-  sea_auto:    { color: '#1e5f74', weight: 3.4, dashed: false, dashType: 'solid',   label: 'Море + авто' },
-  sea_rail:    { color: '#2e7d5b', weight: 3.4, dashed: true,  dashType: 'dashed',  label: 'Море + Ж/Д' },
-  direct_rail: { color: '#8b6914', weight: 3.6, dashed: true,  dashType: 'dashdot', label: 'Прямое Ж/Д' },
-  truck:       { color: '#c25910', weight: 3.2, dashed: true,  dashType: 'dotted',  label: 'Автофуры (ADR)' }
+  sea_auto:    { color: '#0052CC', bg: 'rgba(0,82,204,.11)',  weight: 3.8, dashed: false, dashType: 'solid',   label: 'Море + авто' },
+  sea_rail:    { color: '#7B1FA2', bg: 'rgba(123,31,162,.11)', weight: 3.8, dashed: true,  dashType: 'dashed',  label: 'Море + Ж/Д' },
+  direct_rail: { color: '#D50000', bg: 'rgba(213,0,0,.11)',    weight: 4.0, dashed: true,  dashType: 'dashdot', label: 'Прямое Ж/Д' },
+  truck:       { color: '#00875A', bg: 'rgba(0,135,90,.11)',   weight: 3.8, dashed: true,  dashType: 'dotted',  label: 'Автофуры (ADR)' }
 };
 
 function getFilteredRoutes() {
@@ -1802,13 +1819,10 @@ async function initLogisticsMap() {
   const mapEl = document.getElementById('logistics-map');
   if (!mapEl) return;
   const apiKey = getStoredMapsKey();
-  const keyBtn = document.getElementById('gmap-key-btn');
   if (!apiKey) {
-    if (keyBtn) keyBtn.textContent = '🔑 Подключить API Key';
     renderKeyGate('');
     return;
   }
-  if (keyBtn) keyBtn.textContent = '🔑 Ключ задан';
 
   try {
     loadGoogleMapsBootstrap(apiKey);
@@ -1844,30 +1858,30 @@ async function initLogisticsMap() {
   }
 }
 
-function buildPolylineIcons(st) {
+function buildPolylineIcons(st, opacity = 1) {
   if (!st.dashed) {
     return [{
-      icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 2.8, strokeColor: st.color, fillColor: st.color, fillOpacity: 1 },
+      icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 2.8, strokeColor: st.color, strokeOpacity: opacity, fillColor: st.color, fillOpacity: opacity },
       offset: '50%',
       repeat: '160px'
     }];
   }
   if (st.dashType === 'dotted') {
     return [{
-      icon: { path: 'M 0,-0.4 0,0.4', strokeOpacity: 1, strokeWeight: 3, strokeColor: st.color },
+      icon: { path: 'M 0,-0.4 0,0.4', strokeOpacity: opacity, strokeWeight: 3.6, strokeColor: st.color },
       offset: '0',
       repeat: '11px'
     }];
   }
   if (st.dashType === 'dashdot') {
     return [{
-      icon: { path: 'M 0,-2.5 0,2.5 M 0,5 0,5.6', strokeOpacity: 1, strokeWeight: 3.2, strokeColor: st.color },
+      icon: { path: 'M 0,-2.8 0,2.8 M 0,5.2 0,5.9', strokeOpacity: opacity, strokeWeight: 3.8, strokeColor: st.color },
       offset: '0',
-      repeat: '20px'
+      repeat: '21px'
     }];
   }
   return [{
-    icon: { path: 'M 0,-1.5 0,1.5', strokeOpacity: 1, strokeWeight: 3.2, strokeColor: st.color },
+    icon: { path: 'M 0,-1.8 0,1.8', strokeOpacity: opacity, strokeWeight: 3.6, strokeColor: st.color },
     offset: '0',
     repeat: '16px'
   }];
@@ -1895,7 +1909,7 @@ function renderLogisticsMap() {
         const st = ROUTE_STYLES[r.mode] || ROUTE_STYLES.sea_auto;
         const isAct = (r.id === activeRouteId) ? 'act' : '';
         return `<tr class="${isAct}" onclick="focusRoute('${r.id}')">
-          <td><span class="tag" style="border-color:${st.color};color:${st.color};font-weight:600">${r.mode_label}</span></td>
+          <td><span class="tag" style="background:${st.bg};border-color:${st.color};color:${st.color};font-weight:700">${r.mode_label}</span></td>
           <td><strong>${r.name}</strong></td>
           <td class="mono" style="white-space:nowrap;font-weight:600;color:var(--bright)">${r.dist_km.toLocaleString('ru-RU')} км</td>
           <td style="font-size:11px;color:var(--dim)">${r.legs}</td>
@@ -1913,18 +1927,31 @@ function renderLogisticsMap() {
   gMarkers.forEach(m => { m.map = null; });
   gMarkers = [];
 
-  // Render multimodal Polylines
+  // Render multimodal Polylines with white casing/halo for high contrast
   routes.forEach(r => {
     const st = ROUTE_STYLES[r.mode] || ROUTE_STYLES.sea_auto;
     const isFocused = (r.id === activeRouteId);
+    const fgWeight = isFocused ? (st.weight + 1.8) : st.weight;
+    const fgOpacity = (activeRouteId && !isFocused) ? 0.3 : 1;
     const path = r.waypoints.map(pt => ({ lat: pt[0], lng: pt[1] }));
+    const halo = new GMapLibs.Polyline({
+      path,
+      geodesic: true,
+      strokeColor: '#ffffff',
+      strokeOpacity: (activeRouteId && !isFocused) ? 0.22 : 0.82,
+      strokeWeight: fgWeight + 3,
+      clickable: false,
+      zIndex: isFocused ? 9 : 1,
+      map: gMap
+    });
     const poly = new GMapLibs.Polyline({
       path,
       geodesic: true,
       strokeColor: st.color,
-      strokeOpacity: st.dashed ? 0 : (activeRouteId && !isFocused ? 0.35 : 0.9),
-      strokeWeight: isFocused ? 5 : st.weight,
-      icons: buildPolylineIcons(st),
+      strokeOpacity: st.dashed ? 0 : (activeRouteId && !isFocused ? 0.3 : 0.94),
+      strokeWeight: fgWeight,
+      icons: buildPolylineIcons(st, fgOpacity),
+      zIndex: isFocused ? 10 : 2,
       map: gMap
     });
     poly.addListener('click', (ev) => {
@@ -1940,7 +1967,7 @@ function renderLogisticsMap() {
         </div>
       `, pos, null);
     });
-    gPolylines.push(poly);
+    gPolylines.push(halo, poly);
   });
 
   // Render 7 source clusters via AdvancedMarkerElement
@@ -2129,9 +2156,12 @@ function renderSkuTable() {
     }
     return true;
   });
-  document.getElementById('sku-count').textContent = `${filtered.length} / ${MATRIX_DATA.skus.length} SKU`;
-  document.getElementById('sku-tbody').innerHTML = filtered.map((s, idx) => {
-    const locked = (lvl === 0 && idx >= 6);
+  const visibleList = (lvl === 0) ? filtered.slice(0, 10) : filtered;
+  document.getElementById('sku-count').textContent = (lvl === 0)
+    ? `Показано ${visibleList.length} из ${filtered.length} SKU (открыто ${Math.min(3, visibleList.length)})`
+    : `${filtered.length} / ${MATRIX_DATA.skus.length} SKU`;
+  document.getElementById('sku-tbody').innerHTML = visibleList.map((s, idx) => {
+    const locked = (lvl === 0 && idx >= 3);
     const dgBadge = s.dg_status === 'DG' ? `<span class="tag tag-dg">DG · ${s.imo_class}</span>` : `<span class="tag tag-ok">Non-DG</span>`;
     const levBadge = s.negotiation_leverage ? `<span class="tag tag-lev">⚖ Тендер CN↔IN</span>` : '';
     return `<tr class="${locked ? 'locked-row' : ''}" onclick="${locked ? '' : `openSkuModal('${s.id}')`}">
