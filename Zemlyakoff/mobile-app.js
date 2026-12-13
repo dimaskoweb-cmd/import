@@ -27,8 +27,8 @@
       id: 'strategy',
       icon: '🎯',
       accent: '#5c3d7a',
-      ru: { title: 'Стратегия', short: 'Страт.', sub: 'Сценарии · SWOT · 30–60–90' },
-      en: { title: 'Strategy', short: 'Strat.', sub: 'Scenarios · SWOT · 30-60-90' }
+      ru: { title: 'Стратегия', short: 'Страт.', sub: 'Сценарии · SWOT · 6 мес.' },
+      en: { title: 'Strategy', short: 'Strat.', sub: 'Scenarios · SWOT · 6-mo plan' }
     },
     {
       id: 'downloads',
@@ -62,7 +62,7 @@
       heroMetaTop: 'Import Intelligence Platform',
       heroMetaOrg: 'ГК «ЗемлякоФФ» (ООО «Землякофф ФитоФармация»)',
       provenance: '[Открытые данные ICAMA/CIBRC/CAS] · [Гипотеза до аудита]. Без вымышленных цен.',
-      footerName: '© 2026 Скобцов Дмитрий Олегович (Dmitry Skobtsov)',
+      footerNameHtml: '© 2026 Скобцов Дмитрий Олегович <span class="fl-nowrap">(Dmitry Skobtsov)</span>',
       footerMeta: 'Import Intelligence Platform · ГК «ЗемлякоФФ» · v2.8.5 · 12.12.2026 · ZML-2026',
       footerIp: 'Все интеллектуальные права принадлежат Дмитрию',
       mapBtns: ['Все маршруты', '🚢 Море + авто', '🚢🚆 Море + Ж/Д', '🚆 Прямое Ж/Д', '🚛 Автофуры (ADR)', '⌖ Вся карта'],
@@ -71,32 +71,32 @@
       ctaTitle: 'Следующий шаг: аудит ~80 SKU и запуск квалификации',
       ctaText: 'Готов провести калибровку матрицы на фактической истории закупок ГК «ЗемлякоФФ», запустить RFI/RFQ по топ-30 заводам Китая и Индии и подготовить цепочки снабжения к выходу Невинномысска на 8 000 т/год.',
       ctaTg: '✈ Написать в Telegram (@dimasko)',
-      roadmapTitle: 'ДОРОЖНАЯ КАРТА ВХОЖДЕНИЯ · 30–60–90 ДНЕЙ',
+      roadmapTitle: 'ДОРОЖНАЯ КАРТА ВХОЖДЕНИЯ · 6 МЕСЯЦЕВ (ДО ПОСЕВНОЙ)',
       roadmap: [
-        '<strong>Дни 1–30 · Аудит ~80 SKU:</strong> Выгрузка фактических объёмов и цен за 12–24 мес., выделение позиций с 1 поставщиком, проверка ставок DG.',
-        '<strong>Дни 31–60 · Квалификация:</strong> Запрос ICAMA/CIBRC/COA/MSDS у Top-15 заводов, доставка образцов (G3/G4/G5) в лабораторию Невинномысска.',
-        '<strong>Дни 61–90 · Сплит 60/40:</strong> Параллельные тендеры CN↔IN по 18 конкурентным молекулам, перевод растворителей G5 на НПЗ РФ, тест-отгрузка IMO 6.1.'
+        '<strong>Этап 1 (Месяцы 1–2) · Аудит, сезонность и образцы:</strong> Аудит ~80 SKU с обратным расчётом от даты посевной, запрос ICAMA/CIBRC/COA/MSDS у Top-15 заводов КНР/Индии, авиа-доставка и таможня образцов (3–5 нед.).',
+        '<strong>Этап 2 (Месяцы 3–4) · Испытания, договора и фиксация:</strong> Лабораторные испытания и подтверждение рецептур (4–6 нед.), снятие несогласованности между R&amp;D и закупками, юридико-банковское согласование ВЭД-контрактов (CNY/INR/AED), фиксация цен, предоплат и слотов производства до сезонного пика КНР.',
+        '<strong>Этап 3 (Месяцы 5–6+) · Производство и доставка к посевной:</strong> Производство TC и ПАВ на заводах (30–45 дн.), бронирование DG-контейнеров (IMO 6.1/9), международная доставка Китай/Индия → РФ (35–60 дн. + таможня) с буфером 30–45 дней до старта формуляции к посевной.'
       ],
       swotTitle: 'SWOT-АНАЛИЗ · КИТАЙ / ИНДИЯ / НЕВИННОМЫССК',
-      swotLabels: { s: 'S · Сильные стороны', w: 'W · Слабые стороны', o: 'O · Возможности', t: 'T · Угрозы' },
+      swotLabels: { s: 'S · Сильные стороны', w: 'W · Слабые стороны', o: 'O · Возможности', t: 'T · Угрозы и риски' },
       swot: {
         cn: {
           s: '86% охвата каталога G1–G5, 18 верифицированных прямых заводов (Yangnong, Rainbow, Wynca), прямые регистрации ICAMA TC и расчёты в CNY.',
-          w: 'Высокая концентрация синтеза в 2 провинциях (Цзянсу и Шаньдун), зависимость от портов Шанхай/Циндао и пиков перед Китайским Новым годом.',
-          o: 'Прямые годовые контракты с Tier-1 производителями, консолидация LCL/FCL и комбинированные маршруты Море+Ж/Д и прямое Ж/Д для срочных партий.',
-          t: 'Зимне-экологические остановки химических парков, колебания цен на жёлтый фосфор и фосген, удорожание фрахта по опасным грузам IMO 6.1/9.'
+          w: 'Длинный полный цикл (образцы + испытания + договор + производство + доставка = 5–6 мес.), внутренняя бюрократия согласования контрактов и риск несогласованности протоколов испытаний между закупками и лабораторией.',
+          o: 'Прямые годовые контракты с Tier-1 производителями, раннее бронирование слотов до Китайского Нового года и комбинированные маршруты Море+Ж/Д и прямое Ж/Д для срочных партий.',
+          t: 'Опоздание к посевной из-за сдвига сроков испытаний, затяжной бюрократии валютного/контрактного комплаенса, зимне-экологических остановок химпарков Цзянсу/Шаньдуна и удорожания DG-фрахта IMO 6.1/9.'
         },
         in: {
           s: '12 прямых заводов (UPL, Meghmani, Tagros, Unitop, Sterling) — сильные позиции в пиретроидах, триазолах, 2,4-Д, метрибузине и линейке ПАВ.',
-          w: 'Более узкий ассортимент по сравнению с КНР (14% базового каталога), длиннее плечо через Нава-Шева/Мундра и комплаенс расчётов в INR/AED.',
+          w: 'Длинный срок доставки образцов и партий через Нава-Шева/Мундра (45–65 дн.), сложный комплаенс расчётов в INR/AED и бюрократия при согласовании новых спецификаций и испытаний.',
           o: '18 точек переговорного рычага CN↔IN: параллельные тендеры позволяют снижать цену китайских поставщиков и диверсифицировать риски 60/40.',
-          t: 'Муссонные ограничения логистики (июнь–сентябрь), перегрузка портов Западной Индии и зависимость части индийских заводов от китайских интермедиатов.'
+          t: 'Срыв сроков под посевную из-за муссонов (VI–IX), перегрузки портов Западной Индии, несогласованности лабораторных подтверждений и зависимости части заводов от китайских интермедиатов.'
         },
         rf: {
           s: 'Запуск собственной площадки в Невинномысске (июль 2027, до 8 000 т/год жидких форм) снимает зависимость от толлинга ЕС по запрещённым там д.в.',
-          w: 'Необходимость заранее квалифицировать в лаборатории 30+ азиатских д.в. и ПАВ и отладить круглогодичный приём опасных грузов (DG).',
+          w: 'Жёсткий дефицит времени на лабораторную квалификацию 30+ азиатских д.в. и ПАВ, риск бюрократии и несогласованности графиков испытаний между R&amp;D, производством и ВЭД.',
           o: 'Перевод базовых растворителей G5 на российские НПЗ и переход на прямые закупки технических субстанций (TC) с ростом маржинальности.',
-          t: 'Сдвиг сроков лабораторной квалификации образцов перед сезоном 2027/28 и кассовый разрыв при росте потока до 300+ контейнеров/год.'
+          t: 'Срыв окна посевной 2028 при задержке подтверждения образцов, затягивании подписания ВЭД-договоров, сроков производства/доставки из Азии и кассовом разрыве на объёме 300+ конт./год.'
         }
       }
     },
@@ -115,7 +115,7 @@
       heroMetaTop: 'Import Intelligence Platform',
       heroMetaOrg: 'Zemlyakoff Group (Zemlyakoff Phytopharmacy LLC)',
       provenance: '[Open ICAMA/CIBRC/CAS Data] · [Pre-audit Hypothesis]. Zero fabricated pricing.',
-      footerName: '© 2026 Dmitry Skobtsov',
+      footerNameHtml: '© 2026 <span class="fl-nowrap">Dmitry Skobtsov</span>',
       footerMeta: 'Import Intelligence Platform · Zemlyakoff Group · v2.8.5 · 12.12.2026 · ZML-2026',
       footerIp: 'All intellectual property rights belong to Dmitry',
       mapBtns: ['All routes', '🚢 Sea + Truck', '🚢🚆 Sea + Rail', '🚆 Direct Rail', '🚛 ADR Truck', '⌖ Full map'],
@@ -124,32 +124,32 @@
       ctaTitle: 'Next Step: ~80 SKU Audit & Supplier Qualification',
       ctaText: 'Ready to calibrate the procurement matrix against Zemlyakoff actual purchase history, launch RFI/RFQ across top-30 CN/IN plants, and prepare supply chains for the 8,000 t/yr Nevinnomyssk launch.',
       ctaTg: '✈ Message on Telegram (@dimasko)',
-      roadmapTitle: 'ONBOARDING ROADMAP · 30–60–90 DAYS',
+      roadmapTitle: 'ONBOARDING ROADMAP · 6-MONTH PRE-SEASON CYCLE',
       roadmap: [
-        '<strong>Days 1–30 · ~80 SKU Audit:</strong> Extract 12–24m actual volumes & prices, flag single-source actives, benchmark DG freight rates.',
-        '<strong>Days 31–60 · Qualification:</strong> Collect ICAMA/CIBRC/COA/MSDS from Top-15 plants, ship lab samples (G3/G4/G5) to Nevinnomyssk.',
-        '<strong>Days 61–90 · 60/40 Split:</strong> Run parallel CN↔IN tenders across 18 leverage molecules, localize G5 solvents in RF, execute IMO 6.1 trial shipment.'
+        '<strong>Phase 1 (Months 1–2) · Audit, Seasonality & Samples:</strong> Audit ~80 SKUs counting backward from the sowing window, collect ICAMA/CIBRC/COA/MSDS from Top-15 CN/IN plants, air-ship & clear lab samples (3–5 wks).',
+        '<strong>Phase 2 (Months 3–4) · Lab Trials, Contracting & Lock-in:</strong> Run formulation lab trials & sign-offs (4–6 wks), align R&amp;D and procurement protocols, complete legal/banking approval of foreign-trade contracts (CNY/INR/AED), lock prices, prepayments & plant slots before CN peak season.',
+        '<strong>Phase 3 (Months 5–6+) · Production & Delivery Before Sowing:</strong> Technical active & surfactant production (30–45 d), DG container booking (IMO 6.1/9), CN/IN → RF transit & customs (35–60 d) with a 30–45 day buffer before pre-sowing formulation.'
       ],
       swotTitle: 'SWOT ANALYSIS · CHINA / INDIA / NEVINNOMYSSK',
-      swotLabels: { s: 'S · Strengths', w: 'W · Weaknesses', o: 'O · Opportunities', t: 'T · Threats' },
+      swotLabels: { s: 'S · Strengths', w: 'W · Weaknesses', o: 'O · Opportunities', t: 'T · Threats & Risks' },
       swot: {
         cn: {
           s: '86% catalog coverage across G1–G5, 18 verified direct plants (Yangnong, Rainbow, Wynca), direct ICAMA TC registrations, and CNY settlements.',
-          w: 'High synthesis concentration in Jiangsu & Shandong, reliance on Shanghai/Qingdao ports, and pre-CNY production bottlenecks.',
-          o: 'Direct annual contracts with Tier-1 plants, FCL/LCL consolidation, and multi-modal Sea+Rail or Direct Rail for urgent shipments.',
-          t: 'Winter environmental shutdowns in chemical parks, yellow phosphorus & phosgene price swings, and IMO 6.1/9 DG freight surcharges.'
+          w: 'Long end-to-end cycle (samples + trials + contracts + production + transit = 5–6 mos), internal contracting bureaucracy, and risk of R&amp;D vs procurement misalignment on trial protocols.',
+          o: 'Direct annual contracts with Tier-1 plants, early slot booking before Chinese New Year, and Sea+Rail or Direct Rail for urgent batches.',
+          t: 'Missing the sowing window due to trial delays, legal/FX compliance bureaucracy, winter environmental shutdowns in Jiangsu/Shandong, and IMO 6.1/9 DG freight hikes.'
         },
         in: {
           s: '12 direct plants (UPL, Meghmani, Tagros, Unitop, Sterling) — strong leadership in pyrethroids, triazoles, 2,4-D, metribuzin, and surfactants.',
-          w: 'Narrower core catalog coverage vs China (14% baseline), longer transit via Nhava Sheva/Mundra, and INR/AED settlement compliance.',
+          w: 'Longer sample & cargo lead times via Nhava Sheva/Mundra (45–65 d), INR/AED settlement compliance, and bureaucracy around spec & lab trial sign-offs.',
           o: '18 CN↔IN competitive leverage SKUs: dual tenders compress Chinese pricing and enable resilient 60/40 multi-sourcing.',
-          t: 'Monsoon logistics delays (Jun–Sep), West India port congestion, and reliance of some Indian formulators on Chinese intermediates.'
+          t: 'Missing the sowing season due to monsoon delays (Jun–Sep), West India port congestion, misaligned lab confirmations, and reliance on Chinese intermediates.'
         },
         rf: {
           s: 'July 2027 Nevinnomyssk launch (up to 8,000 t/yr liquid formulations) removes dependence on EU tolling for EU-restricted actives.',
-          w: 'Requires pre-launch lab qualification of 30+ Asian actives & surfactants plus year-round DG receiving and storage readiness.',
+          w: 'Tight timeline to qualify 30+ Asian actives & surfactants in the lab, internal bureaucracy, and risk of misaligned trial schedules across R&amp;D, plant, and FEA.',
           o: 'Shift bulk G5 solvents to Russian refineries and source technical-grade actives (TC) directly to expand formulation margins.',
-          t: 'Sample qualification delays ahead of the 2027/28 season and working-capital stretch as volume scales to 300+ containers/year.'
+          t: 'Missing the 2028 sowing window if sample approvals, contract signing, or Asian production/shipping slip, plus working-capital pressure at 300+ containers/year.'
         }
       }
     }
@@ -170,20 +170,33 @@
     return window.matchMedia('(max-width: 860px)').matches;
   }
 
-  function patchMapRendering() {
-    if (typeof window.ROUTE_STYLES === 'object' && window.ROUTE_STYLES.direct_rail) {
-      window.ROUTE_STYLES.direct_rail.dashed = true;
-      window.ROUTE_STYLES.direct_rail.dashType = 'dashed';
-    }
+  /* Access top-level let bindings (gMap, GMapLibs, ROUTE_STYLES) directly — NOT via window.* */
+  function getMapInstance() {
+    try { return (typeof gMap !== 'undefined' && gMap) ? gMap : null; } catch (_) { return null; }
+  }
 
-    // Crisp unmistakable dashes (22px spacing, short 2.4px stroke) so overlapping routes stay dashed
+  function getMapLibs() {
+    try { return (typeof GMapLibs !== 'undefined' && GMapLibs) ? GMapLibs : null; } catch (_) { return null; }
+  }
+
+  /* ── ITEM 1 & 2: MAX ZOOMED-OUT REGION VIEW + TRUE DASHED DIRECT RAIL ── */
+  function patchMapRendering() {
+    try {
+      if (typeof ROUTE_STYLES !== 'undefined' && ROUTE_STYLES && ROUTE_STYLES.direct_rail) {
+        ROUTE_STYLES.direct_rail.dashed = true;
+        ROUTE_STYLES.direct_rail.dashType = 'dashed';
+      }
+    } catch (_) {}
+
+    // Explicit scale: 2 with short M 0,-2 0,2 (8px dash) and 18px repeat (10px clear gap!)
+    // Prevents Google Maps from multiplying path by strokeWeight (4.0) which turned dashes solid!
     window.buildPolylineIcons = function (st, opacity) {
       var op = (opacity == null) ? 1 : opacity;
       if (!st.dashed) {
         return [{
           icon: {
             path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
-            scale: 2.6,
+            scale: 2.5,
             strokeColor: st.color,
             strokeOpacity: op,
             fillColor: st.color,
@@ -196,7 +209,8 @@
       if (st.dashType === 'dotted') {
         return [{
           icon: {
-            path: 'M 0,-0.4 0,0.4',
+            path: 'M 0,-0.5 0,0.5',
+            scale: 1.4,
             strokeOpacity: op,
             strokeWeight: 3.4,
             strokeColor: st.color
@@ -207,61 +221,43 @@
       }
       return [{
         icon: {
-          path: 'M 0,-1.2 0,1.2',
+          path: 'M 0,-2 0,2',
+          scale: 2,
           strokeOpacity: op,
-          strokeWeight: 3.2,
+          strokeWeight: 3.0,
           strokeColor: st.color
         },
         offset: '0',
-        repeat: '22px'
+        repeat: '18px'
       }];
     };
   }
 
-  function fitMapWithMargin() {
+  function zoomOutWideView() {
     try {
-      if (!window.gMap || !window.GMapLibs) return;
-      window.gMap.setOptions({ minZoom: 1 });
-      window.google.maps.event.trigger(window.gMap, 'resize');
-
-      const routes = (typeof window.getFilteredRoutes === 'function') ? window.getFilteredRoutes() : [];
-      const bounds = new window.GMapLibs.LatLngBounds();
-      let hasPts = false;
-
-      if (routes.length) {
-        routes.forEach(r => {
-          (r.waypoints || []).forEach(pt => {
-            bounds.extend({ lat: pt[0], lng: pt[1] });
-            hasPts = true;
-          });
-        });
+      const map = getMapInstance();
+      if (!map) return;
+      map.setOptions({ minZoom: 1 });
+      if (window.google && window.google.maps) {
+        window.google.maps.event.trigger(map, 'resize');
       }
-
-      if (!hasPts) {
-        bounds.extend({ lat: 8, lng: 12 });
-        bounds.extend({ lat: 62, lng: 132 });
+      if (isMobile()) {
+        // Maximum zoomed-out panoramic Eurasia trade corridor view (Europe + RF + India + China with margin)
+        map.setCenter({ lat: 38, lng: 76 });
+        map.setZoom(1.65);
       } else {
-        const ne = bounds.getNorthEast();
-        const sw = bounds.getSouthWest();
-        const dLat = Math.max(7, (ne.lat() - sw.lat()) * 0.18);
-        const dLng = Math.max(12, (ne.lng() - sw.lng()) * 0.14);
-        bounds.extend({ lat: Math.min(72, ne.lat() + dLat), lng: Math.min(148, ne.lng() + dLng) });
-        bounds.extend({ lat: Math.max(2, sw.lat() - dLat), lng: Math.max(4, sw.lng() - dLng) });
+        map.setCenter({ lat: 39, lng: 76 });
+        map.setZoom(2.6);
       }
-
-      window.gMap.fitBounds(bounds, { top: 20, right: 16, bottom: 20, left: 16 });
-      window.google.maps.event.addListenerOnce(window.gMap, 'idle', () => {
-        const maxZ = isMobile() ? 3 : 4;
-        if (window.gMap.getZoom() > maxZ) window.gMap.setZoom(maxZ);
-      });
     } catch (_) {}
   }
 
   function refreshGoogleMap() {
     const run = () => {
       try {
+        patchMapRendering();
         if (typeof window.renderLogisticsMap === 'function') window.renderLogisticsMap();
-        fitMapWithMargin();
+        zoomOutWideView();
       } catch (_) {}
     };
     requestAnimationFrame(run);
@@ -294,15 +290,26 @@
       if (orgEl) orgEl.textContent = T.heroMetaOrg;
     }
 
+    // Item 5: Never break "(Dmitry Skobtsov)" across lines
     const footer = document.querySelector('.footer-legal');
     if (footer) {
       footer.innerHTML = `
-        <div class="fl-name">${T.footerName}</div>
+        <div class="fl-name">${T.footerNameHtml}</div>
         <div class="fl-meta">${T.footerMeta}</div>
         <div class="fl-ip">${T.footerIp}</div>
       `;
     }
 
+    // Update KPI cell #8 label (30-60-90 -> 6 мес.)
+    const kpiCells = document.querySelectorAll('.kpi-strip .kpi-cell');
+    if (kpiCells[7]) {
+      const v = kpiCells[7].querySelector('.kpi-val');
+      const l = kpiCells[7].querySelector('.kpi-lbl');
+      if (v) v.innerHTML = lang === 'en' ? '6 <span>mos</span>' : '6 <span>мес.</span>';
+      if (l) l.textContent = lang === 'en' ? 'Pre-sowing onboarding & trials cycle' : 'Полный цикл вхождения до посевной';
+    }
+
+    // Item 3 & 4: Rich 4-quadrant SWOT + realistic 6-month roadmap
     const renderSwot = (data) => `
       <div class="swot-grid">
         <div class="swot-box sw-s"><div class="swot-box-hd">${T.swotLabels.s}</div>${data.s}</div>
@@ -317,6 +324,13 @@
     if (swCn) swCn.innerHTML = renderSwot(T.swot.cn);
     if (swIn) swIn.innerHTML = renderSwot(T.swot.in);
     if (swRf) swRf.innerHTML = renderSwot(T.swot.rf);
+
+    const stratTitleSpan = document.querySelector('#strategy .sec-title span[data-ru]');
+    if (stratTitleSpan) {
+      stratTitleSpan.setAttribute('data-ru', 'Сценарии 2026 → 2027, SWOT и план 6 мес.');
+      stratTitleSpan.setAttribute('data-en', '2026 → 2027 Scenarios, SWOT & 6-Mo Plan');
+      stratTitleSpan.textContent = lang === 'en' ? '2026 → 2027 Scenarios, SWOT & 6-Mo Plan' : 'Сценарии 2026 → 2027, SWOT и план 6 мес.';
+    }
 
     const mapBtns = document.querySelectorAll('.map-controls .map-mode-btn');
     mapBtns.forEach((btn, i) => {
@@ -688,8 +702,9 @@
       if (typeof window[fnName] === 'function') {
         const orig = window[fnName];
         window[fnName] = function () {
+          patchMapRendering();
           const res = orig.apply(this, arguments);
-          setTimeout(fitMapWithMargin, 60);
+          setTimeout(zoomOutWideView, 70);
           return res;
         };
       }
@@ -735,11 +750,10 @@
     let tries = 0;
     const timer = setInterval(() => {
       tries++;
-      if (window.gMap && window.GMapLibs) {
+      if (getMapInstance() && getMapLibs()) {
         clearInterval(timer);
-        patchMapRendering();
         refreshGoogleMap();
-      } else if (tries > 40) {
+      } else if (tries > 50) {
         clearInterval(timer);
       }
     }, 250);
