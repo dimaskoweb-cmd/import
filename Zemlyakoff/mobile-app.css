@@ -1,23 +1,114 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   ZEMLYAKOFF IMPORT INTELLIGENCE — MOBILE APP-SHELL v2 (<= 860px)
+   ZEMLYAKOFF IMPORT INTELLIGENCE — MOBILE APP-SHELL + GLOBAL POLISH v3
    Loaded AFTER inline <style> so cascade & specificity always win cleanly.
-   Desktop (> 860px) remains 100% untouched.
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* Desktop: hide all mobile-only chrome, keep sticky-map wrapper transparent */
+/* Global: Symmetrical Footer & 4-quadrant SWOT styling (Desktop + Mobile) */
+.footer-legal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  line-height: 1.45;
+  padding: 22px 16px;
+}
+
+.footer-legal .fl-name {
+  color: var(--bright);
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.footer-legal .fl-meta {
+  color: var(--dim);
+  font-size: 10.5px;
+}
+
+.footer-legal .fl-ip {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+}
+
+/* Rich 4-quadrant SWOT grid (visible cleanly on Desktop + Mobile) */
+.swot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.swot-box {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 7px;
+  padding: 9px 11px;
+  font-size: 12px;
+  line-height: 1.44;
+  color: var(--text);
+}
+
+.swot-box.sw-s { border-left-color: var(--green); }
+.swot-box.sw-w { border-left-color: var(--amber); }
+.swot-box.sw-o { border-left-color: var(--blue); }
+.swot-box.sw-t { border-left-color: var(--red); }
+
+.swot-box-hd {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.swot-box.sw-s .swot-box-hd { color: var(--green); }
+.swot-box.sw-w .swot-box-hd { color: var(--amber); }
+.swot-box.sw-o .swot-box-hd { color: var(--blue); }
+.swot-box.sw-t .swot-box-hd { color: var(--red); }
+
+/* Never let blur-lock overlap SWOT / Strategy text */
+#strat-steps-inner .blur-lock {
+  position: static;
+  margin-top: 12px;
+  padding: 10px 0 0;
+  background: transparent;
+}
+
+/* Desktop: hide mobile-only chrome, keep wrappers transparent */
+.mob-nav-row1,
+.mob-nav-row2,
 .mob-promo-toggle,
 .mob-nav-back,
 .mob-hub,
 .mob-context-toggle,
-.mob-swipe-hint,
 .mob-bottom-nav,
 .mob-geo-tabs,
-.mob-map-collapse {
+.mob-map-collapse,
+.mob-lev-more {
   display: none;
 }
 
 .mob-sticky-map-box {
   display: contents;
+}
+
+/* Clean 2-line hero-meta (no awkward mid-name line breaks) */
+.hero-meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hero-meta-org {
+  color: var(--bright);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
 }
 
 @media (max-width: 860px) {
@@ -31,20 +122,54 @@
     display: none;
   }
 
-  /* ── COMPACT FIXED TOP NAV ─────────────────────────────────────────── */
+  /* ── 2-ROW FIXED TOP NAV: BRAND ON ROW 1, RU/EN + CODE BELOW ON ROW 2 ── */
   body.mob-shell .nav {
-    height: 50px;
-    padding: 0 10px;
-    gap: 6px;
+    height: auto;
+    min-height: 78px;
+    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     z-index: 1000;
   }
 
+  body.mob-shell .mob-nav-row1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 40px;
+    padding: 6px 12px;
+    gap: 8px;
+  }
+
+  body.mob-shell .mob-nav-row2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 12px 6px;
+    background: var(--ink2);
+    border-top: 1px solid var(--line);
+    gap: 8px;
+  }
+
   body.mob-shell .nav-brand {
-    font-size: 11px;
-    letter-spacing: 0.06em;
+    margin-right: 0;
+    font-size: 12px;
+    letter-spacing: 0.08em;
     gap: 6px;
-    min-width: 0;
-    overflow: hidden;
+    justify-content: center;
+    text-align: center;
+  }
+
+  body.mob-shell:not([data-mob-view="home"]) .mob-nav-row1 {
+    justify-content: space-between;
+  }
+
+  body.mob-shell:not([data-mob-view="home"]) .nav-brand {
+    flex: 1;
+    justify-content: flex-end;
+    font-size: 11px;
   }
 
   body.mob-shell .nav-brand span {
@@ -59,20 +184,19 @@
     display: none !important;
   }
 
-  /* Back button inside top nav when inside a section */
   body.mob-shell:not([data-mob-view="home"]) .mob-nav-back {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     flex-shrink: 0;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     color: var(--bright);
     background: var(--ink2);
     border: 1px solid var(--line);
     border-radius: 6px;
-    padding: 5px 9px;
+    padding: 4px 9px;
     cursor: pointer;
   }
 
@@ -86,19 +210,20 @@
   }
 
   body.mob-shell .lang-btn {
-    padding: 4px 7px;
-    font-size: 10px;
+    padding: 4px 10px;
+    font-size: 10.5px;
+    font-weight: 600;
   }
 
   body.mob-shell .mob-promo-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     flex-shrink: 0;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 600;
-    padding: 5px 8px;
+    padding: 4px 10px;
     border-radius: 6px;
     border: 1px solid var(--blue);
     background: var(--blue-dim);
@@ -118,10 +243,10 @@
     color: var(--white);
   }
 
-  /* ── COLLAPSIBLE PROMO DRAWER (HIDDEN BY DEFAULT!) ─────────────────── */
+  /* ── COLLAPSIBLE PROMO DRAWER (HIDDEN BY DEFAULT) ──────────────────── */
   body.mob-shell .promo-bar {
     display: none !important;
-    top: 50px;
+    top: 78px;
     padding: 10px 12px 12px;
     gap: 8px;
     z-index: 999;
@@ -170,7 +295,7 @@
 
   /* ── MAIN CONTAINER + BOTTOM NAV CLEARANCE ─────────────────────────── */
   body.mob-shell .main {
-    padding-top: 50px;
+    padding-top: 80px;
     padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   }
 
@@ -178,7 +303,7 @@
     padding: 0 12px;
   }
 
-  /* ── PERMANENT BOTTOM NAVIGATION BAR ───────────────────────────────── */
+  /* ── PERMANENT BOTTOM NAVIGATION BAR (NO HORIZONTAL SCROLL) ────────── */
   body.mob-shell .mob-bottom-nav {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -208,7 +333,6 @@
     color: var(--muted);
     cursor: pointer;
     min-width: 0;
-    transition: color 0.14s ease, border-color 0.14s ease;
   }
 
   .mob-bnav-ico {
@@ -236,7 +360,7 @@
     font-weight: 700;
   }
 
-  /* ── VIEW ROUTING: STRICTLY SHOW ONLY ACTIVE SCREEN ────────────────── */
+  /* ── VIEW ROUTING ──────────────────────────────────────────────────── */
   body.mob-shell[data-mob-view="home"] .section,
   body.mob-shell[data-mob-view="home"] .footer-cta {
     display: none;
@@ -256,29 +380,37 @@
   body.mob-shell[data-mob-view="cta"] #cta {
     display: block;
     border-top: 0;
-    padding: 12px 0 24px;
+    padding: 12px 0 22px;
   }
 
   body.mob-shell[data-mob-view="markets"] #markets {
     padding-top: 0;
   }
 
-  /* ── FIRST SCREEN (HOME): CLEAN CONTEXT + 6 SECTION KEYS ───────────── */
+  /* ── FIRST SCREEN (HOME): CONTEXT + 6 KEYS ─────────────────────────── */
   body.mob-shell .hero {
-    padding: 14px 0 20px;
+    padding: 14px 0 18px;
     border-bottom: 0;
   }
 
   body.mob-shell .hero-meta {
-    font-size: 9px;
-    letter-spacing: 0.09em;
-    margin-bottom: 8px;
+    align-items: flex-start;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
     gap: 8px;
   }
 
   body.mob-shell .hero-meta::before {
     width: 16px;
+    margin-top: 7px;
     flex-shrink: 0;
+  }
+
+  body.mob-shell .hero-meta-org {
+    font-size: clamp(9.5px, 2.9vw, 11.5px);
+    white-space: nowrap;
+    line-height: 1.3;
   }
 
   body.mob-shell .hero-title {
@@ -298,7 +430,6 @@
     margin-top: 4px;
   }
 
-  /* Compact 2x2 KPI highlight strip */
   body.mob-shell .kpi-strip {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -328,7 +459,6 @@
     line-height: 1.28;
   }
 
-  /* 6-Key App Grid on First Screen */
   body.mob-shell .mob-hub {
     display: block;
     margin-top: 14px;
@@ -404,7 +534,6 @@
     color: var(--dim);
   }
 
-  /* Collapsible Context & Passport Drawer */
   body.mob-shell .mob-context-toggle {
     display: flex;
     align-items: center;
@@ -452,7 +581,7 @@
     padding: 13px 14px;
   }
 
-  /* ── SECTION 01 (GEOGRAPHY): PINNED STICKY MAP + SCROLLABLE PANEL BELOW ── */
+  /* ── SECTION 01 (GEOGRAPHY): STICKY MAP + WRAPPED CONTROLS (0 HORIZONTAL SCROLL) ── */
   body.mob-shell #markets .container {
     padding: 0;
   }
@@ -477,11 +606,10 @@
     display: none;
   }
 
-  /* Sticky Map Viewport pinned directly below top nav */
   body.mob-shell .mob-sticky-map-box {
     display: block;
     position: sticky;
-    top: 50px;
+    top: 78px;
     z-index: 850;
     background: var(--ink);
     border-bottom: 1.5px solid var(--line);
@@ -489,41 +617,36 @@
     padding: 7px 10px 8px;
   }
 
+  /* Zero horizontal scroll: clean compact wrapped grid for map buttons */
   body.mob-shell .mob-sticky-map-box .map-controls {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    gap: 5px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
     margin-bottom: 7px;
-    padding-bottom: 1px;
-    align-items: center;
-  }
-
-  body.mob-shell .mob-sticky-map-box .map-controls::-webkit-scrollbar {
-    display: none;
+    overflow: visible;
   }
 
   body.mob-shell .mob-sticky-map-box .map-mode-btn {
-    flex: none;
+    font-size: 9.5px;
+    padding: 5px 4px;
+    text-align: center;
     white-space: nowrap;
-    font-size: 10px;
-    padding: 5px 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   body.mob-shell .mob-sticky-map-box #map-dest-select {
-    flex: none;
+    grid-column: 1 / 3;
     margin-left: 0 !important;
+    width: 100%;
     height: 28px;
     font-size: 10.5px;
-    padding: 2px 7px;
-    max-width: 175px;
+    padding: 2px 6px;
   }
 
   body.mob-shell #logistics-map {
-    height: 225px !important;
+    height: 215px !important;
     border-radius: 8px;
-    transition: height 0.2s ease;
   }
 
   body.mob-shell .mob-sticky-map-box.is-collapsed #logistics-map,
@@ -531,7 +654,6 @@
     display: none;
   }
 
-  /* 3-tab bar directly under pinned map: Routes | Clusters | SKUs */
   body.mob-shell .mob-geo-tabs {
     display: flex;
     align-items: center;
@@ -577,10 +699,8 @@
     cursor: pointer;
   }
 
-  /* Content scrolling BELOW the pinned map */
   body.mob-shell #markets .map-legend,
   body.mob-shell #markets #cluster-detail-box,
-  body.mob-shell #markets .route-mini-table,
   body.mob-shell #markets .grid-map-layout > .card,
   body.mob-shell #markets .filter-bar,
   body.mob-shell #markets .blur-wrap {
@@ -593,12 +713,6 @@
     overflow: visible !important;
   }
 
-  body.mob-shell #markets .route-mini-table {
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  /* Sub-tab visibility inside Geography */
   body.mob-shell[data-geo-tab="routes"] #markets .grid-map-layout > .card,
   body.mob-shell[data-geo-tab="routes"] #markets .filter-bar,
   body.mob-shell[data-geo-tab="routes"] #markets .blur-wrap {
@@ -642,7 +756,7 @@
     border-top: 1px dashed var(--line);
   }
 
-  /* Route mini-table -> crisp mobile cards */
+  /* Route mini-table -> crisp cards */
   body.mob-shell .route-mini-table,
   body.mob-shell .route-mini-table tbody,
   body.mob-shell .route-mini-table tr,
@@ -689,7 +803,7 @@
     font-weight: 600;
   }
 
-  /* ── SECTION HEADERS (SECTIONS 02–06) ──────────────────────────────── */
+  /* ── SECTION HEADERS ───────────────────────────────────────────────── */
   body.mob-shell .sec-header {
     gap: 8px;
     margin-bottom: 14px;
@@ -750,7 +864,7 @@
     font-size: 10.5px;
   }
 
-  /* ── DATA TABLES -> MOBILE CARDS ───────────────────────────────────── */
+  /* ── DATA TABLES -> MOBILE CARDS (ZERO HORIZONTAL SCROLL) ──────────── */
   body.mob-shell .table-wrap {
     overflow: visible;
     border: 0;
@@ -815,13 +929,6 @@
     padding-bottom: 6px;
   }
 
-  body.mob-shell #sku-tbody td:nth-child(4)::before {
-    content: "ПРЕПАРАТЫ: ";
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    color: var(--muted);
-  }
-
   body.mob-shell #mfr-tbody td:nth-child(1) {
     font-size: 14px;
     padding-bottom: 6px;
@@ -834,7 +941,7 @@
   }
 
   body.mob-shell #mfr-tbody td:nth-child(5)::before {
-    content: "РЕЙТИНГ K-SCORE";
+    content: "K-SCORE";
     font-family: var(--font-mono);
     font-size: 9.5px;
     color: var(--muted);
@@ -852,49 +959,55 @@
     padding-bottom: 6px;
   }
 
-  /* ── LEVERAGE SWIPE CAROUSEL ───────────────────────────────────────── */
-  body.mob-shell .mob-swipe-hint {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    color: var(--muted);
-    margin: -4px 0 8px;
-  }
-
+  /* ── LEVERAGE LIST (VERTICAL, NO HORIZONTAL SCROLL, EXPANDABLE) ────── */
   body.mob-shell .lev-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 10px;
-    margin-bottom: 14px;
-    padding-bottom: 6px;
-    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+    overflow: visible;
   }
 
-  body.mob-shell .lev-card {
-    flex: 0 0 245px;
-    scroll-snap-align: start;
-  }
-
-  /* ── TABS, CARDS, DOWNLOADS, CONTACTS, MODAL ───────────────────────── */
-  body.mob-shell .tab-strip {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 2px;
-    margin-bottom: 12px;
-  }
-
-  body.mob-shell .tab-strip::-webkit-scrollbar {
+  body.mob-shell .lev-grid.mob-collapsed .lev-card:nth-child(n+5) {
     display: none;
   }
 
-  body.mob-shell .tab-btn {
-    flex: none;
-    white-space: nowrap;
-    padding: 7px 11px;
+  body.mob-shell .mob-lev-more {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--blue);
+    background: var(--blue-dim);
+    color: var(--blue);
+    font-family: var(--font-mono);
     font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  /* ── TABS (WRAPPED GRID, ZERO HORIZONTAL SCROLL) ───────────────────── */
+  body.mob-shell .tab-strip {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  body.mob-shell .tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    white-space: normal;
+    padding: 7px 10px;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  body.mob-shell .swot-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body.mob-shell .card {
@@ -925,11 +1038,6 @@
     min-height: 42px;
   }
 
-  body.mob-shell .footer-legal {
-    padding: 16px 12px;
-    font-size: 9.5px;
-  }
-
   body.mob-shell .modal-backdrop {
     padding: 10px;
     align-items: flex-end;
@@ -942,8 +1050,10 @@
   }
 
   body.mob-shell .blur-lock {
-    margin-top: -8px;
-    padding: 8px 4px;
+    position: static;
+    margin-top: 8px;
+    padding: 6px 0;
+    background: transparent;
   }
 
   body.mob-shell .blur-lock-msg {

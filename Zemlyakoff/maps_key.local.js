@@ -6,13 +6,13 @@ window.GOOGLE_MAPS_API_KEY = "AIzaSyClgwKKCKlY_sCmqe_i9_vUcFIvAVtrmMI";
       var l = document.createElement('link');
       l.id = 'zml-mobile-css';
       l.rel = 'stylesheet';
-      l.href = 'mobile-app.css?v=2';
+      l.href = 'mobile-app.css?v=3';
       h.appendChild(l);
     }
     if (!document.getElementById('zml-mobile-js')) {
       var s = document.createElement('script');
       s.id = 'zml-mobile-js';
-      s.src = 'mobile-app.js?v=2';
+      s.src = 'mobile-app.js?v=3';
       h.appendChild(s);
     }
   }
