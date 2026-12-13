@@ -1,16 +1,23 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   ZEMLYAKOFF IMPORT INTELLIGENCE — MOBILE APP-SHELL (<= 860px)
+   ZEMLYAKOFF IMPORT INTELLIGENCE — MOBILE APP-SHELL v2 (<= 860px)
+   Loaded AFTER inline <style> so cascade & specificity always win cleanly.
    Desktop (> 860px) remains 100% untouched.
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* Hide mobile-only UI on desktop */
+/* Desktop: hide all mobile-only chrome, keep sticky-map wrapper transparent */
 .mob-promo-toggle,
+.mob-nav-back,
 .mob-hub,
-.mob-subnav,
 .mob-context-toggle,
-.mob-map-teaser,
-.mob-swipe-hint {
+.mob-swipe-hint,
+.mob-bottom-nav,
+.mob-geo-tabs,
+.mob-map-collapse {
   display: none;
+}
+
+.mob-sticky-map-box {
+  display: contents;
 }
 
 @media (max-width: 860px) {
@@ -20,57 +27,78 @@
     overflow-x: clip;
   }
 
-  .orb {
+  body.mob-shell .orb {
     display: none;
   }
 
-  /* ── COMPACT FIXED NAV ─────────────────────────────────────────────── */
-  .nav {
-    height: 52px;
-    padding: 0 12px;
-    gap: 8px;
+  /* ── COMPACT FIXED TOP NAV ─────────────────────────────────────────── */
+  body.mob-shell .nav {
+    height: 50px;
+    padding: 0 10px;
+    gap: 6px;
+    z-index: 1000;
   }
 
-  .nav-brand {
-    font-size: 11.5px;
-    letter-spacing: 0.07em;
-    gap: 7px;
+  body.mob-shell .nav-brand {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    gap: 6px;
     min-width: 0;
     overflow: hidden;
   }
 
-  .nav-brand span {
+  body.mob-shell .nav-brand span {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .nav-links,
-  .burger,
-  .mobile-menu {
+  body.mob-shell .nav-links,
+  body.mob-shell .burger,
+  body.mob-shell .mobile-menu {
     display: none !important;
   }
 
-  .lang-toggle {
+  /* Back button inside top nav when inside a section */
+  body.mob-shell:not([data-mob-view="home"]) .mob-nav-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bright);
+    background: var(--ink2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 9px;
+    cursor: pointer;
+  }
+
+  body.mob-shell:not([data-mob-view="home"]) .nav-brand-dot {
+    display: none;
+  }
+
+  body.mob-shell .lang-toggle {
     margin-left: 0;
     flex-shrink: 0;
   }
 
-  .lang-btn {
-    padding: 4px 8px;
-    font-size: 10.5px;
+  body.mob-shell .lang-btn {
+    padding: 4px 7px;
+    font-size: 10px;
   }
 
-  .mob-promo-toggle {
+  body.mob-shell .mob-promo-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     flex-shrink: 0;
     font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    padding: 5px 9px;
+    padding: 5px 8px;
     border-radius: 6px;
     border: 1px solid var(--blue);
     background: var(--blue-dim);
@@ -79,44 +107,41 @@
     white-space: nowrap;
   }
 
-  .mob-promo-toggle.is-vip {
+  body.mob-shell .mob-promo-toggle.is-vip {
     border-color: var(--purple);
     background: var(--purple-dim);
     color: var(--purple);
   }
 
-  .mob-promo-toggle.is-open {
+  body.mob-shell .mob-promo-toggle.is-open {
     background: var(--blue);
     color: var(--white);
   }
 
-  /* ── COLLAPSIBLE PROMO DRAWER ──────────────────────────────────────── */
-  .promo-bar {
-    display: none;
-    top: 52px;
+  /* ── COLLAPSIBLE PROMO DRAWER (HIDDEN BY DEFAULT!) ─────────────────── */
+  body.mob-shell .promo-bar {
+    display: none !important;
+    top: 50px;
     padding: 10px 12px 12px;
     gap: 8px;
-    box-shadow: 0 12px 28px rgba(26, 18, 8, 0.14);
+    z-index: 999;
+    box-shadow: 0 12px 28px rgba(26, 18, 8, 0.16);
   }
 
-  .promo-bar.mob-open {
-    display: flex;
+  body.mob-shell .promo-bar.mob-open {
+    display: flex !important;
     flex-direction: column;
     align-items: stretch;
   }
 
-  .promo-label {
-    font-size: 10px;
-  }
-
-  .promo-input-wrap {
+  body.mob-shell .promo-input-wrap {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 6px;
     width: 100%;
   }
 
-  .promo-input {
+  body.mob-shell .promo-input {
     width: 100%;
     min-width: 0;
     height: 38px;
@@ -124,7 +149,7 @@
     padding: 6px 10px;
   }
 
-  .promo-btn {
+  body.mob-shell .promo-btn {
     height: 38px;
     padding: 0 12px;
     font-size: 11px;
@@ -133,126 +158,91 @@
     justify-content: center;
   }
 
-  .promo-btn-ghost {
+  body.mob-shell .promo-btn-ghost {
     grid-column: 1 / -1;
     height: 34px;
   }
 
-  .access-badge {
+  body.mob-shell .access-badge {
     margin-left: 0;
     align-self: flex-start;
   }
 
-  /* ── MAIN APP CONTAINER ────────────────────────────────────────────── */
-  .main {
-    padding-top: 52px;
+  /* ── MAIN CONTAINER + BOTTOM NAV CLEARANCE ─────────────────────────── */
+  body.mob-shell .main {
+    padding-top: 50px;
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   }
 
-  .container {
-    padding: 0 14px;
+  body.mob-shell .container {
+    padding: 0 12px;
   }
 
-  /* ── STICKY SUB-NAVIGATION (WHEN INSIDE A SECTION) ─────────────────── */
-  .mob-subnav {
-    position: sticky;
-    top: 52px;
-    z-index: 950;
-    background: rgba(250, 247, 242, 0.97);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-    padding: 8px 12px;
-    display: none;
-    flex-direction: column;
-    gap: 7px;
+  /* ── PERMANENT BOTTOM NAVIGATION BAR ───────────────────────────────── */
+  body.mob-shell .mob-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 980;
+    background: rgba(250, 247, 242, 0.98);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 16px rgba(26, 18, 8, 0.08);
+    padding: 4px 2px calc(5px + env(safe-area-inset-bottom, 0px));
   }
 
-  body.mob-shell:not([data-mob-view="home"]) .mob-subnav {
-    display: flex;
-  }
-
-  .mob-subnav-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .mob-back-btn {
+  .mob-bnav-btn {
     appearance: none;
-    display: inline-flex;
+    background: transparent;
+    border: 0;
+    border-top: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 6px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--bright);
-    background: var(--ink2);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 6px 11px;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 1px 2px;
+    color: var(--muted);
     cursor: pointer;
+    min-width: 0;
+    transition: color 0.14s ease, border-color 0.14s ease;
   }
 
-  .mob-back-btn:active {
-    background: var(--ink3);
+  .mob-bnav-ico {
+    font-size: 15px;
+    line-height: 1;
   }
 
-  .mob-cur-title {
+  .mob-bnav-lbl {
     font-family: var(--font-mono);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--blue);
-    font-weight: 600;
+    font-size: 8.2px;
+    font-weight: 500;
+    line-height: 1.1;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    max-width: 100%;
   }
 
-  .mob-pills {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 1px;
+  .mob-bnav-btn.act {
+    color: var(--blue);
+    border-top-color: var(--blue);
   }
 
-  .mob-pills::-webkit-scrollbar {
-    display: none;
+  .mob-bnav-btn.act .mob-bnav-lbl {
+    font-weight: 700;
   }
 
-  .mob-pill {
-    appearance: none;
-    flex: none;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    padding: 5px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--ink2);
-    color: var(--dim);
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .mob-pill.act {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: var(--white);
-    font-weight: 600;
-  }
-
-  /* ── VIEW ROUTING: ONLY SHOW ACTIVE SCREEN ─────────────────────────── */
+  /* ── VIEW ROUTING: STRICTLY SHOW ONLY ACTIVE SCREEN ────────────────── */
   body.mob-shell[data-mob-view="home"] .section,
   body.mob-shell[data-mob-view="home"] .footer-cta {
     display: none;
   }
 
-  body.mob-shell:not([data-mob-view="home"]) .hero {
-    display: none;
-  }
-
+  body.mob-shell:not([data-mob-view="home"]) .hero,
   body.mob-shell:not([data-mob-view="home"]) .section,
   body.mob-shell:not([data-mob-view="home"]) .footer-cta {
     display: none;
@@ -266,93 +256,97 @@
   body.mob-shell[data-mob-view="cta"] #cta {
     display: block;
     border-top: 0;
-    padding: 18px 0 36px;
+    padding: 12px 0 24px;
   }
 
-  /* ── FIRST SCREEN (HOME): CONTEXT + 6 KEYS + MAP TEASER ────────────── */
-  .hero {
-    padding: 16px 0 26px;
+  body.mob-shell[data-mob-view="markets"] #markets {
+    padding-top: 0;
+  }
+
+  /* ── FIRST SCREEN (HOME): CLEAN CONTEXT + 6 SECTION KEYS ───────────── */
+  body.mob-shell .hero {
+    padding: 14px 0 20px;
     border-bottom: 0;
   }
 
-  .hero-meta {
-    font-size: 9.5px;
-    letter-spacing: 0.1em;
-    margin-bottom: 10px;
+  body.mob-shell .hero-meta {
+    font-size: 9px;
+    letter-spacing: 0.09em;
+    margin-bottom: 8px;
     gap: 8px;
   }
 
-  .hero-meta::before {
-    width: 18px;
+  body.mob-shell .hero-meta::before {
+    width: 16px;
     flex-shrink: 0;
   }
 
-  .hero-title {
-    font-size: clamp(26px, 7.6vw, 34px);
+  body.mob-shell .hero-title {
+    font-size: clamp(24px, 7.2vw, 32px);
     line-height: 1.06;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
-  .hero-title .line3 {
-    font-size: 13.5px;
+  body.mob-shell .hero-title .line3 {
+    font-size: 13px;
     line-height: 1.38;
-    margin-top: 7px;
+    margin-top: 6px;
   }
 
-  .hero-title .line3-sub {
-    font-size: 11.5px;
+  body.mob-shell .hero-title .line3-sub {
+    font-size: 11px;
     margin-top: 4px;
   }
 
-  /* Compact 2x2 KPI highlight strip on Home (hide 5th-8th into details) */
-  .kpi-strip {
+  /* Compact 2x2 KPI highlight strip */
+  body.mob-shell .kpi-strip {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 14px;
+    margin-top: 12px;
     border-radius: 10px;
   }
 
-  .kpi-cell {
-    padding: 11px 12px;
+  body.mob-shell .kpi-cell {
+    padding: 10px 11px;
   }
 
-  .kpi-cell:nth-child(n+5) {
+  body.mob-shell .kpi-cell:nth-child(n+5) {
     display: none;
   }
 
-  .kpi-val {
-    font-size: 20px;
+  body.mob-shell .kpi-val {
+    font-size: 19px;
     margin-bottom: 2px;
   }
 
-  .kpi-val span {
-    font-size: 10px;
+  body.mob-shell .kpi-val span {
+    font-size: 9.5px;
   }
 
-  .kpi-lbl {
-    font-size: 10.5px;
-    line-height: 1.3;
+  body.mob-shell .kpi-lbl {
+    font-size: 10px;
+    line-height: 1.28;
   }
 
   /* 6-Key App Grid on First Screen */
-  .mob-hub {
+  body.mob-shell .mob-hub {
     display: block;
-    margin-top: 16px;
+    margin-top: 14px;
   }
 
   .mob-hub-kicker {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 9.5px;
     text-transform: uppercase;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.08em;
     color: var(--muted);
-    margin-bottom: 9px;
+    margin-bottom: 8px;
   }
 
   .mob-hub-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
+    gap: 8px;
   }
 
   .mob-key {
@@ -362,20 +356,18 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 6px;
-    padding: 13px 12px 12px;
+    padding: 12px 11px 11px;
     background: var(--ink2);
     border: 1px solid var(--line);
     border-top: 3px solid var(--key-accent, var(--blue));
     border-radius: 10px;
     cursor: pointer;
     color: var(--bright);
-    min-height: 88px;
+    min-height: 82px;
     box-shadow: 0 2px 6px rgba(26, 18, 8, 0.04);
-    transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
   }
 
   .mob-key:active {
-    transform: scale(0.98);
     background: var(--ink3);
   }
 
@@ -383,12 +375,11 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
     width: 100%;
   }
 
   .mob-key-ico {
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1;
   }
 
@@ -400,7 +391,7 @@
 
   .mob-key-title {
     font-family: var(--font-display);
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 700;
     line-height: 1.15;
     color: var(--bright);
@@ -408,181 +399,243 @@
 
   .mob-key-sub {
     font-family: var(--font-mono);
-    font-size: 9.5px;
-    line-height: 1.3;
+    font-size: 9.2px;
+    line-height: 1.28;
     color: var(--dim);
   }
 
-  /* Map Quick-Launch Card on First Screen */
-  .mob-map-teaser {
+  /* Collapsible Context & Passport Drawer */
+  body.mob-shell .mob-context-toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    width: 100%;
     margin-top: 12px;
-    padding: 12px 14px;
-    background: linear-gradient(135deg, var(--ink2), var(--ink3));
-    border: 1px solid var(--blue);
-    border-radius: 10px;
-    cursor: pointer;
-    text-align: left;
-    width: 100%;
-    color: var(--bright);
-  }
-
-  .mob-map-teaser-l {
-    min-width: 0;
-  }
-
-  .mob-map-teaser-kicker {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--blue);
-    font-weight: 600;
-    margin-bottom: 2px;
-  }
-
-  .mob-map-teaser-title {
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-
-  .mob-map-teaser-sub {
-    font-size: 11px;
-    color: var(--dim);
-    margin-top: 2px;
-    line-height: 1.35;
-  }
-
-  .mob-map-teaser-btn {
-    flex-shrink: 0;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 7px 11px;
-    border-radius: 7px;
-    background: var(--blue);
-    color: var(--white);
-    white-space: nowrap;
-  }
-
-  /* Collapsible Context Details & Report Passport on Home */
-  .mob-context-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 14px;
-    padding: 11px 14px;
+    padding: 10px 13px;
     background: var(--ink2);
     border: 1px solid var(--line);
     border-radius: 10px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     color: var(--bright);
     cursor: pointer;
   }
 
-  .hero-grid {
+  body.mob-shell .hero-grid {
     display: none;
     margin-top: 10px;
-    gap: 14px;
-  }
-
-  .hero-grid.mob-open {
-    display: grid;
-  }
-
-  .hero-brief {
-    font-size: 12.5px;
-    line-height: 1.58;
-  }
-
-  .author-strip {
-    margin-top: 16px;
-    padding-top: 14px;
     gap: 12px;
   }
 
-  .author-contacts {
+  body.mob-shell .hero-grid.mob-open {
+    display: grid;
+  }
+
+  body.mob-shell .hero-brief {
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  body.mob-shell .author-strip {
+    margin-top: 14px;
+    padding-top: 12px;
+    gap: 10px;
+  }
+
+  body.mob-shell .author-contacts {
     margin-left: 0;
     width: 100%;
   }
 
-  .meta-card {
-    padding: 14px 16px;
+  body.mob-shell .meta-card {
+    padding: 13px 14px;
   }
 
-  /* ── SECTION HEADERS INSIDE MOBILE VIEWS ───────────────────────────── */
-  .sec-header {
-    gap: 8px;
-    margin-bottom: 16px;
+  /* ── SECTION 01 (GEOGRAPHY): PINNED STICKY MAP + SCROLLABLE PANEL BELOW ── */
+  body.mob-shell #markets .container {
+    padding: 0;
   }
 
-  .sec-num {
-    font-size: 11px;
-    padding-top: 3px;
+  body.mob-shell #markets .sec-header {
+    display: none;
   }
 
-  .sec-title {
-    font-size: 22px;
-    line-height: 1.15;
+  body.mob-shell #markets .grid-map-layout {
+    display: block;
+    margin-bottom: 0;
   }
 
-  .access-gate {
-    margin-left: 0;
-    margin-top: 6px;
-    display: inline-flex;
+  body.mob-shell #markets .cluster-svg-wrap {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
   }
 
-  .sec-sub {
-    font-size: 11.5px;
-    line-height: 1.45;
+  body.mob-shell #markets .cluster-svg-wrap > .card-sub {
+    display: none;
   }
 
-  /* ── SECTION 01: GEOGRAPHY & MAP ───────────────────────────────────── */
-  .grid-map-layout {
-    gap: 14px;
-    margin-bottom: 18px;
+  /* Sticky Map Viewport pinned directly below top nav */
+  body.mob-shell .mob-sticky-map-box {
+    display: block;
+    position: sticky;
+    top: 50px;
+    z-index: 850;
+    background: var(--ink);
+    border-bottom: 1.5px solid var(--line);
+    box-shadow: 0 6px 18px rgba(26, 18, 8, 0.09);
+    padding: 7px 10px 8px;
   }
 
-  .cluster-svg-wrap {
-    padding: 11px;
-  }
-
-  .map-controls {
+  body.mob-shell .mob-sticky-map-box .map-controls {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
     gap: 5px;
+    margin-bottom: 7px;
+    padding-bottom: 1px;
+    align-items: center;
   }
 
-  .map-mode-btn {
-    font-size: 10.5px;
-    padding: 6px 9px;
+  body.mob-shell .mob-sticky-map-box .map-controls::-webkit-scrollbar {
+    display: none;
   }
 
-  #map-dest-select {
+  body.mob-shell .mob-sticky-map-box .map-mode-btn {
+    flex: none;
+    white-space: nowrap;
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+
+  body.mob-shell .mob-sticky-map-box #map-dest-select {
+    flex: none;
     margin-left: 0 !important;
-    width: 100%;
-    font-size: 14px;
-    height: 36px;
+    height: 28px;
+    font-size: 10.5px;
+    padding: 2px 7px;
+    max-width: 175px;
   }
 
-  #logistics-map {
-    height: 300px;
+  body.mob-shell #logistics-map {
+    height: 225px !important;
+    border-radius: 8px;
+    transition: height 0.2s ease;
   }
 
-  .map-legend {
+  body.mob-shell .mob-sticky-map-box.is-collapsed #logistics-map,
+  body.mob-shell .mob-sticky-map-box.is-collapsed .map-controls {
+    display: none;
+  }
+
+  /* 3-tab bar directly under pinned map: Routes | Clusters | SKUs */
+  body.mob-shell .mob-geo-tabs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  .mob-geo-tab {
+    appearance: none;
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 6px 4px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--ink2);
+    color: var(--dim);
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .mob-geo-tab.act {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+  }
+
+  body.mob-shell .mob-map-collapse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--ink3);
+    color: var(--bright);
+    cursor: pointer;
+  }
+
+  /* Content scrolling BELOW the pinned map */
+  body.mob-shell #markets .map-legend,
+  body.mob-shell #markets #cluster-detail-box,
+  body.mob-shell #markets .route-mini-table,
+  body.mob-shell #markets .grid-map-layout > .card,
+  body.mob-shell #markets .filter-bar,
+  body.mob-shell #markets .blur-wrap {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  body.mob-shell #markets .cluster-svg-wrap > div[style*="overflow-x"] {
+    padding: 0 12px;
+    overflow: visible !important;
+  }
+
+  body.mob-shell #markets .route-mini-table {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Sub-tab visibility inside Geography */
+  body.mob-shell[data-geo-tab="routes"] #markets .grid-map-layout > .card,
+  body.mob-shell[data-geo-tab="routes"] #markets .filter-bar,
+  body.mob-shell[data-geo-tab="routes"] #markets .blur-wrap {
+    display: none;
+  }
+
+  body.mob-shell[data-geo-tab="clusters"] #markets .map-legend,
+  body.mob-shell[data-geo-tab="clusters"] #markets .cluster-svg-wrap > div[style*="overflow-x"],
+  body.mob-shell[data-geo-tab="clusters"] #markets .filter-bar,
+  body.mob-shell[data-geo-tab="clusters"] #markets .blur-wrap {
+    display: none;
+  }
+
+  body.mob-shell[data-geo-tab="clusters"] #markets .grid-map-layout > .card {
+    margin-top: 10px;
+  }
+
+  body.mob-shell[data-geo-tab="skus"] #markets .map-legend,
+  body.mob-shell[data-geo-tab="skus"] #markets #cluster-detail-box,
+  body.mob-shell[data-geo-tab="skus"] #markets .cluster-svg-wrap > div[style*="overflow-x"],
+  body.mob-shell[data-geo-tab="skus"] #markets .grid-map-layout > .card {
+    display: none;
+  }
+
+  body.mob-shell[data-geo-tab="skus"] #markets .filter-bar {
+    margin-top: 10px;
+  }
+
+  body.mob-shell .map-legend {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 8px;
+    gap: 5px 8px;
     font-size: 9.5px;
+    margin-top: 10px;
   }
 
-  .map-legend > span:last-child {
+  body.mob-shell .map-legend > span:last-child {
     grid-column: 1 / -1;
     margin-left: 0 !important;
     padding-top: 4px;
@@ -590,32 +643,33 @@
   }
 
   /* Route mini-table -> crisp mobile cards */
-  .route-mini-table,
-  .route-mini-table tbody,
-  .route-mini-table tr,
-  .route-mini-table td {
+  body.mob-shell .route-mini-table,
+  body.mob-shell .route-mini-table tbody,
+  body.mob-shell .route-mini-table tr,
+  body.mob-shell .route-mini-table td {
     display: block;
     width: 100%;
   }
 
-  .route-mini-table thead {
+  body.mob-shell .route-mini-table thead {
     display: none;
   }
 
-  .route-mini-table tbody tr {
-    background: var(--ink);
+  body.mob-shell .route-mini-table tbody tr {
+    background: var(--ink2);
     border: 1px solid var(--line);
+    border-left: 3px solid var(--blue);
     border-radius: 8px;
-    padding: 9px 10px;
+    padding: 9px 11px;
     margin-top: 8px;
   }
 
-  .route-mini-table tbody tr.act {
+  body.mob-shell .route-mini-table tbody tr.act {
     border-color: var(--blue);
-    background: rgba(139, 105, 20, 0.06);
+    background: rgba(139, 105, 20, 0.08);
   }
 
-  .route-mini-table td {
+  body.mob-shell .route-mini-table td {
     border: 0;
     background: transparent !important;
     padding: 2px 0;
@@ -623,26 +677,52 @@
     line-height: 1.4;
   }
 
-  .route-mini-table td:nth-child(1) {
+  body.mob-shell .route-mini-table td:nth-child(1) {
     font-weight: 700;
     color: var(--bright);
-    margin-bottom: 2px;
   }
 
-  .route-mini-table td:nth-child(3) {
+  body.mob-shell .route-mini-table td:nth-child(3) {
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--blue);
     font-weight: 600;
   }
 
+  /* ── SECTION HEADERS (SECTIONS 02–06) ──────────────────────────────── */
+  body.mob-shell .sec-header {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  body.mob-shell .sec-num {
+    font-size: 11px;
+    padding-top: 3px;
+  }
+
+  body.mob-shell .sec-title {
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  body.mob-shell .access-gate {
+    margin-left: 0;
+    margin-top: 5px;
+    display: inline-flex;
+  }
+
+  body.mob-shell .sec-sub {
+    font-size: 11px;
+    line-height: 1.42;
+  }
+
   /* ── FILTERS ───────────────────────────────────────────────────────── */
-  .filter-bar {
+  body.mob-shell .filter-bar {
     padding: 10px;
     gap: 7px;
   }
 
-  .filter-input {
+  body.mob-shell .filter-input {
     width: 100%;
     min-width: 0;
     flex: 1 0 100%;
@@ -650,48 +730,48 @@
     font-size: 16px;
   }
 
-  .filter-select {
+  body.mob-shell .filter-select {
     flex: 1 1 calc(50% - 4px);
     min-width: 0;
     height: 36px;
     font-size: 12px;
   }
 
-  .filter-check {
+  body.mob-shell .filter-check {
     width: 100%;
     height: 36px;
     justify-content: flex-start;
   }
 
-  .filter-count {
+  body.mob-shell .filter-count {
     width: 100%;
     margin-left: 0;
     text-align: right;
     font-size: 10.5px;
   }
 
-  /* ── DATA TABLES (SKU / MANUFACTURERS / EXHIBITIONS) -> MOBILE CARDS ─ */
-  .table-wrap {
+  /* ── DATA TABLES -> MOBILE CARDS ───────────────────────────────────── */
+  body.mob-shell .table-wrap {
     overflow: visible;
     border: 0;
     background: transparent;
     border-radius: 0;
   }
 
-  .data-table,
-  .data-table tbody,
-  .data-table tr,
-  .data-table td {
+  body.mob-shell .data-table,
+  body.mob-shell .data-table tbody,
+  body.mob-shell .data-table tr,
+  body.mob-shell .data-table td {
     display: block;
     width: 100%;
     max-width: 100%;
   }
 
-  .data-table thead {
+  body.mob-shell .data-table thead {
     display: none;
   }
 
-  .data-table tbody tr {
+  body.mob-shell .data-table tbody tr {
     background: var(--ink2);
     border: 1px solid var(--line);
     border-left: 3px solid var(--blue);
@@ -701,7 +781,7 @@
     box-shadow: 0 1px 4px rgba(26, 18, 8, 0.04);
   }
 
-  .data-table td {
+  body.mob-shell .data-table td {
     padding: 4px 0;
     border-bottom: 1px dotted rgba(212, 200, 180, 0.7);
     font-size: 12.5px;
@@ -709,17 +789,16 @@
     white-space: normal !important;
   }
 
-  .data-table td:last-child {
+  body.mob-shell .data-table td:last-child {
     border-bottom: 0;
     padding-bottom: 0;
   }
 
-  .data-table td:first-child {
+  body.mob-shell .data-table td:first-child {
     padding-top: 0;
   }
 
-  /* SKU table specific card styling */
-  #sku-tbody td:nth-child(1) {
+  body.mob-shell #sku-tbody td:nth-child(1) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -727,58 +806,54 @@
     padding-bottom: 2px;
   }
 
-  #sku-tbody td:nth-child(1) br {
+  body.mob-shell #sku-tbody td:nth-child(1) br {
     display: none;
   }
 
-  #sku-tbody td:nth-child(2) {
+  body.mob-shell #sku-tbody td:nth-child(2) {
     font-size: 14px;
     padding-bottom: 6px;
   }
 
-  #sku-tbody td:nth-child(4)::before {
+  body.mob-shell #sku-tbody td:nth-child(4)::before {
     content: "ПРЕПАРАТЫ: ";
     font-family: var(--font-mono);
     font-size: 9.5px;
     color: var(--muted);
-    letter-spacing: 0.05em;
   }
 
-  /* Manufacturer table specific card styling */
-  #mfr-tbody td:nth-child(1) {
+  body.mob-shell #mfr-tbody td:nth-child(1) {
     font-size: 14px;
     padding-bottom: 6px;
   }
 
-  #mfr-tbody td:nth-child(5) {
+  body.mob-shell #mfr-tbody td:nth-child(5) {
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
-  #mfr-tbody td:nth-child(5)::before {
+  body.mob-shell #mfr-tbody td:nth-child(5)::before {
     content: "РЕЙТИНГ K-SCORE";
     font-family: var(--font-mono);
     font-size: 9.5px;
     color: var(--muted);
-    letter-spacing: 0.05em;
   }
 
-  /* Exhibitions table specific card styling */
-  #ex-tbody td:nth-child(1) {
+  body.mob-shell #ex-tbody td:nth-child(1) {
     font-size: 11px;
     color: var(--blue);
     border-bottom: 0;
     padding-bottom: 1px;
   }
 
-  #ex-tbody td:nth-child(2) {
+  body.mob-shell #ex-tbody td:nth-child(2) {
     font-size: 14.5px;
     padding-bottom: 6px;
   }
 
-  /* ── SECTION 02: LEVERAGE SWIPE CAROUSEL ───────────────────────────── */
-  .mob-swipe-hint {
+  /* ── LEVERAGE SWIPE CAROUSEL ───────────────────────────────────────── */
+  body.mob-shell .mob-swipe-hint {
     display: block;
     font-family: var(--font-mono);
     font-size: 9.5px;
@@ -786,98 +861,92 @@
     margin: -4px 0 8px;
   }
 
-  .lev-grid {
+  body.mob-shell .lev-grid {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     padding-bottom: 6px;
     -webkit-overflow-scrolling: touch;
   }
 
-  .lev-card {
-    flex: 0 0 250px;
+  body.mob-shell .lev-card {
+    flex: 0 0 245px;
     scroll-snap-align: start;
   }
 
-  /* ── SECTION 03/04: TABS & STRATEGY ────────────────────────────────── */
-  .tab-strip {
+  /* ── TABS, CARDS, DOWNLOADS, CONTACTS, MODAL ───────────────────────── */
+  body.mob-shell .tab-strip {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
     padding-bottom: 2px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
-  .tab-strip::-webkit-scrollbar {
+  body.mob-shell .tab-strip::-webkit-scrollbar {
     display: none;
   }
 
-  .tab-btn {
+  body.mob-shell .tab-btn {
     flex: none;
     white-space: nowrap;
-    padding: 7px 12px;
+    padding: 7px 11px;
     font-size: 11px;
   }
 
-  .card {
-    padding: 14px 15px;
+  body.mob-shell .card {
+    padding: 13px 14px;
   }
 
-  /* ── SECTION 05: DOWNLOADS ─────────────────────────────────────────── */
-  #downloads .dl-btn,
-  #downloads .cta-btn {
+  body.mob-shell #downloads .dl-btn,
+  body.mob-shell #downloads .cta-btn {
     width: 100%;
     min-height: 40px;
   }
 
-  #data-export-btns {
+  body.mob-shell #data-export-btns {
     width: 100%;
   }
 
-  /* ── SECTION 06: CONTACTS ──────────────────────────────────────────── */
-  .footer-cta {
+  body.mob-shell .footer-cta {
     text-align: left;
   }
 
-  .footer-cta h2 {
-    font-size: 24px !important;
+  body.mob-shell .footer-cta h2 {
+    font-size: 23px !important;
     line-height: 1.18;
   }
 
-  .footer-cta .cta-btn {
+  body.mob-shell .footer-cta .cta-btn {
     width: 100%;
     min-height: 42px;
   }
 
-  /* ── MODAL BOTTOM SHEET ────────────────────────────────────────────── */
-  .modal-backdrop {
+  body.mob-shell .footer-legal {
+    padding: 16px 12px;
+    font-size: 9.5px;
+  }
+
+  body.mob-shell .modal-backdrop {
     padding: 10px;
     align-items: flex-end;
   }
 
-  .modal-card {
-    padding: 18px 16px 22px;
-    max-height: 86vh;
+  body.mob-shell .modal-card {
+    padding: 18px 15px 22px;
+    max-height: 85vh;
     border-radius: 14px 14px 10px 10px;
   }
 
-  .modal-close {
-    top: 10px;
-    right: 10px;
-    width: 34px;
-    height: 34px;
+  body.mob-shell .blur-lock {
+    margin-top: -8px;
+    padding: 8px 4px;
   }
 
-  /* ── BLUR LOCK BANNER ──────────────────────────────────────────────── */
-  .blur-lock {
-    margin-top: -12px;
-    padding: 10px 4px;
-  }
-
-  .blur-lock-msg {
+  body.mob-shell .blur-lock-msg {
     font-size: 10.5px;
     line-height: 1.4;
     text-align: center;

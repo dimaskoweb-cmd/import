@@ -6,74 +6,76 @@
       id: 'markets',
       icon: '🗺️',
       accent: '#8b6914',
-      ru: { title: 'География', sub: 'Карта · 7 кластеров · 44 SKU' },
-      en: { title: 'Geography', sub: 'Map · 7 clusters · 44 SKUs' }
+      ru: { title: 'География', short: 'Карта', sub: 'Карта · 7 кластеров · 44 SKU' },
+      en: { title: 'Geography', short: 'Map', sub: 'Map · 7 clusters · 44 SKUs' }
     },
     {
       id: 'importers',
       icon: '🏭',
       accent: '#4a6741',
-      ru: { title: 'Производители', sub: '30 заводов · 18 рычагов' },
-      en: { title: 'Suppliers', sub: '30 plants · 18 leverage SKUs' }
+      ru: { title: 'Производители', short: 'Заводы', sub: '30 заводов · 18 рычагов' },
+      en: { title: 'Suppliers', short: 'Plants', sub: '30 plants · 18 leverage SKUs' }
     },
     {
       id: 'calendar',
       icon: '📅',
       accent: '#c27a10',
-      ru: { title: 'Выставки', sub: '10 событий · 2027–2028' },
-      en: { title: 'Exhibitions', sub: '10 events · 2027–2028' }
+      ru: { title: 'Выставки', short: 'Выст.', sub: '10 событий · 2027–2028' },
+      en: { title: 'Exhibitions', short: 'Events', sub: '10 events · 2027–2028' }
     },
     {
       id: 'strategy',
       icon: '🎯',
       accent: '#5c3d7a',
-      ru: { title: 'Стратегия', sub: 'Сценарии · SWOT · 30–60–90' },
-      en: { title: 'Strategy', sub: 'Scenarios · SWOT · 30-60-90' }
+      ru: { title: 'Стратегия', short: 'Страт.', sub: 'Сценарии · SWOT · 30–60–90' },
+      en: { title: 'Strategy', short: 'Strat.', sub: 'Scenarios · SWOT · 30-60-90' }
     },
     {
       id: 'downloads',
       icon: '📄',
       accent: '#6b4e0a',
-      ru: { title: 'Документы', sub: 'PDF · Excel · CSV · JSON' },
-      en: { title: 'Documents', sub: 'PDF · Excel · CSV · JSON' }
+      ru: { title: 'Документы', short: 'Доки', sub: 'PDF · Excel · CSV · JSON' },
+      en: { title: 'Documents', short: 'Docs', sub: 'PDF · Excel · CSV · JSON' }
     },
     {
       id: 'cta',
       icon: '📞',
       accent: '#8b2020',
-      ru: { title: 'Контакты', sub: 'Dmitry Skobtsov · VIP-код' },
-      en: { title: 'Contacts', sub: 'Dmitry Skobtsov · VIP code' }
+      ru: { title: 'Контакты', short: 'Контакт', sub: 'Dmitry Skobtsov · VIP-код' },
+      en: { title: 'Contacts', short: 'Contact', sub: 'Dmitry Skobtsov · VIP code' }
     }
   ];
 
   const UI_TEXT = {
     ru: {
-      hubKicker: 'Разделы аналитики · выберите блок',
+      homeShort: 'Обзор',
       back: '← Обзор',
-      mapKicker: 'Интерактивная карта логистики',
-      mapTitle: '7 кластеров CN/IN → 4 площадки',
-      mapSub: 'Море + авто · Море + Ж/Д · Прямое Ж/Д · Авто ADR',
-      mapBtn: 'Открыть →',
+      hubKicker: 'Выберите раздел аналитики',
       ctxShow: 'Паспорт отчёта и полный контекст ▾',
       ctxHide: 'Скрыть паспорт отчёта ▴',
       swipeHint: '← Листайте 18 точек переговорного рычага CN ↔ IN →',
-      promoCode: 'Код'
+      promoCode: 'Код',
+      geoTabs: { routes: 'Маршруты', clusters: 'Кластеры (7)', skus: 'SKU (44)' },
+      mapHide: '▴',
+      mapShow: '🗺 ▾'
     },
     en: {
-      hubKicker: 'Analytics modules · tap to open',
-      back: '← Overview',
-      mapKicker: 'Interactive Logistics Map',
-      mapTitle: '7 CN/IN Clusters → 4 Plants',
-      mapSub: 'Sea+Truck · Sea+Rail · Direct Rail · ADR Truck',
-      mapBtn: 'Open →',
+      homeShort: 'Home',
+      back: '← Home',
+      hubKicker: 'Choose analytics module',
       ctxShow: 'Report Passport & Full Context ▾',
       ctxHide: 'Hide Report Passport ▴',
       swipeHint: '← Swipe 18 CN ↔ IN negotiation leverage SKUs →',
-      promoCode: 'Code'
+      promoCode: 'Code',
+      geoTabs: { routes: 'Routes', clusters: 'Clusters (7)', skus: 'SKUs (44)' },
+      mapHide: '▴',
+      mapShow: '🗺 ▾'
     }
   };
 
   let activeView = 'home';
+  let activeGeoTab = 'routes';
+  let mapCollapsed = false;
   let contextOpen = false;
 
   function getLang() {
@@ -85,12 +87,36 @@
     return window.matchMedia('(max-width: 860px)').matches;
   }
 
+  function refreshGoogleMap() {
+    const run = () => {
+      try {
+        if (window.google && window.google.maps && window.gMap) {
+          window.google.maps.event.trigger(window.gMap, 'resize');
+        }
+        if (typeof window.renderLogisticsMap === 'function') {
+          window.renderLogisticsMap();
+        }
+      } catch (_) {}
+    };
+    requestAnimationFrame(run);
+    setTimeout(run, 180);
+  }
+
   function buildMobileChrome() {
     document.body.classList.add('mob-shell');
 
-    // 1. Add compact Promo Code toggle button into top nav
+    // 1. Top nav: add Back button (left) + Promo Code toggle button (right)
     const nav = document.querySelector('.nav');
     const promoBar = document.querySelector('.promo-bar');
+    if (nav && !document.getElementById('mob-nav-back')) {
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.id = 'mob-nav-back';
+      backBtn.className = 'mob-nav-back';
+      backBtn.addEventListener('click', () => setView('home', true));
+      nav.insertBefore(backBtn, nav.firstChild);
+    }
+
     if (nav && promoBar && !document.getElementById('mob-promo-toggle')) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -108,35 +134,20 @@
       nav.appendChild(btn);
     }
 
-    // 2. Build sticky sub-navigation bar inside <main>
-    const main = document.querySelector('main.main');
-    if (main && !document.getElementById('mob-subnav')) {
-      const subnav = document.createElement('div');
-      subnav.id = 'mob-subnav';
-      subnav.className = 'mob-subnav';
-      subnav.innerHTML = `
-        <div class="mob-subnav-top">
-          <button type="button" class="mob-back-btn" id="mob-back-btn">← Обзор</button>
-          <span class="mob-cur-title" id="mob-cur-title"></span>
-        </div>
-        <div class="mob-pills" id="mob-pills"></div>
-      `;
-      main.insertBefore(subnav, main.firstChild);
-
-      document.getElementById('mob-back-btn').addEventListener('click', () => {
-        setView('home', true);
-      });
+    // 2. Permanent Bottom Navigation Bar (always reachable with 1 thumb)
+    if (!document.getElementById('mob-bottom-nav')) {
+      const bnav = document.createElement('nav');
+      bnav.id = 'mob-bottom-nav';
+      bnav.className = 'mob-bottom-nav';
+      bnav.setAttribute('aria-label', 'Mobile navigation');
+      document.body.appendChild(bnav);
     }
 
-    // 3. Build 6-key App Hub + Map Teaser + Context Drawer inside Hero
+    // 3. First screen (Home): 6-key App Hub + Collapsible Context/Passport
     const heroContainer = document.querySelector('.hero .container');
     const heroGrid = document.querySelector('.hero .hero-grid');
     const kpiStrip = document.querySelector('.hero .kpi-strip');
     if (heroContainer && heroGrid && kpiStrip && !document.getElementById('mob-hub')) {
-      // Place KPI strip right above the 6 keys on mobile while preserving desktop order via CSS?
-      // Better: insert mob-hub, mob-map-teaser, and mob-context-toggle cleanly right after .hero-title!
-      const heroTitle = heroContainer.querySelector('.hero-title');
-
       const hub = document.createElement('div');
       hub.id = 'mob-hub';
       hub.className = 'mob-hub';
@@ -144,20 +155,6 @@
         <div class="mob-hub-kicker" id="mob-hub-kicker"></div>
         <div class="mob-hub-grid" id="mob-hub-grid"></div>
       `;
-
-      const mapTeaser = document.createElement('button');
-      mapTeaser.type = 'button';
-      mapTeaser.id = 'mob-map-teaser';
-      mapTeaser.className = 'mob-map-teaser';
-      mapTeaser.innerHTML = `
-        <div class="mob-map-teaser-l">
-          <div class="mob-map-teaser-kicker" id="mob-map-kicker"></div>
-          <div class="mob-map-teaser-title" id="mob-map-title"></div>
-          <div class="mob-map-teaser-sub" id="mob-map-sub"></div>
-        </div>
-        <span class="mob-map-teaser-btn" id="mob-map-btn"></span>
-      `;
-      mapTeaser.addEventListener('click', () => setView('markets', true));
 
       const ctxBtn = document.createElement('button');
       ctxBtn.type = 'button';
@@ -171,14 +168,50 @@
         renderLabels();
       });
 
-      if (heroTitle && heroTitle.nextSibling) {
-        heroContainer.insertBefore(hub, heroTitle.nextSibling);
-        heroContainer.insertBefore(mapTeaser, hub.nextSibling);
-        heroContainer.insertBefore(ctxBtn, heroGrid);
-      }
+      // Order on Home: Title -> KPI (2x2) -> 6 Keys -> Collapsible Passport/Context
+      heroContainer.insertBefore(kpiStrip, heroGrid);
+      heroContainer.insertBefore(hub, heroGrid);
+      heroContainer.insertBefore(ctxBtn, heroGrid);
     }
 
-    // 4. Add swipe hint above leverage carousel in Section 02
+    // 4. Section 01 (Geography): Wrap map controls + #logistics-map in sticky container
+    const mapWrap = document.querySelector('#markets .cluster-svg-wrap');
+    const mapControls = mapWrap && mapWrap.querySelector('.map-controls');
+    const mapEl = document.getElementById('logistics-map');
+    if (mapWrap && mapControls && mapEl && !document.getElementById('mob-sticky-map-box')) {
+      const stickyBox = document.createElement('div');
+      stickyBox.id = 'mob-sticky-map-box';
+      stickyBox.className = 'mob-sticky-map-box';
+
+      mapWrap.insertBefore(stickyBox, mapControls);
+      stickyBox.appendChild(mapControls);
+      stickyBox.appendChild(mapEl);
+
+      // 3-tab switcher directly under pinned map + collapse toggle
+      const geoTabs = document.createElement('div');
+      geoTabs.id = 'mob-geo-tabs';
+      geoTabs.className = 'mob-geo-tabs';
+      geoTabs.innerHTML = `
+        <button type="button" class="mob-geo-tab act" data-geo="routes" id="mob-geo-routes"></button>
+        <button type="button" class="mob-geo-tab" data-geo="clusters" id="mob-geo-clusters"></button>
+        <button type="button" class="mob-geo-tab" data-geo="skus" id="mob-geo-skus"></button>
+        <button type="button" class="mob-map-collapse" id="mob-map-collapse" title="Свернуть/показать карту"></button>
+      `;
+      stickyBox.appendChild(geoTabs);
+
+      geoTabs.querySelectorAll('.mob-geo-tab').forEach(btn => {
+        btn.addEventListener('click', () => setGeoTab(btn.dataset.geo));
+      });
+
+      document.getElementById('mob-map-collapse').addEventListener('click', () => {
+        mapCollapsed = !mapCollapsed;
+        stickyBox.classList.toggle('is-collapsed', mapCollapsed);
+        renderLabels();
+        if (!mapCollapsed) refreshGoogleMap();
+      });
+    }
+
+    // 5. Swipe hint above 18 leverage cards in Section 02
     const levGrid = document.getElementById('leverage-grid');
     if (levGrid && !document.getElementById('mob-swipe-hint')) {
       const hint = document.createElement('div');
@@ -187,12 +220,33 @@
       levGrid.parentNode.insertBefore(hint, levGrid);
     }
 
+    document.body.setAttribute('data-geo-tab', activeGeoTab);
     renderLabels();
+  }
+
+  function setGeoTab(tab) {
+    activeGeoTab = tab;
+    document.body.setAttribute('data-geo-tab', tab);
+    document.querySelectorAll('#mob-geo-tabs .mob-geo-tab').forEach(b => {
+      b.classList.toggle('act', b.dataset.geo === tab);
+    });
+    // Auto-collapse map when browsing 44 SKUs, auto-expand when browsing Routes/Clusters
+    const stickyBox = document.getElementById('mob-sticky-map-box');
+    if (stickyBox) {
+      mapCollapsed = (tab === 'skus');
+      stickyBox.classList.toggle('is-collapsed', mapCollapsed);
+      renderLabels();
+      if (!mapCollapsed) refreshGoogleMap();
+    }
+    if (isMobile()) window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   function renderLabels() {
     const lang = getLang();
     const T = UI_TEXT[lang] || UI_TEXT.ru;
+
+    const navBack = document.getElementById('mob-nav-back');
+    if (navBack) navBack.textContent = T.back;
 
     const kicker = document.getElementById('mob-hub-kicker');
     if (kicker) kicker.textContent = T.hubKicker;
@@ -217,36 +271,32 @@
       });
     }
 
-    const pills = document.getElementById('mob-pills');
-    if (pills) {
-      pills.innerHTML = SECTIONS.map(s => `
-        <button type="button" class="mob-pill${activeView === s.id ? ' act' : ''}" data-view="${s.id}">
-          ${s.icon} ${s[lang].title}
+    const bnav = document.getElementById('mob-bottom-nav');
+    if (bnav) {
+      const items = [
+        { id: 'home', icon: '🏠', lbl: T.homeShort },
+        ...SECTIONS.map(s => ({ id: s.id, icon: s.icon, lbl: s[lang].short }))
+      ];
+      bnav.innerHTML = items.map(it => `
+        <button type="button" class="mob-bnav-btn${activeView === it.id ? ' act' : ''}" data-view="${it.id}">
+          <span class="mob-bnav-ico">${it.icon}</span>
+          <span class="mob-bnav-lbl">${it.lbl}</span>
         </button>
       `).join('');
 
-      pills.querySelectorAll('.mob-pill').forEach(btn => {
+      bnav.querySelectorAll('.mob-bnav-btn').forEach(btn => {
         btn.addEventListener('click', () => setView(btn.dataset.view, true));
       });
     }
 
-    const backBtn = document.getElementById('mob-back-btn');
-    if (backBtn) backBtn.textContent = T.back;
-
-    const curTitle = document.getElementById('mob-cur-title');
-    if (curTitle) {
-      const sec = SECTIONS.find(s => s.id === activeView);
-      curTitle.textContent = sec ? sec[lang].title : '';
-    }
-
-    const mk = document.getElementById('mob-map-kicker');
-    const mt = document.getElementById('mob-map-title');
-    const ms = document.getElementById('mob-map-sub');
-    const mb = document.getElementById('mob-map-btn');
-    if (mk) mk.textContent = T.mapKicker;
-    if (mt) mt.textContent = T.mapTitle;
-    if (ms) ms.textContent = T.mapSub;
-    if (mb) mb.textContent = T.mapBtn;
+    const gR = document.getElementById('mob-geo-routes');
+    const gC = document.getElementById('mob-geo-clusters');
+    const gS = document.getElementById('mob-geo-skus');
+    const gCol = document.getElementById('mob-map-collapse');
+    if (gR) gR.textContent = T.geoTabs.routes;
+    if (gC) gC.textContent = T.geoTabs.clusters;
+    if (gS) gS.textContent = T.geoTabs.skus;
+    if (gCol) gCol.textContent = mapCollapsed ? T.mapShow : T.mapHide;
 
     const ctxBtn = document.getElementById('mob-context-toggle');
     if (ctxBtn) ctxBtn.textContent = contextOpen ? T.ctxHide : T.ctxShow;
@@ -279,26 +329,14 @@
     activeView = valid ? viewId : 'home';
     document.body.setAttribute('data-mob-view', activeView);
 
-    // Close promo drawer when navigating
     const promoBar = document.querySelector('.promo-bar');
     const promoBtn = document.getElementById('mob-promo-toggle');
     if (promoBar) promoBar.classList.remove('mob-open');
     if (promoBtn) promoBtn.classList.remove('is-open');
 
-    // Update active pill & header title
-    document.querySelectorAll('#mob-pills .mob-pill').forEach(p => {
-      const on = p.dataset.view === activeView;
-      p.classList.toggle('act', on);
-      if (on && p.scrollIntoView) {
-        try { p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
-      }
+    document.querySelectorAll('#mob-bottom-nav .mob-bnav-btn').forEach(b => {
+      b.classList.toggle('act', b.dataset.view === activeView);
     });
-
-    const curTitle = document.getElementById('mob-cur-title');
-    if (curTitle) {
-      const sec = SECTIONS.find(s => s.id === activeView);
-      curTitle.textContent = sec ? sec[getLang()].title : '';
-    }
 
     if (pushHash) {
       const targetHash = activeView === 'home' ? '#home' : '#' + activeView;
@@ -311,21 +349,14 @@
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
-    // Ensure Google Maps recalculates container size when Geography opens
     if (activeView === 'markets') {
-      const refreshMap = () => {
-        try {
-          if (window.google && window.google.maps && window.gMap) {
-            window.google.maps.event.trigger(window.gMap, 'resize');
-            window.gMap.setCenter({ lat: 37, lng: 74 });
-          }
-          if (typeof window.renderLogisticsMap === 'function') {
-            window.renderLogisticsMap();
-          }
-        } catch (_) {}
-      };
-      requestAnimationFrame(refreshMap);
-      setTimeout(refreshMap, 180);
+      if (mapCollapsed && activeGeoTab !== 'skus') {
+        mapCollapsed = false;
+        const stickyBox = document.getElementById('mob-sticky-map-box');
+        if (stickyBox) stickyBox.classList.remove('is-collapsed');
+        renderLabels();
+      }
+      refreshGoogleMap();
     }
   }
 
@@ -335,7 +366,6 @@
     return 'home';
   }
 
-  // Wrap global functions cleanly so existing buttons & language switcher sync with mobile shell
   function hookGlobals() {
     if (typeof window.setLang === 'function') {
       const origSetLang = window.setLang;
@@ -375,7 +405,6 @@
       };
     }
 
-    // Observe accessBadge mutations as a fallback
     const badge = document.getElementById('accessBadge');
     if (badge) {
       new MutationObserver(syncAccessBadge).observe(badge, {
@@ -394,15 +423,7 @@
     });
   }
 
-  function init() {
-    buildMobileChrome();
-    hookGlobals();
-    setView(viewFromHash(), false);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  buildMobileChrome();
+  hookGlobals();
+  setView(viewFromHash(), false);
 })();
