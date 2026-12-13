@@ -27,8 +27,8 @@
       id: 'strategy',
       icon: '🎯',
       accent: '#5c3d7a',
-      ru: { title: 'Стратегия', short: 'Страт.', sub: 'Сценарии · SWOT · 6 мес.' },
-      en: { title: 'Strategy', short: 'Strat.', sub: 'Scenarios · SWOT · 6-mo plan' }
+      ru: { title: 'Стратегия', short: 'Страт.', sub: 'Сценарии · SWOT · 30–60–90' },
+      en: { title: 'Strategy', short: 'Strat.', sub: 'Scenarios · SWOT · 30-60-90' }
     },
     {
       id: 'downloads',
@@ -71,32 +71,32 @@
       ctaTitle: 'Следующий шаг: аудит ~80 SKU и запуск квалификации',
       ctaText: 'Готов провести калибровку матрицы на фактической истории закупок ГК «ЗемлякоФФ», запустить RFI/RFQ по топ-30 заводам Китая и Индии и подготовить цепочки снабжения к выходу Невинномысска на 8 000 т/год.',
       ctaTg: '✈ Написать в Telegram (@dimasko)',
-      roadmapTitle: 'ДОРОЖНАЯ КАРТА ВХОЖДЕНИЯ · 6 МЕСЯЦЕВ (ДО ПОСЕВНОЙ)',
+      roadmapTitle: 'ДОРОЖНАЯ КАРТА · 30–60–90 ДНЕЙ (СТАРТ: КОНЕЦ ДЕКАБРЯ · ПОСЕВНАЯ: ЮГ III → ЦЕНТР/ПОВОЛЖЬЕ IV–V → СИБИРЬ/УРАЛ V)',
       roadmap: [
-        '<strong>Этап 1 (Месяцы 1–2) · Аудит, сезонность и образцы:</strong> Аудит ~80 SKU с обратным расчётом от даты посевной, запрос ICAMA/CIBRC/COA/MSDS у Top-15 заводов КНР/Индии, авиа-доставка и таможня образцов (3–5 нед.).',
-        '<strong>Этап 2 (Месяцы 3–4) · Испытания, договора и фиксация:</strong> Лабораторные испытания и подтверждение рецептур (4–6 нед.), снятие несогласованности между R&amp;D и закупками, юридико-банковское согласование ВЭД-контрактов (CNY/INR/AED), фиксация цен, предоплат и слотов производства до сезонного пика КНР.',
-        '<strong>Этап 3 (Месяцы 5–6+) · Производство и доставка к посевной:</strong> Производство TC и ПАВ на заводах (30–45 дн.), бронирование DG-контейнеров (IMO 6.1/9), международная доставка Китай/Индия → РФ (35–60 дн. + таможня) с буфером 30–45 дней до старта формуляции к посевной.'
+        '<strong>Дни 1–30 (Конец дек. — янв.) · Закрытие Юга РФ (март) до Китайского НГ:</strong> Экспресс-аудит ~80 SKU, остатков и грузов в пути; экстренное закрытие дефицита под <strong>Юг РФ (март)</strong> через спот РФ/РБ и ускоренные отгрузки (авто ADR 16–22 дн. / прямое Ж/Д 20–26 дн.) <em>до остановки заводов КНР на CNY</em>; параллельный запрос ICAMA/CIBRC/COA и авиа-отправка образцов под Центр, Поволжье и Урал.',
+        '<strong>Дни 31–60 (Февраль) · Центр и Поволжье (апрель–май) + испытания и договоры:</strong> Обеспечение поставок под <strong>Центр и Поволжье (апрель–май)</strong> (контроль партий до CNY + подстраховка из Индии, не стоящей в CNY); входные лабораторные испытания образцов (G1–G5), синхронизация R&amp;D и закупок, прохождение юридико-банковского согласования новых ВЭД-контрактов (CNY/INR/AED).',
+        '<strong>Дни 61–90 (Март) · Сибирь/Урал (май) + фундамент под Невинномысск (07.2027):</strong> Фиксация производства, оплат и отгрузок под <strong>Сибирь и Урал (май)</strong>; запуск параллельных тендеров CN↔IN по 18 конкурентным молекулам (сплит 60/40), перевод растворителей G5 на НПЗ РФ и тест-отгрузка IMO 6.1 к запуску Невинномысска.'
       ],
       swotTitle: 'SWOT-АНАЛИЗ · КИТАЙ / ИНДИЯ / НЕВИННОМЫССК',
       swotLabels: { s: 'S · Сильные стороны', w: 'W · Слабые стороны', o: 'O · Возможности', t: 'T · Угрозы и риски' },
       swot: {
         cn: {
           s: '86% охвата каталога G1–G5, 18 верифицированных прямых заводов (Yangnong, Rainbow, Wynca), прямые регистрации ICAMA TC и расчёты в CNY.',
-          w: 'Длинный полный цикл (образцы + испытания + договор + производство + доставка = 5–6 мес.), внутренняя бюрократия согласования контрактов и риск несогласованности протоколов испытаний между закупками и лабораторией.',
-          o: 'Прямые годовые контракты с Tier-1 производителями, раннее бронирование слотов до Китайского Нового года и комбинированные маршруты Море+Ж/Д и прямое Ж/Д для срочных партий.',
-          t: 'Опоздание к посевной из-за сдвига сроков испытаний, затяжной бюрократии валютного/контрактного комплаенса, зимне-экологических остановок химпарков Цзянсу/Шаньдуна и удорожания DG-фрахта IMO 6.1/9.'
+          w: 'Остановка заводов на Китайский Новый год (янв.–фев.) прямо перед посевной Юга РФ (март), внутренняя бюрократия подписания ВЭД-договоров и риск несогласованности протоколов испытаний между R&amp;D и закупками.',
+          o: 'Раннее бронирование слотов до CNY, быстрые плечи (авто ADR 16–22 дн. / прямое Ж/Д 20–26 дн.) для спасения сезонных окон и прямые годовые контракты с Tier-1 заводами.',
+          t: 'Срыв окна посевной Юга РФ (март) и Центра/Поволжья (апрель–май) из-за задержки образцов, испытаний, бюрократии валютного контроля, зимних остановок химпарков Цзянсу/Шаньдуна и ставок DG IMO 6.1/9.'
         },
         in: {
-          s: '12 прямых заводов (UPL, Meghmani, Tagros, Unitop, Sterling) — сильные позиции в пиретроидах, триазолах, 2,4-Д, метрибузине и линейке ПАВ.',
-          w: 'Длинный срок доставки образцов и партий через Нава-Шева/Мундра (45–65 дн.), сложный комплаенс расчётов в INR/AED и бюрократия при согласовании новых спецификаций и испытаний.',
-          o: '18 точек переговорного рычага CN↔IN: параллельные тендеры позволяют снижать цену китайских поставщиков и диверсифицировать риски 60/40.',
-          t: 'Срыв сроков под посевную из-за муссонов (VI–IX), перегрузки портов Западной Индии, несогласованности лабораторных подтверждений и зависимости части заводов от китайских интермедиатов.'
+          s: '12 прямых заводов (UPL, Meghmani, Tagros, Unitop, Sterling) — работают без паузы в Китайский Новый год; лидерство в пиретроидах, триазолах, 2,4-Д, метрибузине и ПАВ.',
+          w: 'Длинное морское плечо через Нава-Шева/Мундра (45–65 дн. — не закрывает Юг РФ в марте при заказе в январе), сложный комплаенс INR/AED и бюрократия согласования новых спецификаций.',
+          o: '18 точек переговорного рычага CN↔IN: страховка поставок на Центр/Поволжье (апрель–май) и Сибирь/Урал (май), когда КНР стоит на CNY, и сплит 60/40.',
+          t: 'Опоздание к посевной из-за задержек в портах Западной Индии, муссонов (VI–IX), несогласованности лабораторных подтверждений и зависимости части заводов от китайских интермедиатов.'
         },
         rf: {
-          s: 'Запуск собственной площадки в Невинномысске (июль 2027, до 8 000 т/год жидких форм) снимает зависимость от толлинга ЕС по запрещённым там д.в.',
-          w: 'Жёсткий дефицит времени на лабораторную квалификацию 30+ азиатских д.в. и ПАВ, риск бюрократии и несогласованности графиков испытаний между R&amp;D, производством и ВЭД.',
-          o: 'Перевод базовых растворителей G5 на российские НПЗ и переход на прямые закупки технических субстанций (TC) с ростом маржинальности.',
-          t: 'Срыв окна посевной 2028 при задержке подтверждения образцов, затягивании подписания ВЭД-договоров, сроков производства/доставки из Азии и кассовом разрыве на объёме 300+ конт./год.'
+          s: 'Запуск собственной площадки в Невинномысске (июль 2027, до 8 000 т/год) прямо в южном аграрном поясе РФ снимает зависимость от толлинга ЕС.',
+          w: 'Критически сжатый горизонт от старта в конце декабря до посевной Юга (март), бюрократия согласования договоров/оплат и риск несогласованности графиков испытаний между лабораторией, производством и ВЭД.',
+          o: 'Поэтапное закрытие посевной по регионам (Юг III → Центр/Поволжье IV–V → Сибирь/Урал V), перевод растворителей G5 на НПЗ РФ и прямые закупки TC.',
+          t: 'Потеря маржи или дефицит на Юге РФ (март) при задержке образцов/испытаний, затягивании ВЭД-договоров и кассовом разрыве при масштабировании до 300+ конт./год.'
         }
       }
     },
@@ -124,32 +124,32 @@
       ctaTitle: 'Next Step: ~80 SKU Audit & Supplier Qualification',
       ctaText: 'Ready to calibrate the procurement matrix against Zemlyakoff actual purchase history, launch RFI/RFQ across top-30 CN/IN plants, and prepare supply chains for the 8,000 t/yr Nevinnomyssk launch.',
       ctaTg: '✈ Message on Telegram (@dimasko)',
-      roadmapTitle: 'ONBOARDING ROADMAP · 6-MONTH PRE-SEASON CYCLE',
+      roadmapTitle: '30–60–90 DAY ROADMAP (LATE DEC START · SOWING: SOUTH MAR → CENTER/VOLGA APR–MAY → SIBERIA/URAL MAY)',
       roadmap: [
-        '<strong>Phase 1 (Months 1–2) · Audit, Seasonality & Samples:</strong> Audit ~80 SKUs counting backward from the sowing window, collect ICAMA/CIBRC/COA/MSDS from Top-15 CN/IN plants, air-ship & clear lab samples (3–5 wks).',
-        '<strong>Phase 2 (Months 3–4) · Lab Trials, Contracting & Lock-in:</strong> Run formulation lab trials & sign-offs (4–6 wks), align R&amp;D and procurement protocols, complete legal/banking approval of foreign-trade contracts (CNY/INR/AED), lock prices, prepayments & plant slots before CN peak season.',
-        '<strong>Phase 3 (Months 5–6+) · Production & Delivery Before Sowing:</strong> Technical active & surfactant production (30–45 d), DG container booking (IMO 6.1/9), CN/IN → RF transit & customs (35–60 d) with a 30–45 day buffer before pre-sowing formulation.'
+        '<strong>Days 1–30 (Late Dec – Jan) · Cover South RF (March) Before CNY:</strong> Express audit of ~80 SKUs, stock & cargo in transit; close urgent <strong>South RF (March)</strong> gaps via local RF/BY spot and fast lanes (ADR truck 16–22 d / direct rail 20–26 d) <em>before Chinese New Year shutdowns</em>; request ICAMA/CIBRC/COA and air-ship lab samples for Center/Volga & Siberia.',
+        '<strong>Days 31–60 (February) · Center & Volga (Apr–May) + Trials & Contracts:</strong> Secure <strong>Center & Volga (Apr–May)</strong> supply (pre-CNY shipments + India backup unaffected by CNY); run lab trials (G1–G5), align R&amp;D with procurement, clear legal/banking approval for new CN/IN contracts (CNY/INR/AED).',
+        '<strong>Days 61–90 (March) · Siberia/Ural (May) + Nevinnomyssk Base (07.2027):</strong> Lock production, payments & shipments for <strong>Siberia & Ural (May)</strong>; run dual CN↔IN tenders across 18 leverage SKUs (60/40 split), localize G5 solvents in RF, and execute IMO 6.1 trial shipment for July 2027 launch.'
       ],
       swotTitle: 'SWOT ANALYSIS · CHINA / INDIA / NEVINNOMYSSK',
       swotLabels: { s: 'S · Strengths', w: 'W · Weaknesses', o: 'O · Opportunities', t: 'T · Threats & Risks' },
       swot: {
         cn: {
           s: '86% catalog coverage across G1–G5, 18 verified direct plants (Yangnong, Rainbow, Wynca), direct ICAMA TC registrations, and CNY settlements.',
-          w: 'Long end-to-end cycle (samples + trials + contracts + production + transit = 5–6 mos), internal contracting bureaucracy, and risk of R&amp;D vs procurement misalignment on trial protocols.',
-          o: 'Direct annual contracts with Tier-1 plants, early slot booking before Chinese New Year, and Sea+Rail or Direct Rail for urgent batches.',
-          t: 'Missing the sowing window due to trial delays, legal/FX compliance bureaucracy, winter environmental shutdowns in Jiangsu/Shandong, and IMO 6.1/9 DG freight hikes.'
+          w: 'Chinese New Year plant shutdowns (Jan–Feb) right before South RF sowing (March), internal contract approval bureaucracy, and R&amp;D vs procurement misalignment on lab trials.',
+          o: 'Pre-CNY slot booking, fast overland lanes (ADR truck 16–22 d / direct rail 20–26 d) to protect seasonal windows, and direct annual Tier-1 contracts.',
+          t: 'Missing South RF (March) or Center/Volga (Apr–May) sowing due to sample/trial delays, FX/contract compliance bureaucracy, winter chemical park curbs, and IMO 6.1/9 freight spikes.'
         },
         in: {
-          s: '12 direct plants (UPL, Meghmani, Tagros, Unitop, Sterling) — strong leadership in pyrethroids, triazoles, 2,4-D, metribuzin, and surfactants.',
-          w: 'Longer sample & cargo lead times via Nhava Sheva/Mundra (45–65 d), INR/AED settlement compliance, and bureaucracy around spec & lab trial sign-offs.',
-          o: '18 CN↔IN competitive leverage SKUs: dual tenders compress Chinese pricing and enable resilient 60/40 multi-sourcing.',
-          t: 'Missing the sowing season due to monsoon delays (Jun–Sep), West India port congestion, misaligned lab confirmations, and reliance on Chinese intermediates.'
+          s: '12 direct plants (UPL, Meghmani, Tagros, Unitop, Sterling) — operate without CNY shutdown; strong in pyrethroids, triazoles, 2,4-D, metribuzin, and surfactants.',
+          w: 'Long sea lead time via Nhava Sheva/Mundra (45–65 d — cannot cover South RF March window if ordered in Jan), INR/AED compliance, and bureaucracy around spec sign-offs.',
+          o: '18 CN↔IN leverage SKUs: reliable backup for Center/Volga (Apr–May) and Siberia/Ural (May) during CNY, enabling a resilient 60/40 split.',
+          t: 'Missing sowing deadlines due to West India port congestion, monsoons (Jun–Sep), misaligned lab approvals, and reliance on Chinese intermediates.'
         },
         rf: {
-          s: 'July 2027 Nevinnomyssk launch (up to 8,000 t/yr liquid formulations) removes dependence on EU tolling for EU-restricted actives.',
-          w: 'Tight timeline to qualify 30+ Asian actives & surfactants in the lab, internal bureaucracy, and risk of misaligned trial schedules across R&amp;D, plant, and FEA.',
-          o: 'Shift bulk G5 solvents to Russian refineries and source technical-grade actives (TC) directly to expand formulation margins.',
-          t: 'Missing the 2028 sowing window if sample approvals, contract signing, or Asian production/shipping slip, plus working-capital pressure at 300+ containers/year.'
+          s: 'July 2027 Nevinnomyssk plant (8,000 t/yr) right in Russia’s southern farming belt eliminates EU tolling dependence.',
+          w: 'Tight window from late-December start to South RF sowing (March), contracting/payment bureaucracy, and trial schedule misalignment across R&amp;D, plant, and FEA.',
+          o: 'Staged regional sowing coverage (South Mar → Center/Volga Apr–May → Siberia/Ural May), RF refinery G5 solvents, and direct TC purchasing.',
+          t: 'Margin loss or South RF March stockouts if sample trials or foreign-trade contract signing slip, plus working-capital strain at 300+ containers/year.'
         }
       }
     }
@@ -170,7 +170,6 @@
     return window.matchMedia('(max-width: 860px)').matches;
   }
 
-  /* Access top-level let bindings (gMap, GMapLibs, ROUTE_STYLES) directly — NOT via window.* */
   function getMapInstance() {
     try { return (typeof gMap !== 'undefined' && gMap) ? gMap : null; } catch (_) { return null; }
   }
@@ -179,7 +178,6 @@
     try { return (typeof GMapLibs !== 'undefined' && GMapLibs) ? GMapLibs : null; } catch (_) { return null; }
   }
 
-  /* ── ITEM 1 & 2: MAX ZOOMED-OUT REGION VIEW + TRUE DASHED DIRECT RAIL ── */
   function patchMapRendering() {
     try {
       if (typeof ROUTE_STYLES !== 'undefined' && ROUTE_STYLES && ROUTE_STYLES.direct_rail) {
@@ -188,8 +186,6 @@
       }
     } catch (_) {}
 
-    // Explicit scale: 2 with short M 0,-2 0,2 (8px dash) and 18px repeat (10px clear gap!)
-    // Prevents Google Maps from multiplying path by strokeWeight (4.0) which turned dashes solid!
     window.buildPolylineIcons = function (st, opacity) {
       var op = (opacity == null) ? 1 : opacity;
       if (!st.dashed) {
@@ -242,7 +238,6 @@
         window.google.maps.event.trigger(map, 'resize');
       }
       if (isMobile()) {
-        // Maximum zoomed-out panoramic Eurasia trade corridor view (Europe + RF + India + China with margin)
         map.setCenter({ lat: 38, lng: 76 });
         map.setZoom(1.65);
       } else {
@@ -290,7 +285,6 @@
       if (orgEl) orgEl.textContent = T.heroMetaOrg;
     }
 
-    // Item 5: Never break "(Dmitry Skobtsov)" across lines
     const footer = document.querySelector('.footer-legal');
     if (footer) {
       footer.innerHTML = `
@@ -300,16 +294,14 @@
       `;
     }
 
-    // Update KPI cell #8 label (30-60-90 -> 6 мес.)
     const kpiCells = document.querySelectorAll('.kpi-strip .kpi-cell');
     if (kpiCells[7]) {
       const v = kpiCells[7].querySelector('.kpi-val');
       const l = kpiCells[7].querySelector('.kpi-lbl');
-      if (v) v.innerHTML = lang === 'en' ? '6 <span>mos</span>' : '6 <span>мес.</span>';
-      if (l) l.textContent = lang === 'en' ? 'Pre-sowing onboarding & trials cycle' : 'Полный цикл вхождения до посевной';
+      if (v) v.innerHTML = lang === 'en' ? '30–60–90 <span>days</span>' : '30–60–90 <span>дней</span>';
+      if (l) l.textContent = lang === 'en' ? 'Late Dec start · South Mar → Ural May' : 'Старт кон. дек. · Юг III → Урал V';
     }
 
-    // Item 3 & 4: Rich 4-quadrant SWOT + realistic 6-month roadmap
     const renderSwot = (data) => `
       <div class="swot-grid">
         <div class="swot-box sw-s"><div class="swot-box-hd">${T.swotLabels.s}</div>${data.s}</div>
@@ -324,13 +316,6 @@
     if (swCn) swCn.innerHTML = renderSwot(T.swot.cn);
     if (swIn) swIn.innerHTML = renderSwot(T.swot.in);
     if (swRf) swRf.innerHTML = renderSwot(T.swot.rf);
-
-    const stratTitleSpan = document.querySelector('#strategy .sec-title span[data-ru]');
-    if (stratTitleSpan) {
-      stratTitleSpan.setAttribute('data-ru', 'Сценарии 2026 → 2027, SWOT и план 6 мес.');
-      stratTitleSpan.setAttribute('data-en', '2026 → 2027 Scenarios, SWOT & 6-Mo Plan');
-      stratTitleSpan.textContent = lang === 'en' ? '2026 → 2027 Scenarios, SWOT & 6-Mo Plan' : 'Сценарии 2026 → 2027, SWOT и план 6 мес.';
-    }
 
     const mapBtns = document.querySelectorAll('.map-controls .map-mode-btn');
     mapBtns.forEach((btn, i) => {
