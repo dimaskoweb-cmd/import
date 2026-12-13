@@ -170,14 +170,13 @@
     return window.matchMedia('(max-width: 860px)').matches;
   }
 
-  /* ── ITEM 8 & 9: MAP ZOOM-OUT WITH MARGIN + DASHED DIRECT RAIL ────── */
   function patchMapRendering() {
     if (typeof window.ROUTE_STYLES === 'object' && window.ROUTE_STYLES.direct_rail) {
       window.ROUTE_STYLES.direct_rail.dashed = true;
       window.ROUTE_STYLES.direct_rail.dashType = 'dashed';
     }
 
-    // Override buildPolylineIcons so Direct Rail (red) renders as crisp dashed line matching legend
+    // Crisp unmistakable dashes (22px spacing, short 2.4px stroke) so overlapping routes stay dashed
     window.buildPolylineIcons = function (st, opacity) {
       var op = (opacity == null) ? 1 : opacity;
       if (!st.dashed) {
@@ -206,16 +205,15 @@
           repeat: '12px'
         }];
       }
-      // Crisp visible dashes for both Sea+Rail (purple) and Direct Rail (red)
       return [{
         icon: {
-          path: 'M 0,-2.2 0,2.2',
+          path: 'M 0,-1.2 0,1.2',
           strokeOpacity: op,
-          strokeWeight: 3.4,
+          strokeWeight: 3.2,
           strokeColor: st.color
         },
         offset: '0',
-        repeat: '18px'
+        repeat: '22px'
       }];
     };
   }
@@ -240,20 +238,18 @@
       }
 
       if (!hasPts) {
-        // Full Eurasia trade corridor with generous margin
-        bounds.extend({ lat: 10, lng: 14 });
-        bounds.extend({ lat: 60, lng: 128 });
+        bounds.extend({ lat: 8, lng: 12 });
+        bounds.extend({ lat: 62, lng: 132 });
       } else {
-        // Add generous geographic padding around active routes
         const ne = bounds.getNorthEast();
         const sw = bounds.getSouthWest();
-        const dLat = Math.max(6, (ne.lat() - sw.lat()) * 0.16);
-        const dLng = Math.max(10, (ne.lng() - sw.lng()) * 0.12);
-        bounds.extend({ lat: Math.min(72, ne.lat() + dLat), lng: Math.min(145, ne.lng() + dLng) });
+        const dLat = Math.max(7, (ne.lat() - sw.lat()) * 0.18);
+        const dLng = Math.max(12, (ne.lng() - sw.lng()) * 0.14);
+        bounds.extend({ lat: Math.min(72, ne.lat() + dLat), lng: Math.min(148, ne.lng() + dLng) });
         bounds.extend({ lat: Math.max(2, sw.lat() - dLat), lng: Math.max(4, sw.lng() - dLng) });
       }
 
-      window.gMap.fitBounds(bounds, { top: 18, right: 16, bottom: 18, left: 16 });
+      window.gMap.fitBounds(bounds, { top: 20, right: 16, bottom: 20, left: 16 });
       window.google.maps.event.addListenerOnce(window.gMap, 'idle', () => {
         const maxZ = isMobile() ? 3 : 4;
         if (window.gMap.getZoom() > maxZ) window.gMap.setZoom(maxZ);
@@ -272,12 +268,10 @@
     setTimeout(run, 220);
   }
 
-  /* ── ITEMS 1, 2, 3, 6, 10: CONTENT & STRUCTURE UPGRADES ────────────── */
   function upgradeStaticContent() {
     const lang = getLang();
     const T = UI_TEXT[lang] || UI_TEXT.ru;
 
-    // Item 1: Remove [Факт из ТЗ/ANCOR] from Hero Brief
     const briefSpans = document.querySelectorAll('.hero-brief span');
     if (briefSpans.length >= 3) {
       const provSpan = briefSpans[2];
@@ -286,11 +280,9 @@
       provSpan.textContent = T.provenance;
     }
 
-    // Item 6: Split hero-meta cleanly into 2 lines so org name never breaks mid-phrase
     const heroMeta = document.querySelector('.hero-meta');
     if (heroMeta) {
-      let stack = heroMeta.querySelector('.hero-meta-stack');
-      if (!stack) {
+      if (!heroMeta.querySelector('.hero-meta-stack')) {
         heroMeta.innerHTML = `<div class="hero-meta-stack">
           <span class="hero-meta-top" id="hero-meta-top"></span>
           <span class="hero-meta-org" id="hero-meta-org"></span>
@@ -302,7 +294,6 @@
       if (orgEl) orgEl.textContent = T.heroMetaOrg;
     }
 
-    // Items 2 & 3: Symmetrical footer everywhere + IP phrase
     const footer = document.querySelector('.footer-legal');
     if (footer) {
       footer.innerHTML = `
@@ -312,7 +303,6 @@
       `;
     }
 
-    // Item 10: Rich 4-quadrant SWOT in Strategy (both RU and EN)
     const renderSwot = (data) => `
       <div class="swot-grid">
         <div class="swot-box sw-s"><div class="swot-box-hd">${T.swotLabels.s}</div>${data.s}</div>
@@ -328,14 +318,12 @@
     if (swIn) swIn.innerHTML = renderSwot(T.swot.in);
     if (swRf) swRf.innerHTML = renderSwot(T.swot.rf);
 
-    // Item 4: Translate remaining elements without data-en attributes
     const mapBtns = document.querySelectorAll('.map-controls .map-mode-btn');
     mapBtns.forEach((btn, i) => {
       if (!T.mapBtns[i]) return;
       const dot = btn.querySelector('.mode-dot');
       if (dot) {
-        const dotHtml = dot.outerHTML;
-        btn.innerHTML = dotHtml + T.mapBtns[i];
+        btn.innerHTML = dot.outerHTML + T.mapBtns[i];
       } else {
         btn.textContent = T.mapBtns[i];
       }
@@ -377,9 +365,9 @@
 
     const dlCards = document.querySelectorAll('#downloads .card');
     if (dlCards.length >= 5) {
-      const dlTitlesRu = ['Рынки и карточки G1–G5', 'Календарь выставок 2027–2028', 'Реестр заводов и Vendor Dossier', 'Стратегия 2027 и Exec. Summary'];
-      const dlTitlesEn = ['Markets & G1–G5 Cards', 'Exhibition Calendar 2027–2028', 'Manufacturer Registry & Dossiers', 'Strategy 2027 & Exec. Summary'];
-      const dlTitles = lang === 'en' ? dlTitlesEn : dlTitlesRu;
+      const dlTitles = lang === 'en'
+        ? ['Markets & G1–G5 Cards', 'Exhibition Calendar 2027–2028', 'Manufacturer Registry & Dossiers', 'Strategy 2027 & Exec. Summary']
+        : ['Рынки и карточки G1–G5', 'Календарь выставок 2027–2028', 'Реестр заводов и Vendor Dossier', 'Стратегия 2027 и Exec. Summary'];
       for (let i = 0; i < 4; i++) {
         const ct = dlCards[i].querySelector('.card-title');
         if (ct) ct.textContent = dlTitles[i];
@@ -396,11 +384,9 @@
     if (searchMfr) searchMfr.placeholder = lang === 'en' ? 'Search plant, cluster, active (Rainbow, Meghmani)...' : 'Поиск завода, кластера или д.в. (Rainbow, Meghmani, тебуконазол)...';
   }
 
-  /* ── BUILD MOBILE CHROME ───────────────────────────────────────────── */
   function buildMobileChrome() {
     document.body.classList.add('mob-shell');
 
-    // Item 5: 2-row mobile nav (Row 1: Back + Brand, Row 2: RU/EN + Code)
     const nav = document.querySelector('.nav');
     const brand = nav && nav.querySelector('.nav-brand');
     const langToggle = nav && nav.querySelector('.lang-toggle');
@@ -436,9 +422,6 @@
         }
       });
 
-      // Only restructure DOM visually on mobile while keeping desktop nav intact via CSS!
-      // Wait: if we move brand & langToggle into row1/row2, we should keep desktop layout working cleanly:
-      // Let's keep desktop working by setting display: contents on row1/row2 on desktop!
       nav.insertBefore(row1, nav.firstChild);
       row1.appendChild(backBtn);
       row1.appendChild(brand);
@@ -447,7 +430,6 @@
       row2.appendChild(promoBtn);
     }
 
-    // Permanent Bottom Navigation Bar
     if (!document.getElementById('mob-bottom-nav')) {
       const bnav = document.createElement('nav');
       bnav.id = 'mob-bottom-nav';
@@ -456,7 +438,6 @@
       document.body.appendChild(bnav);
     }
 
-    // First screen (Home): KPI -> 6 Keys -> Collapsible Context/Passport
     const heroContainer = document.querySelector('.hero .container');
     const heroGrid = document.querySelector('.hero .hero-grid');
     const kpiStrip = document.querySelector('.hero .kpi-strip');
@@ -486,7 +467,6 @@
       heroContainer.insertBefore(ctxBtn, heroGrid);
     }
 
-    // Sticky Map Box in Geography
     const mapWrap = document.querySelector('#markets .cluster-svg-wrap');
     const mapControls = mapWrap && mapWrap.querySelector('.map-controls');
     const mapEl = document.getElementById('logistics-map');
@@ -522,7 +502,6 @@
       });
     }
 
-    // Item 7: Vertical collapsible leverage list (zero horizontal scroll)
     const levGrid = document.getElementById('leverage-grid');
     if (levGrid && !document.getElementById('mob-lev-more')) {
       levGrid.classList.add('mob-collapsed');
@@ -705,7 +684,6 @@
       };
     }
 
-    // Hook map filters to auto-fit map with generous region margin (Item 8)
     ['setRouteMode', 'setDestPlant', 'selectCluster', 'resetMapView'].forEach(fnName => {
       if (typeof window[fnName] === 'function') {
         const orig = window[fnName];
@@ -753,7 +731,6 @@
     });
   }
 
-  // Wait briefly for Google Maps async init, then apply dashed rail + zoom-out
   function waitForMapReady() {
     let tries = 0;
     const timer = setInterval(() => {
