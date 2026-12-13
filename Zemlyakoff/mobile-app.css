@@ -78,9 +78,7 @@
   background: transparent;
 }
 
-/* Desktop: hide mobile-only chrome, keep wrappers transparent */
-.mob-nav-row1,
-.mob-nav-row2,
+/* Desktop: hide mobile-only chrome, keep layout wrappers transparent */
 .mob-promo-toggle,
 .mob-nav-back,
 .mob-hub,
@@ -92,6 +90,8 @@
   display: none;
 }
 
+.mob-nav-row1,
+.mob-nav-row2,
 .mob-sticky-map-box {
   display: contents;
 }
